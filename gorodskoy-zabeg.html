@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101a32">
+<title>Городской забег</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:14px;background:#0b1223;color:#fff;font-family:system-ui,-apple-system,Arial,sans-serif}
+.game{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900}
+.stats,.controls,.actions{display:grid;gap:8px}
+.stats{grid-template-columns:repeat(3,1fr)}
+.stat{background:#202d48;text-align:center;padding:9px 4px;border-radius:10px;font-size:12px}
+.stat strong{display:block;font-size:22px}
+button{border:0;border-radius:12px;background:#293b59;color:white;padding:14px 8px;font-size:16px;font-weight:800;touch-action: manipulation}
+button.primary{background:#5145df}
+.stage{position:relative;overflow:hidden;border-radius:14px;background:#101a32}
+canvas{display:block;width:100%;height:auto;touch-action:none}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:#101a32df}
+.overlay h1{font-size:clamp(26px,7vw,38px);margin:12px 0}
+.overlay p{margin:0 0 18px}
+.controls{grid-template-columns:1fr 1fr 1fr}
+.actions{grid-template-columns:1fr 1fr}
+.hint{text-align:center;font-size:12px;opacity:.75}
+</style>
+</head>
+<body>
+<main class="game">
+  <div class="top"><div>🏃 ГОРОДСКОЙ ЗАБЕГ</div><button id="sound" class="primary">🔊 Звук ВКЛ</button></div>
+  <div class="stats">
+    <div class="stat">ОЧКИ<strong id="score">0</strong></div>
+    <div class="stat">МОНЕТЫ<strong id="coins">0</strong></div>
+    <div class="stat">РЕКОРД<strong id="best">0</strong></div>
+  </div>
+  <div class="stage">
+    <canvas id="game" width="600" height="700" aria-label="Игровое поле"></canvas>
+    <div class="overlay" id="overlay">
+      <div style="font-size:54px">🏃</div>
+      <h1 id="overlayTitle">ГОТОВ ИГРАТЬ?</h1>
+      <p id="overlayDesc">Собирай монетки и избегай препятствий!</p>
+      <button id="start" class="primary" style="padding:15px 34px">▶ ИГРАТЬ</button>
+    </div>
+  </div>
+  <div class="controls">
+    <button id="left" aria-label="Влево">◀</button>
+    <button id="jump" class="primary">⬆ ПРЫЖОК</button>
+    <button id="right" aria-label="Вправо">▶</button>
+  </div>
+  <div class="actions">
+    <button id="pause">Ⅱ ПАУЗА</button>
+    <button id="reset">↻ ЗАНОВО</button>
+  </div>
+  <div class="hint">Удерживай ◀ или ▶ для движения. Можно также использовать стрелки на клавиатуре и пробел для прыжка.</div>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
+let audioContext=null,muted=false,musicTimer=null;
+let x=1,target=1,jump=0,vy=0,items=[],score=0,coins=0,best=0,frame=0,tick=0,running=false,paused=false,held=0,raf=0;
+try{best=Number(localStorage.getItem('city-run-best')||0)}catch(e){}
+$('best').textContent=best;
+function audio(){try{if(!audioContext)audioContext=new(window.AudioContext||window.webkitAudioContext)();if(audioContext.state==='suspended')audioContext.resume()}catch(e){}}
+function beep(f,d=.13,type='sine',vol=.05){if(muted||!audioContext)return;try{const o=audioContext.createOscillator(),g=audioContext.createGain();o.type=type;o.frequency.value=f;g.gain.value=vol;o.connect(g);g.connect(audioContext.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+d);o.stop(audioContext.currentTime+d)}catch(e){}}
+function stopMusic(){if(musicTimer)clearInterval(musicTimer);musicTimer=null}
+function music(){stopMusic();if(!audioContext||muted)return;const notes=[262,330,392,330,294,349];let i=0;musicTimer=setInterval(()=>{if(running&&!paused)beep(notes[i++%notes.length],.2,'sine',.012)},600)}
+function draw(){
+ ctx.clearRect(0,0,600,700);ctx.fillStyle='#111d35';ctx.fillRect(0,0,600,700);
+ for(const side of [0,460]){
+  ctx.fillStyle='#1c2a46';ctx.fillRect(side,0,140,700);
+  for(let y=-100+(frame*1.1%115);y<720;y+=115){
+   ctx.fillStyle='#344663';ctx.fillRect(side+13,y,112,88);
+   for(let a=0;a<3;a++)for(let b=0;b<2;b++){
+    const glow=.65+.35*Math.sin(frame/100+y/140+a+b);
+    ctx.fillStyle=glow>.82?'#f8d98a':'#477c91';ctx.globalAlpha=.6+glow*.4;
+    ctx.fillRect(side+23+a*32,y+15+b*35,13,18);ctx.globalAlpha=1;
+   }
+  }
+ }
+ ctx.fillStyle='#39465d';ctx.fillRect(140,0,320,700);
+ ctx.fillStyle='#7adcec';ctx.fillRect(140,0,4,700);ctx.fillRect(456,0,4,700);
+ for(let j=1;j<3;j++)for(let y=-80+(frame*3.2%90);y<710;y+=90){ctx.fillStyle='#a6b8cb';ctx.fillRect(140+j*106-2,y,4,30)}
+ for(const it of items){
+  const px=193+it.lane*106,py=it.y;
+  if(it.type==='coin'){
+   ctx.fillStyle='#ffc642';ctx.beginPath();ctx.arc(px,py,14,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff0a1';ctx.lineWidth=3;ctx.stroke();
+   ctx.fillStyle='#fff';ctx.font='bold 16px sans-serif';ctx.textAlign='center';ctx.fillText('$',px,py+5);
+  }else{
+   ctx.fillStyle='#20202d';ctx.fillRect(px-27,py+10,54,29);
+   ctx.fillStyle=['#e85b72','#eea03d','#9271e9'][it.kind];ctx.fillRect(px-24,py-13,48,35);
+  }
+ }
+ const px=193+x*106,py=535-jump;
+ ctx.fillStyle='#111a2c';ctx.beginPath();ctx.ellipse(px,598,30,9,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#62d8e8';ctx.fillRect(px-23,py+30,46,54);
+ ctx.fillStyle='#b6f0f4';ctx.beginPath();ctx.roundRect(px-20,py,40,34,9);ctx.fill();
+ ctx.fillStyle='#14243d';ctx.beginPath();ctx.arc(px-9,py+14,3,0,Math.PI*2);ctx.arc(px+9,py+14,3,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#8be6ee';ctx.fillRect(px-19,py+82,14,17);ctx.fillRect(px+5,py+82,14,17);
+}
+function update(){ $('score').textContent=Math.floor(score);$('coins').textContent=coins;$('best').textContent=best; }
+function spawn(){items.push({lane:Math.floor(Math.random()*3),y:-35,type:Math.random()<.7?'obstacle':'coin',kind:Math.floor(Math.random()*3)});}
+function finish(){
+ running=false;held=0;stopMusic();beep(110,.4,'sawtooth',.1);setTimeout(()=>beep(220,.35),300);
+ best=Math.max(best,Math.floor(score));try{localStorage.setItem('city-run-best',best)}catch(e){}update();
+ $('overlayTitle').textContent='ИГРА ОКОНЧЕНА';$('overlayDesc').textContent='Очки: '+Math.floor(score)+' · Монеты: '+coins;
+ $('start').textContent='↻ ЕЩЁ РАЗ';$('overlay').style.display='flex';
+}
+function loop(){
+ if(!running||paused)return;
+ frame++;tick++;
+ if(tick%60===0)spawn();                 // препятствия появляются немного чаще
+ if(held)target=Math.max(0,Math.min(2,target+held*.035));
+ x+=(target-x)*.24;
+ for(let i=items.length-1;i>=0;i--){
+  const it=items[i];it.y+=3.7;             // скорость препятствий немного увеличена
+  if(Math.abs(it.y-565)<20&&Math.abs(it.lane-x)<.36){
+   if(it.type==='coin'){coins++;score+=10;beep(850);setTimeout(()=>beep(1200),80);items.splice(i,1);continue;}
+   if(jump<30){finish();return;}
+  }
+  if(it.y>730){items.splice(i,1);if(it.type==='obstacle')score+=5;}
+ }
+ if(jump>0){jump+=vy;vy-=.65;if(jump<=0){jump=0;vy=0;}}
+ score+=.035;draw();update();raf=requestAnimationFrame(loop);
+}
+function start(){
+ cancelAnimationFrame(raf);audio();x=1;target=1;jump=0;vy=0;items=[];score=0;coins=0;frame=0;tick=0;running=true;paused=false;held=0;
+ $('overlay').style.display='none';$('pause').textContent='Ⅱ ПАУЗА';music();draw();update();loop();
+}
+function move(d){if(running&&!paused)target=Math.max(0,Math.min(2,target+d));}
+function jumpNow(){if(!running||paused||jump>0)return;jump=1;vy=11;}
+function hold(d){if(!running||paused)return;held=d;move(d);}
+function release(){held=0;}
+let lastStartPress=0;
+function pressStart(e){
+ if(e){e.preventDefault();e.stopPropagation();}
+ const now=Date.now();if(now-lastStartPress<450)return;lastStartPress=now;
+ if(paused){paused=false;running=true;$('overlay').style.display='none';$('pause').textContent='Ⅱ ПАУЗА';music();loop();}
+ else start();
+}
+const startButton=$('start');
+startButton.addEventListener('click',pressStart);
+
+for(const [id,d] of [['left',-1],['right',1]]){
+ const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();hold(d);});
+ b.addEventListener('pointerup',release);b.addEventListener('pointerleave',release);b.addEventListener('pointercancel',release);
+}
+window.addEventListener('pointerup',release);
+$('jump').onclick=jumpNow;$('reset').onclick=start;
+$('pause').onclick=()=>{
+ if(!running)return;paused=!paused;$('pause').textContent=paused?'▶ ПРОДОЛЖИТЬ':'Ⅱ ПАУЗА';
+ if(paused){held=0;stopMusic();$('overlayTitle').textContent='ПАУЗА';$('overlayDesc').textContent='Продолжай, когда будешь готов!';$('start').textContent='▶ ПРОДОЛЖИТЬ';$('overlay').style.display='flex';}
+ else{$('overlay').style.display='none';music();loop();}
+};
+$('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'🔇 Звук ВЫКЛ':'🔊 Звук ВКЛ';if(muted)stopMusic();else if(running&&!paused){audio();music();}};
+window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' ','ArrowUp'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);if(e.key===' '||e.key==='ArrowUp')jumpNow();});
+window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')release();});
+draw();
+})();
+</script>
+</body>
+</html>
