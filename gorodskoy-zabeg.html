@@ -58,7 +58,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 (()=>{
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
 let audioContext=null,muted=false,musicTimer=null;
-let x=1,target=1,jump=0,vy=0,items=[],score=0,coins=0,best=0,frame=0,tick=0,running=false,paused=false,held=0,raf=0,speedMultiplier=1;
+let x=1,target=1,jump=0,vy=0,items=[],score=0,coins=0,best=0,frame=0,tick=0,running=false,paused=false,held=0,raf=0,speedMultiplier=1,nextRowScore=300;
 try{best=Number(localStorage.getItem('city-run-best')||0)}catch(e){}
 $('best').textContent=best;
 function audio(){try{if(!audioContext)audioContext=new(window.AudioContext||window.webkitAudioContext)();if(audioContext.state==='suspended')audioContext.resume()}catch(e){}}
@@ -99,12 +99,11 @@ function draw(){
 }
 function update(){ $('score').textContent=Math.floor(score);$('coins').textContent=coins;$('best').textContent=best;$('speedValue').textContent=Math.round(speedMultiplier)+'×'; }
 function spawn(){
- if(score>=300&&Math.random()<.35){
-  // После 300 очков иногда появляется сплошной ряд: его можно преодолеть только прыжком.
-  for(let lane=0;lane<3;lane++)items.push({lane,y:-35,type:'obstacle',kind:1,row:true});
- }else{
-  items.push({lane:Math.floor(Math.random()*3),y:-35,type:Math.random()<.7?'obstacle':'coin',kind:Math.floor(Math.random()*3)});
- }
+ items.push({lane:Math.floor(Math.random()*3),y:-35,type:Math.random()<.7?'obstacle':'coin',kind:Math.floor(Math.random()*3)});
+}
+function spawnRow(){
+ // Три препятствия одновременно перекрывают все три дорожки — ряд нужно перепрыгнуть.
+ for(let lane=0;lane<3;lane++)items.push({lane,y:-35,type:'obstacle',kind:1,row:true});
 }
 function finish(){
  running=false;held=0;stopMusic();beep(110,.4,'sawtooth',.1);setTimeout(()=>beep(220,.35),300);
@@ -117,6 +116,7 @@ function loop(){
  frame+=speedMultiplier;tick+=speedMultiplier;
  const spawnInterval=Math.max(12,60-Math.floor(score/100)*4); // каждые 100 очков препятствия появляются чаще
  if(tick>=spawnInterval){tick-=spawnInterval;spawn();}
+ while(score>=nextRowScore){spawnRow();nextRowScore+=50;}
  if(held)target=Math.max(0,Math.min(2,target+held*.035));
  x+=(target-x)*.52;
  for(let i=items.length-1;i>=0;i--){
@@ -131,7 +131,7 @@ function loop(){
  score+=.035*speedMultiplier;draw();update();raf=requestAnimationFrame(loop);
 }
 function start(){
- cancelAnimationFrame(raf);audio();x=1;target=1;jump=0;vy=0;items=[];score=0;coins=0;frame=0;tick=0;running=true;paused=false;held=0;
+ cancelAnimationFrame(raf);audio();x=1;target=1;jump=0;vy=0;items=[];score=0;coins=0;frame=0;tick=0;nextRowScore=300;running=true;paused=false;held=0;
  $('overlay').style.display='none';$('pause').textContent='Ⅱ ПАУЗА';music();draw();update();loop();
 }
 function move(d){if(running&&!paused)target=Math.max(0,Math.min(2,target+d));}
