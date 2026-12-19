@@ -35,6 +35,22 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 .skin-preview-canvas{display:block;width:100%;height:112px;margin:0 auto 4px;background:linear-gradient(180deg,#182945,#304766);border-radius:9px}
 .skin-card small{display:block;opacity:.8;margin:4px 0 8px}
 .skin-card button{width:100%;padding:10px 5px;font-size:13px}
+.wardrobe{display:grid;gap:12px}
+.wardrobe-preview{background:linear-gradient(180deg,#182945,#304766);border-radius:13px;padding:8px;text-align:center}
+#wardrobeRobot{display:block;width:100%;max-width:260px;height:300px;margin:0 auto;touch-action:manipulation}
+.tap-hint{font-size:12px;opacity:.8;text-align:center}
+.wardrobe-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.wardrobe-categories .category{padding:11px 5px;font-size:14px;background:#293b59}
+.wardrobe-categories .category.active{background:#7651d8;outline:2px solid #c4b5fd}
+.item-picker{background:#243958;border:1px solid #456080;border-radius:12px;padding:12px;display:grid;gap:10px}
+.picker-title{display:flex;justify-content:space-between;gap:8px}
+#itemRange{width:100%;accent-color:#a78bfa}
+.item-choice{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;font-size:16px}
+.item-choice span{font-size:30px}
+.picker-actions{display:grid;grid-template-columns:1fr 48px 48px;gap:7px}
+.picker-actions button{padding:11px 5px;font-size:13px}
+#itemAction{background:#16a34a}
+
 </style>
 </head>
 <body>
@@ -48,7 +64,22 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
   <button id="shopToggle" style="background:#8b5cf6">🛍️ МАГАЗИН СКИНОВ</button>
   <section class="shop-panel" id="shopPanel">
     <div class="shop-head"><strong>🛍️ МАГАЗИН КОСТЮМОВ</strong><strong>🪙 <span id="wallet">0</span></strong></div>
-    <div class="skin-grid" id="skinGrid"></div>
+    <div class="wardrobe">
+      <div class="wardrobe-preview"><canvas id="wardrobeRobot" width="260" height="300" aria-label="Нажми на часть робота, чтобы выбрать одежду"></canvas><div class="tap-hint">Нажимай на обувь, живот, штаны или голову робота</div></div>
+      <div class="wardrobe-categories">
+        <button class="category active" data-category="shoes">👟 Обувь</button>
+        <button class="category" data-category="top">🧥 Кофточка</button>
+        <button class="category" data-category="pants">👖 Штаны</button>
+        <button class="category" data-category="hat">🧢 Головные уборы</button>
+      </div>
+      <div class="item-picker">
+        <div class="picker-title"><strong id="itemName">Обувь</strong><span id="itemPrice">Бесплатно</span></div>
+        <input id="itemRange" type="range" min="0" max="3" step="1" value="0" aria-label="Выбрать предмет" />
+        <div class="item-choice"><span id="itemIcon">👟</span><strong id="itemLabel">Стандартные кроссовки</strong></div>
+        <div class="picker-actions"><button id="itemAction" class="primary">НАДЕТЬ</button><button id="itemPrev">◀</button><button id="itemNext">▶</button></div>
+        <div class="tap-hint" id="itemStatus">Выбери вещь и нажми «Купить» или «Надеть».</div>
+      </div>
+    </div>
     <button id="shopClose" style="background:#475569">ЗАКРЫТЬ</button>
   </section>
   <div class="speed-control" style="background:#202d48;padding:10px 12px;border-radius:10px;display:flex;align-items:center;gap:12px">
@@ -78,6 +109,43 @@ let audioContext=null,muted=false,musicTimer=null;
 let x=1,target=1,playerLane=1,jump=0,vy=0,duck=0,items=[],score=0,coins=0,best=0,hearts=3,frame=0,tick=0,running=false,paused=false,held=0,raf=0,speedMultiplier=1,nextSignScore=180,nextCoinBatchScore=200,nextObstacleBatchScore=50,coinSpawnQueue=0,obstacleSpawnQueue=0,obstacleSpawnTick=0;
 const skins=[{id:'default',name:'Классика',price:0,color:'#62d8e8',head:'#b6f0f4',icon:'🤖'},{id:'fire',name:'Огненный',price:50,color:'#f97316',head:'#fed7aa',icon:'🔥'},{id:'ninja',name:'Ниндзя',price:100,color:'#8b5cf6',head:'#c4b5fd',icon:'🥷'},{id:'gold',name:'Золотой',price:180,color:'#eab308',head:'#fef08a',icon:'👑'},{id:'ice',name:'Ледяной',price:300,color:'#38bdf8',head:'#e0f2fe',icon:'❄️'}];
 let ownedSkins=['default'],equippedSkin='default';
+const wardrobe={
+ shoes:[{name:'Стандартные кроссовки',icon:'👟',price:0,color:'#dceaf3'},{name:'Огненные кроссовки',icon:'🔥',price:35,color:'#f97316'},{name:'Неоновые кроссовки',icon:'✨',price:65,color:'#22d3ee'},{name:'Золотые кроссовки',icon:'👑',price:100,color:'#facc15'},{name:'Ледяные кроссовки',icon:'❄️',price:130,color:'#7dd3fc'}],
+ top:[{name:'Стандартная броня',icon:'🤖',price:0,color:'#b9d0df'},{name:'Красная куртка',icon:'🧥',price:45,color:'#ef4444'},{name:'Фиолетовая кофта',icon:'💜',price:75,color:'#8b5cf6'},{name:'Зелёная броня',icon:'🟢',price:105,color:'#22c55e'},{name:'Золотая броня',icon:'🌟',price:150,color:'#eab308'}],
+ pants:[{name:'Стандартные штаны',icon:'👖',price:0,color:'#68859d'},{name:'Тёмные штаны',icon:'🖤',price:35,color:'#334155'},{name:'Красные штаны',icon:'❤️',price:60,color:'#dc2626'},{name:'Неоновые штаны',icon:'💠',price:90,color:'#06b6d4'},{name:'Золотые штаны',icon:'✨',price:125,color:'#ca8a04'}],
+ hat:[{name:'Без головного убора',icon:'🤖',price:0,color:'#b9d0df'},{name:'Кепка',icon:'🧢',price:40,color:'#ef4444'},{name:'Панамка',icon:'👒',price:65,color:'#facc15'},{name:'Корона',icon:'👑',price:110,color:'#eab308'},{name:'Шляпа',icon:'🎩',price:140,color:'#334155'}]
+};
+const categoryNames={shoes:'Обувь',top:'Кофточка',pants:'Штаны',hat:'Головные уборы'};
+let wardrobeOwned={shoes:[0],top:[0],pants:[0],hat:[0]},wardrobeEquipped={shoes:0,top:0,pants:0,hat:0},wardrobeCategory='shoes',wardrobeIndex=0;
+try{wardrobeOwned=JSON.parse(localStorage.getItem('city-run-wardrobe-owned')||'null')||wardrobeOwned;wardrobeEquipped=JSON.parse(localStorage.getItem('city-run-wardrobe-equipped')||'null')||wardrobeEquipped;}catch(e){}
+function saveWardrobe(){try{localStorage.setItem('city-run-wardrobe-owned',JSON.stringify(wardrobeOwned));localStorage.setItem('city-run-wardrobe-equipped',JSON.stringify(wardrobeEquipped));}catch(e){}}
+function wardrobeItem(){return wardrobe[wardrobeCategory][wardrobeIndex];}
+function drawWardrobePreview(){
+ const cv=$('wardrobeRobot'),g=cv.getContext('2d');g.clearRect(0,0,260,300);g.fillStyle='#182945';g.fillRect(0,0,260,300);
+ drawRobot(g,130,38,1.65,skins.find(s=>s.id===equippedSkin)||skins[0],1.1,false);
+ const parts=[['shoes',wardrobeEquipped.shoes,130,238],['top',wardrobeEquipped.top,130,166],['pants',wardrobeEquipped.pants,130,216],['hat',wardrobeEquipped.hat,130,83]];
+ for(const [cat,index,px,py] of parts){const item=wardrobe[cat][index];if(!item||index===0)continue;g.save();g.font='30px system-ui';g.textAlign='center';g.fillText(item.icon,px,py);g.restore();}
+}
+function renderWardrobe(){
+ $('wallet').textContent=coins;
+ document.querySelectorAll('.category').forEach(b=>b.classList.toggle('active',b.dataset.category===wardrobeCategory));
+ const item=wardrobeItem(),owned=wardrobeOwned[wardrobeCategory].includes(wardrobeIndex),active=wardrobeEquipped[wardrobeCategory]===wardrobeIndex;
+ $('itemName').textContent=categoryNames[wardrobeCategory];$('itemRange').max=wardrobe[wardrobeCategory].length-1;$('itemRange').value=wardrobeIndex;
+ $('itemPrice').textContent=item.price===0?'Бесплатно':'🪙 '+item.price+' монет';$('itemIcon').textContent=item.icon;$('itemLabel').textContent=item.name;
+ $('itemAction').textContent=active?'УЖЕ НАДЕТО':owned?'НАДЕТЬ':'КУПИТЬ · '+item.price+' 🪙';$('itemAction').disabled=active;
+ $('itemAction').style.background=active?'#475569':owned?'#2563eb':'#16a34a';
+ $('itemStatus').textContent=active?'Эта вещь уже надета.':owned?'Ты уже купил эту вещь — можешь надеть её бесплатно.':'Купи вещь за монеты, чтобы потом надевать её когда захочешь.';
+ drawWardrobePreview();update();
+}
+function selectWardrobeCategory(cat){if(!wardrobe[cat])return;wardrobeCategory=cat;wardrobeIndex=wardrobeEquipped[cat]||0;renderWardrobe();}
+function changeWardrobeItem(delta){wardrobeIndex=Math.max(0,Math.min(wardrobe[wardrobeCategory].length-1,wardrobeIndex+delta));renderWardrobe();}
+function activateWardrobeItem(){
+ const item=wardrobeItem(),owned=wardrobeOwned[wardrobeCategory].includes(wardrobeIndex);
+ if(owned){wardrobeEquipped[wardrobeCategory]=wardrobeIndex;saveWardrobe();renderWardrobe();draw();return;}
+ if(coins<item.price){$('itemStatus').textContent='Не хватает монет! Собирай монетки во время забега.';return;}
+ coins-=item.price;wardrobeOwned[wardrobeCategory].push(wardrobeIndex);wardrobeEquipped[wardrobeCategory]=wardrobeIndex;saveWardrobe();renderWardrobe();draw();
+}
+
 try{coins=Number(localStorage.getItem('city-run-coins')||0);ownedSkins=JSON.parse(localStorage.getItem('city-run-owned-skins')||'["default"]');equippedSkin=localStorage.getItem('city-run-equipped-skin')||'default';if(!Array.isArray(ownedSkins))ownedSkins=['default'];if(!ownedSkins.includes('default'))ownedSkins.unshift('default');if(!skins.some(s=>s.id===equippedSkin)||!ownedSkins.includes(equippedSkin))equippedSkin='default';}catch(e){coins=0;ownedSkins=['default'];equippedSkin='default';}
 function saveShop(){try{localStorage.setItem('city-run-coins',String(coins));localStorage.setItem('city-run-owned-skins',JSON.stringify(ownedSkins));localStorage.setItem('city-run-equipped-skin',equippedSkin);}catch(e){}}
 function renderShop(){ $('wallet').textContent=coins;$('skinGrid').innerHTML=skins.map(s=>{const owned=ownedSkins.includes(s.id),active=equippedSkin===s.id;return `<div class="skin-card"><canvas class="skin-preview-canvas" data-preview="${s.id}" width="180" height="112"></canvas><strong>${s.name}</strong><small>${s.price===0?'Бесплатно':'🪙 '+s.price+' монет'}</small><button data-skin="${s.id}" ${active?'disabled':''} style="background:${active?'#16a34a':owned?'#2563eb':'#475569'}">${active?'НАДЕТО':owned?'НАДЕТЬ':'КУПИТЬ'}</button></div>`}).join('');$('skinGrid').querySelectorAll('canvas[data-preview]').forEach(c=>{const s=skins.find(v=>v.id===c.dataset.preview),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);drawRobot(g,90,5,.78,s,1.1,false);}); }
@@ -159,6 +227,15 @@ function drawRobot(g,cx,top,scale,skin,phase,ducked){
  g.save();g.shadowColor=accent;g.shadowBlur=9;g.fillStyle=accent;g.beginPath();g.ellipse(cx-6,headY+14,3.1,4,0,0,Math.PI*2);g.ellipse(cx+6,headY+14,3.1,4,0,0,Math.PI*2);g.fill();g.restore();
  g.strokeStyle=accent;g.lineWidth=1.7;g.beginPath();g.arc(cx,headY+20,5,.18,Math.PI-.18);g.stroke();
  line(cx-9,headY+3,cx-4,headY+3,1,'rgba(255,255,255,.8)');line(cx+4,headY+3,cx+9,headY+3,1,'rgba(255,255,255,.8)');
+ // Надетые предметы гардероба
+ const outfit=typeof wardrobeEquipped!=='undefined'?wardrobeEquipped:null;
+ if(outfit){
+  const shoe=wardrobe.shoes[outfit.shoes],topItem=wardrobe.top[outfit.top],pants=wardrobe.pants[outfit.pants],hat=wardrobe.hat[outfit.hat];
+  if(topItem&&outfit.top!==0){g.fillStyle=topItem.color;g.beginPath();g.roundRect(cx-16,bodyY+4,32,29,7);g.fill();g.strokeStyle='#ffffff88';g.lineWidth=2;g.stroke();}
+  if(pants&&outfit.pants!==0){g.fillStyle=pants.color;g.fillRect(cx-15,hipY-1,30,23);g.fillStyle='#ffffff66';g.fillRect(cx-2,hipY+2,4,18);}
+  if(shoe&&outfit.shoes!==0){g.fillStyle=shoe.color;g.beginPath();g.roundRect(cx-29,top+102,25,11,5);g.roundRect(cx+4,top+102,25,11,5);g.fill();g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke();}
+  if(hat&&outfit.hat!==0){g.fillStyle=hat.color;g.beginPath();g.roundRect(cx-17,headY-5,34,7,3);g.fill();g.beginPath();g.roundRect(cx-12,headY-16,24,13,5);g.fill();g.strokeStyle='#fff';g.lineWidth=1;g.stroke();}
+ }
  g.restore();
 }
 function draw(){
@@ -298,10 +375,13 @@ $('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'🔇 Звук
 window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' ','ArrowUp'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);if(e.key===' '||e.key==='ArrowUp')jumpNow()});
 window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')release()});
 draw();
-$('shopToggle').onclick=()=>{renderShop();$('shopPanel').classList.toggle('open');};
+$('shopToggle').onclick=()=>{$('shopPanel').classList.toggle('open');if($('shopPanel').classList.contains('open'))renderWardrobe();};
 $('shopClose').onclick=()=>$('shopPanel').classList.remove('open');
-$('skinGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-skin]');if(!b)return;const s=skins.find(v=>v.id===b.dataset.skin);if(!s)return;if(ownedSkins.includes(s.id)){equippedSkin=s.id;saveShop();renderShop();draw();return;}if(coins>=s.price){coins-=s.price;ownedSkins.push(s.id);equippedSkin=s.id;saveShop();renderShop();update();draw();}else{b.textContent='НЕ ХВАТАЕТ МОНЕТ';setTimeout(renderShop,1000);}});
-renderShop();update();
+document.querySelectorAll('.category').forEach(b=>b.addEventListener('click',()=>selectWardrobeCategory(b.dataset.category)));
+$('itemRange').addEventListener('input',e=>{wardrobeIndex=Number(e.target.value);renderWardrobe();});
+$('itemPrev').onclick=()=>changeWardrobeItem(-1);$('itemNext').onclick=()=>changeWardrobeItem(1);$('itemAction').onclick=activateWardrobeItem;
+$('wardrobeRobot').addEventListener('pointerdown',e=>{const rect=e.currentTarget.getBoundingClientRect(),px=(e.clientX-rect.left)/rect.width*260,py=(e.clientY-rect.top)/rect.height*300;if(py<125)selectWardrobeCategory('hat');else if(py<190)selectWardrobeCategory('top');else if(py<240)selectWardrobeCategory('pants');else selectWardrobeCategory('shoes');});
+renderWardrobe();update();
 })();
 </script>
 </body>
