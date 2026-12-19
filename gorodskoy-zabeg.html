@@ -58,7 +58,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 (()=>{
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
 let audioContext=null,muted=false,musicTimer=null;
-let x=1,target=1,playerLane=1,jump=0,vy=0,duck=0,items=[],score=0,coins=0,best=0,frame=0,tick=0,running=false,paused=false,held=0,raf=0,speedMultiplier=1,nextRowScore=600,nextSignScore=180;
+let x=1,target=1,playerLane=1,jump=0,vy=0,duck=0,items=[],score=0,coins=0,best=0,frame=0,tick=0,running=false,paused=false,held=0,raf=0,speedMultiplier=1,nextSignScore=180,nextCoinBatchScore=100,nextObstacleBatchScore=50,coinSpawnQueue=0,obstacleSpawnQueue=0;
 let rightLanePhase='none',rightLaneTimer=0,closedLane=2,closedLane2=-1,laneClosureCount=0,lastLaneSfxTime=0,nextMilestone=100,nextLaneClosure=100,falling=false,fallY=0;
 try{best=Number(localStorage.getItem('city-run-best')||0)}catch(e){}
 $('best').textContent=best;
@@ -120,27 +120,12 @@ function draw(){
  ctx.fillStyle='#8be6ee';ctx.fillRect(px-19,py+82,14,17);ctx.fillRect(px+5,py+82,14,17);ctx.globalAlpha=1;
 }
 function update(){ $('score').textContent=Math.floor(score);$('coins').textContent=coins;$('best').textContent=best;$('speedValue').textContent=Math.round(speedMultiplier)+'×'; }
-function spawn(){
- // Независимые вероятности: препятствие 80%, монетка 60%.
- // Если появляются оба предмета, размещаем их на разных открытых полосах.
+function spawn(type){
  const closedSet=[closedLane,...(closedLane2>=0?[closedLane2]:[])];
  const openLanes=[0,1,2].filter(lane=>rightLanePhase!=='closed'||!closedSet.includes(lane));
- const makeObstacle=Math.random()<.90;
- const makeCoin=Math.random()<.90;
- if(makeObstacle&&makeCoin&&openLanes.length>1){
-  const firstIndex=Math.floor(Math.random()*openLanes.length);
-  const obstacleLane=openLanes[firstIndex];
-  const remaining=openLanes.filter(lane=>lane!==obstacleLane);
-  const coinLane=remaining[Math.floor(Math.random()*remaining.length)];
-  items.push({lane:obstacleLane,y:-35,type:'obstacle',kind:Math.floor(Math.random()*3)});
-  items.push({lane:coinLane,y:-35,type:'coin',kind:0});
- }else if(makeObstacle){
-  const lane=openLanes[Math.floor(Math.random()*openLanes.length)];
-  items.push({lane,y:-35,type:'obstacle',kind:Math.floor(Math.random()*3)});
- }else if(makeCoin){
-  const lane=openLanes[Math.floor(Math.random()*openLanes.length)];
-  items.push({lane,y:-35,type:'coin',kind:0});
- }
+ if(!openLanes.length)return;
+ const lane=openLanes[Math.floor(Math.random()*openLanes.length)];
+ items.push({lane,y:-35,type,kind:type==='obstacle'?Math.floor(Math.random()*3):0});
 }
 function spawnRow(){
  // Каждый ряд использует все три цвета, но порядок цветов меняется.
@@ -159,10 +144,15 @@ function loop(){
  frame+=speedMultiplier;tick+=1;if(score>=nextMilestone){milestoneSfx();nextMilestone+=100;}
  if(rightLanePhase==='none'&&score>=nextLaneClosure){laneClosureCount++;closedLane2=-1;if(Math.floor(score)>=500){closedLane=0;closedLane2=2;}else if(laneClosureCount===1){closedLane=2;}else if(laneClosureCount===2){closedLane=0;}else{const choices=[0,1,2].filter(l=>l!==closedLane);closedLane=choices[Math.floor(Math.random()*choices.length)];}rightLanePhase='warning';rightLaneTimer=90;nextLaneClosure+=100;alertSfx();}
  if(rightLanePhase!=='none'){rightLaneTimer--;if(rightLaneTimer<=0){if(rightLanePhase==='warning'){rightLanePhase='solid';rightLaneTimer=45;alertSfx();}else if(rightLanePhase==='solid'){rightLanePhase='closed';rightLaneTimer=300;items=items.filter(it=>it.lane!==closedLane&&it.lane!==closedLane2);if(playerLane===closedLane||playerLane===closedLane2){const safeLane=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);playerLane=safeLane;x=safeLane;target=safeLane;}}else{rightLanePhase='none';rightLaneTimer=0;}}}
- const spawnInterval=80; // предметы появляются чаще
- if(tick>=spawnInterval){tick-=spawnInterval;spawn();}
+ while(score>=nextCoinBatchScore){coinSpawnQueue+=10;nextCoinBatchScore+=100;}
+ while(score>=nextObstacleBatchScore){obstacleSpawnQueue+=10;nextObstacleBatchScore+=50;}
+ const spawnInterval=80;
+ if(tick>=spawnInterval&&(coinSpawnQueue>0||obstacleSpawnQueue>0)){
+  tick-=spawnInterval;
+  if(obstacleSpawnQueue>0){spawn('obstacle');obstacleSpawnQueue--;}
+  else{spawn('coin');coinSpawnQueue--;}
+ }
  if(score>=nextSignScore){items.push({lane:playerLane,y:-90,type:'sign'});nextSignScore+=180;}
- while(score>=nextRowScore){spawnRow();nextRowScore+=300;}
  if(held){let next=Math.max(0,Math.min(2,target+held*.035));if(rightLanePhase==='closed'&&(Math.round(next)===closedLane||Math.round(next)===closedLane2))next=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);target=next;}
  if(rightLanePhase==='closed'&&(playerLane===closedLane||playerLane===closedLane2)){const safeLane=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);playerLane=safeLane;target=safeLane;}
  x+=(target-x)*.52;
@@ -181,7 +171,7 @@ function loop(){
  score+=.035*speedMultiplier;draw();update();raf=requestAnimationFrame(loop);
 }
 function start(){
- cancelAnimationFrame(raf);audio();x=1;target=1;playerLane=1;jump=0;vy=0;duck=0;falling=false;fallY=0;items=[];score=0;coins=0;frame=0;tick=0;nextRowScore=300;nextSignScore=180;nextMilestone=100;nextLaneClosure=100;rightLanePhase='none';rightLaneTimer=0;closedLane=2;closedLane2=-1;laneClosureCount=0;running=true;paused=false;held=0;
+ cancelAnimationFrame(raf);audio();x=1;target=1;playerLane=1;jump=0;vy=0;duck=0;falling=false;fallY=0;items=[];score=0;coins=0;frame=0;tick=0;nextSignScore=180;nextCoinBatchScore=100;nextObstacleBatchScore=50;coinSpawnQueue=0;obstacleSpawnQueue=0;nextMilestone=100;nextLaneClosure=100;rightLanePhase='none';rightLaneTimer=0;closedLane=2;closedLane2=-1;laneClosureCount=0;running=true;paused=false;held=0;
  $('overlay').style.display='none';$('pause').textContent='Ⅱ ПАУЗА';startSfx();music();draw();update();loop();
 }
 function move(d){
