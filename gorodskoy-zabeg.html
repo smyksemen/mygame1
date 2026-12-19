@@ -129,7 +129,7 @@ function finish(){
 }
 function loop(){
  if(!running||paused)return;
- if(falling){x+=(2-x)*.22;fallY+=9;frame+=speedMultiplier;draw();if(fallY>=190){falling=false;finish();return;}raf=requestAnimationFrame(loop);return;}
+ if(falling){if(x<1.94){x+=(2-x)*.22;}else{fallY+=9;}frame+=speedMultiplier;draw();if(fallY>=190){falling=false;finish();return;}raf=requestAnimationFrame(loop);return;}
  frame+=speedMultiplier;tick+=1;if(score>=nextMilestone){milestoneSfx();nextMilestone+=100;}
  if(rightLanePhase==='none'&&score>=nextLaneClosure){closedLane=2;rightLanePhase='warning';rightLaneTimer=90;nextLaneClosure+=100;alertSfx();}
  if(rightLanePhase!=='none'){rightLaneTimer--;if(rightLaneTimer<=0){if(rightLanePhase==='warning'){rightLanePhase='solid';rightLaneTimer=45;alertSfx();}else if(rightLanePhase==='solid'){rightLanePhase='closed';rightLaneTimer=300;items=items.filter(it=>it.lane!==closedLane);if(Math.round(x)===closedLane){const safeLane=closedLane===1?0:1;x=safeLane;target=safeLane;}}else{rightLanePhase='none';rightLaneTimer=0;}}}
