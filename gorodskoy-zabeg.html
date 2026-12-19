@@ -125,7 +125,13 @@ function drawWardrobePreview(){
 }
 function animateWardrobePreview(){
  const panel=$('shopPanel');
- if(panel&&panel.classList.contains('open'))drawWardrobePreview();
+ if(panel&&panel.classList.contains('open')){
+  drawWardrobePreview();
+  $('skinGrid').querySelectorAll('canvas[data-preview]').forEach(cv=>{
+   const s=skins.find(v=>v.id===cv.dataset.preview),g=cv.getContext('2d');
+   g.clearRect(0,0,cv.width,cv.height);drawRobot(g,90,5,.78,s,performance.now()/180,false);
+  });
+ }
  requestAnimationFrame(animateWardrobePreview);
 }
 function renderWardrobe(){
@@ -200,7 +206,18 @@ function drawRobot(g,cx,top,scale,skin,phase,ducked){
  const metal=g.createLinearGradient(cx-24,top,cx+24,top+110);metal.addColorStop(0,'#ffffff');metal.addColorStop(.35,'#b9d0df');metal.addColorStop(.72,'#68859d');metal.addColorStop(1,'#edfaff');
  const dark='#263b52';
  g.save();g.translate(cx,top);g.scale(scale,scale);g.translate(-cx,-top);
- g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI*2);g.fill();
+ if(skin.id==='fire'){
+ const flicker=Math.sin(phase*2.7),flicker2=Math.cos(phase*3.1);
+ g.save();g.globalAlpha=.92;
+ for(const side of [-1,1]){
+  const fx=cx+side*(25+flicker*2),fy=top+75+flicker2*3;
+  g.fillStyle='#ef4444';g.beginPath();g.moveTo(fx-8,fy+18);g.quadraticCurveTo(fx-15,fy+2+flicker*3,fx-3,fy-13-flicker2*3);g.quadraticCurveTo(fx-2,fy+1,fx+7,fy-5+flicker*2);g.quadraticCurveTo(fx+13,fy+10,fx+8,fy+18);g.closePath();g.fill();
+  g.fillStyle='#f97316';g.beginPath();g.moveTo(fx-4,fy+16);g.quadraticCurveTo(fx-8,fy+4,fx+1,fy-7-flicker*2);g.quadraticCurveTo(fx+1,fy+4,fx+5,fy+16);g.closePath();g.fill();
+  g.fillStyle='#fde68a';g.beginPath();g.ellipse(fx+1,fy+12,2.5,5,0,0,Math.PI*2);g.fill();
+ }
+ g.restore();
+}
+g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI*2);g.fill();
  // Роботические ноги с шарнирами
  const legs=[{x:cx+8,kx:cx+12-stride*9,ky:top+92-liftB*.4,fx:cx+17-stride*15,fy:top+108-liftB},{x:cx-8,kx:cx-12+stride*9,ky:top+92-liftA*.4,fx:cx-17+stride*15,fy:top+108-liftA}];
  for(const l of legs){
