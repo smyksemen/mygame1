@@ -58,7 +58,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 (()=>{
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
 let audioContext=null,muted=false,musicTimer=null;
-let x=1,target=1,playerLane=1,jump=0,vy=0,duck=0,items=[],score=0,coins=0,best=0,frame=0,tick=0,running=false,paused=false,held=0,raf=0,speedMultiplier=1,nextRowScore=600,nextSignScore=360;
+let x=1,target=1,playerLane=1,jump=0,vy=0,duck=0,items=[],score=0,coins=0,best=0,frame=0,tick=0,running=false,paused=false,held=0,raf=0,speedMultiplier=1,nextRowScore=600,nextSignScore=180;
 let rightLanePhase='none',rightLaneTimer=0,closedLane=2,closedLane2=-1,laneClosureCount=0,lastLaneSfxTime=0,nextMilestone=100,nextLaneClosure=100,falling=false,fallY=0;
 try{best=Number(localStorage.getItem('city-run-best')||0)}catch(e){}
 $('best').textContent=best;
@@ -161,7 +161,7 @@ function loop(){
  if(rightLanePhase!=='none'){rightLaneTimer--;if(rightLaneTimer<=0){if(rightLanePhase==='warning'){rightLanePhase='solid';rightLaneTimer=45;alertSfx();}else if(rightLanePhase==='solid'){rightLanePhase='closed';rightLaneTimer=300;items=items.filter(it=>it.lane!==closedLane&&it.lane!==closedLane2);if(playerLane===closedLane||playerLane===closedLane2){const safeLane=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);playerLane=safeLane;x=safeLane;target=safeLane;}}else{rightLanePhase='none';rightLaneTimer=0;}}}
  const spawnInterval=80; // предметы появляются чаще
  if(tick>=spawnInterval){tick-=spawnInterval;spawn();}
- if(score>=nextSignScore){items.push({lane:playerLane,y:-90,type:'sign'});nextSignScore+=360;}
+ if(score>=nextSignScore){items.push({lane:playerLane,y:-90,type:'sign'});nextSignScore+=180;}
  while(score>=nextRowScore){spawnRow();nextRowScore+=300;}
  if(held){let next=Math.max(0,Math.min(2,target+held*.035));if(rightLanePhase==='closed'&&(Math.round(next)===closedLane||Math.round(next)===closedLane2))next=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);target=next;}
  if(rightLanePhase==='closed'&&(playerLane===closedLane||playerLane===closedLane2)){const safeLane=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);playerLane=safeLane;target=safeLane;}
