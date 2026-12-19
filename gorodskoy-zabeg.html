@@ -328,7 +328,7 @@ function loop(){
   const hitY=it.type==='sign'?it.y+Math.sin(frame/8+it.lane)*11:it.y;
   if(!(rightLanePhase!=='none'&&(it.lane===closedLane||it.lane===closedLane2))&&Math.abs(hitY-590)<(it.type==='coin'&&magnetTimer>0?34:20)&&Math.abs(it.lane-x)<(it.type==='coin'&&magnetTimer>0?.55:.36)){
    if(it.type==='sign'){if(duck<=0){finish();return;}items.splice(i,1);continue;}
-   if(it.type==='coin'){coins+=10;saveShop();score=Math.floor(score)+10;beep(850);setTimeout(()=>beep(1200),80);items.splice(i,1);continue;}
+   if(it.type==='coin'){coins++;saveShop();score=Math.floor(score)+10;beep(850);setTimeout(()=>beep(1200),80);items.splice(i,1);continue;}
    if(it.type==='magnet'){magnetTimer=420;powerupSfx();items.splice(i,1);continue;}
    if(it.type==='shield'){shieldCharges=1;powerupSfx();items.splice(i,1);continue;}
    if(jump<30){items.splice(i,1);if(shieldCharges>0){shieldCharges=0;shieldSfx();}else{hearts--;heartLostSfx();}update();if(hearts<=0){hearts=0;finish();return;}continue;}
