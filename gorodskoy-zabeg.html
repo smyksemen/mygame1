@@ -398,7 +398,7 @@ function draw(){
    }
   }
  }
- if(roadGoneTimer<=0){
+ {
  ctx.fillStyle='#252d4b';ctx.fillRect(140,0,320,700);
  if(extraLaneTimer>0){ctx.fillStyle='#252d4b';ctx.fillRect(460,0,106,700);ctx.fillStyle='#7adcec';ctx.fillRect(460,0,4,700);ctx.fillRect(564,0,4,700);}
  const closingLanes=[closedLane,...(closedLane2>=0?[closedLane2]:[])];
