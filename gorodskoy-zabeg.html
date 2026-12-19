@@ -217,13 +217,7 @@ canvas.addEventListener('pointerup',e=>{
  if(!running||paused)return;
  const swipeDx=e.clientX-touchStartX;
  
- // Нажатие на закрытую полосу дороги приводит к окончанию игры.
- if(!touchMoved&&rightLanePhase==='closed'){
-  const rect=canvas.getBoundingClientRect();
-  const roadX=(touchStartX-rect.left)/rect.width*600;
-  const tappedLane=Math.floor((roadX-140)/106);
-  if(roadX>=140&&roadX<458&&(tappedLane===closedLane||tappedLane===closedLane2)){finish();return;}
- }
+ // Простое нажатие на закрытую дорогу не приводит к проигрышу.
  if(Math.abs(swipeDx)>28){move(swipeDx>0?1:-1);return;}
  const dy=e.clientY-touchStartY;
  if(dy < -28)jumpNow();
