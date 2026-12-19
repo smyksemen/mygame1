@@ -146,7 +146,7 @@ function loop(){
  if(rightLanePhase!=='none'){rightLaneTimer--;if(rightLaneTimer<=0){if(rightLanePhase==='warning'){rightLanePhase='solid';rightLaneTimer=45;alertSfx();}else if(rightLanePhase==='solid'){rightLanePhase='closed';rightLaneTimer=300;items=items.filter(it=>it.lane!==closedLane&&it.lane!==closedLane2);if(playerLane===closedLane||playerLane===closedLane2){const safeLane=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);playerLane=safeLane;x=safeLane;target=safeLane;}}else{rightLanePhase='none';rightLaneTimer=0;}}}
  while(score>=nextCoinBatchScore){coinSpawnQueue+=10;nextCoinBatchScore+=100;}
  // Препятствия появляются постоянно с самого начала игры — независимо от счёта.
- if(++obstacleSpawnTick>=80){obstacleSpawnTick=0;spawn('obstacle');}
+ if(++obstacleSpawnTick>=55){obstacleSpawnTick=0;spawn('obstacle');}
  // Монетки появляются отдельно и не задерживают препятствия.
  if(tick>=80&&coinSpawnQueue>0){tick-=80;spawn('coin');coinSpawnQueue--;}
  if(score>=nextSignScore){items.push({lane:playerLane,y:-90,type:'sign'});nextSignScore+=180;}
@@ -168,7 +168,7 @@ function loop(){
  score+=.035*speedMultiplier;draw();update();raf=requestAnimationFrame(loop);
 }
 function start(){
- cancelAnimationFrame(raf);audio();x=1;target=1;playerLane=1;jump=0;vy=0;duck=0;falling=false;fallY=0;items=[];score=0;coins=0;frame=0;tick=0;nextSignScore=180;nextCoinBatchScore=200;nextObstacleBatchScore=50;coinSpawnQueue=0;obstacleSpawnQueue=0;obstacleSpawnTick=0;nextMilestone=100;nextLaneClosure=100;rightLanePhase='none';rightLaneTimer=0;closedLane=2;closedLane2=-1;laneClosureCount=0;running=true;paused=false;held=0;
+ cancelAnimationFrame(raf);audio();x=1;target=1;playerLane=1;jump=0;vy=0;duck=0;falling=false;fallY=0;items=[];score=0;coins=0;frame=0;tick=0;nextSignScore=180;nextCoinBatchScore=200;coinSpawnQueue=0;obstacleSpawnTick=0;spawn('obstacle');nextMilestone=100;nextLaneClosure=100;rightLanePhase='none';rightLaneTimer=0;closedLane=2;closedLane2=-1;laneClosureCount=0;running=true;paused=false;held=0;
  $('overlay').style.display='none';$('pause').textContent='Ⅱ ПАУЗА';startSfx();music();draw();update();loop();
 }
 function move(d){
