@@ -9,9 +9,12 @@
 *{box-sizing:border-box}
 body{margin:0;padding:14px;background:#0b1223;color:#fff;font-family:system-ui,-apple-system,Arial,sans-serif}
 .game{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900}.top-right{display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:8px;flex-shrink:0}.top-hearts{display:inline-flex;align-items:center;order:1;font-size:22px;line-height:1;white-space:nowrap;background:#202d48;padding:10px;border-radius:10px;letter-spacing:1px}.top-right #sound{order:2;white-space:nowrap}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900}
+.top-right{display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:8px;flex-shrink:0}
+.top-right #hearts{display:inline-flex;align-items:center;order:1;font-size:22px;line-height:1;white-space:nowrap;background:#202d48;padding:10px;border-radius:10px;letter-spacing:1px;margin:0}
+.top-right #sound{order:2;white-space:nowrap;margin:0}
 .stats,.controls,.actions{display:grid;gap:8px}
-.stats{grid-template-columns:repeat(4,1fr)}
+.stats{grid-template-columns:repeat(3,1fr)}
 .stat{background:#202d48;text-align:center;padding:9px 4px;border-radius:10px;font-size:12px}
 .stat strong{display:block;font-size:22px}
 button{border:0;border-radius:12px;background:#293b59;color:white;padding:14px 8px;font-size:16px;font-weight:800;touch-action: manipulation}
@@ -28,7 +31,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 </head>
 <body>
 <main class="game">
-  <div class="top"><div>🏃 ГОРОДСКОЙ ЗАБЕГ</div><div class="top-right"><strong class="top-hearts" id="hearts">❤️❤️❤️</strong><button id="sound" class="primary">🔊 Звук ВКЛ</button></div></div>
+  <div class="top"><div>🏃 ГОРОДСКОЙ ЗАБЕГ</div><div class="top-right"><strong id="hearts">❤️❤️❤️</strong><button id="sound" class="primary">🔊 Звук ВКЛ</button></div></div>
   <div class="stats">
     <div class="stat">ОЧКИ<strong id="score">0</strong></div>
     <div class="stat">МОНЕТЫ<strong id="coins">0</strong></div>
@@ -55,7 +58,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
   <div class="hint">Влево/вправо — двигаться · вверх — прыгнуть · вниз — проскользнуть под летающей табличкой ↓.</div>
 </main>
 <script>
-(()=>{
+(()=>{ 
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
 let audioContext=null,muted=false,musicTimer=null;
 let x=1,target=1,playerLane=1,jump=0,vy=0,duck=0,items=[],score=0,coins=0,best=0,hearts=3,frame=0,tick=0,running=false,paused=false,held=0,raf=0,speedMultiplier=1,nextSignScore=180,nextCoinBatchScore=200,nextObstacleBatchScore=50,coinSpawnQueue=0,obstacleSpawnQueue=0,obstacleSpawnTick=0;
@@ -86,7 +89,6 @@ function draw(){
   }
  }
  ctx.fillStyle='#39465d';ctx.fillRect(140,0,320,700);
- // Правая полоса мигает красным, затем закрывается; белая граница остаётся видна.
  const closingLanes=[closedLane,...(closedLane2>=0?[closedLane2]:[])];
  for(const lane of closingLanes){const laneLeft=141+lane*106;
   if(rightLanePhase==='warning'&&(Math.floor(rightLaneTimer/8)%2===0)){ctx.fillStyle='#e33445';ctx.fillRect(laneLeft,0,103,700);}
@@ -98,7 +100,6 @@ function draw(){
  for(const it of items){
   const px=193+it.lane*106,py=it.type==='sign'?it.y+Math.sin(frame/8+it.lane)*11:it.y;
   if(it.type==='sign'){
-   // Парящая табличка со стрелкой вниз — под ней можно проскользнуть.
    ctx.strokeStyle='#c9d7e8';ctx.lineWidth=3;
    ctx.beginPath();ctx.moveTo(px-17,py-22);ctx.lineTo(px-17,py-14);ctx.moveTo(px+17,py-22);ctx.lineTo(px+17,py-14);ctx.stroke();
    ctx.fillStyle='#202a3b';ctx.fillRect(px-31,py-16,62,42);
@@ -128,7 +129,6 @@ function spawn(type){
  items.push({lane,y:-35,type,kind:type==='obstacle'?Math.floor(Math.random()*3):0});
 }
 function spawnRow(){
- // Каждый ряд использует все три цвета, но порядок цветов меняется.
  const colors=[0,1,2].sort(()=>Math.random()-.5);
  for(let lane=0;lane<3;lane++)if(rightLanePhase!=='closed'||(lane!==closedLane&&lane!==closedLane2))items.push({lane,y:-35,type:'obstacle',kind:colors[lane],row:true});
 }
@@ -145,16 +145,14 @@ function loop(){
  if(rightLanePhase==='none'&&score>=nextLaneClosure){laneClosureCount++;closedLane2=-1;if(Math.floor(score)>=500){closedLane=0;closedLane2=2;}else if(laneClosureCount===1){closedLane=2;}else if(laneClosureCount===2){closedLane=0;}else{const choices=[0,1,2].filter(l=>l!==closedLane);closedLane=choices[Math.floor(Math.random()*choices.length)];}rightLanePhase='warning';rightLaneTimer=90;items=items.filter(it=>it.lane!==closedLane&&it.lane!==closedLane2);nextLaneClosure+=100;alertSfx();}
  if(rightLanePhase!=='none'){rightLaneTimer--;if(rightLaneTimer<=0){if(rightLanePhase==='warning'){rightLanePhase='solid';rightLaneTimer=45;alertSfx();}else if(rightLanePhase==='solid'){rightLanePhase='closed';rightLaneTimer=300;items=items.filter(it=>it.lane!==closedLane&&it.lane!==closedLane2);if(playerLane===closedLane||playerLane===closedLane2){const safeLane=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);playerLane=safeLane;x=safeLane;target=safeLane;}}else{rightLanePhase='none';rightLaneTimer=0;}}}
  while(score>=nextCoinBatchScore){coinSpawnQueue+=10;nextCoinBatchScore+=100;}
- // Препятствия появляются постоянно с самого начала игры — независимо от счёта.
  if(++obstacleSpawnTick>=55){obstacleSpawnTick=0;spawn('obstacle');}
- // Монетки появляются отдельно и не задерживают препятствия.
  if(tick>=80&&coinSpawnQueue>0){tick-=80;spawn('coin');coinSpawnQueue--;}
  if(score>=nextSignScore){items.push({lane:playerLane,y:-90,type:'sign'});nextSignScore+=180;}
  if(held){let next=Math.max(0,Math.min(2,target+held*.035));if(rightLanePhase==='closed'&&(Math.round(next)===closedLane||Math.round(next)===closedLane2))next=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);target=next;}
  if(rightLanePhase==='closed'&&(playerLane===closedLane||playerLane===closedLane2)){const safeLane=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);playerLane=safeLane;target=safeLane;}
  x+=(target-x)*.52;
  for(let i=items.length-1;i>=0;i--){
-  const it=items[i];it.y+=3.7*speedMultiplier; // скорость препятствий регулируется ползунком
+  const it=items[i];it.y+=3.7*speedMultiplier;
   const hitY=it.type==='sign'?it.y+Math.sin(frame/8+it.lane)*11:it.y;
   if(!(rightLanePhase!=='none'&&(it.lane===closedLane||it.lane===closedLane2))&&Math.abs(hitY-565)<20&&Math.abs(it.lane-x)<.36){
    if(it.type==='sign'){if(duck<=0){finish();return;}items.splice(i,1);continue;}
@@ -175,65 +173,30 @@ function move(d){
  if(!running||paused||falling)return;
  const nextLane=Math.max(0,Math.min(2,playerLane+d));
  if(nextLane===playerLane)return;
- // Если игрок стоит по центру и ведёт персонажа на исчезнувшую правую
- // дорогу (или любую другую закрытую полосу), он переходит туда и проваливается.
  if(rightLanePhase==='closed'&&(nextLane===closedLane||nextLane===closedLane2)){
   playerLane=nextLane;target=nextLane;falling=true;fallY=0;held=0;laneSfx();
   return;
  }
  playerLane=nextLane;target=nextLane;laneSfx();
 }
-function duckNow(){if(!running||paused)return;duck=42;beep(260,.07,'triangle',.02);}
-function jumpNow(){if(!running||paused||jump>0)return;jump=1;vy=11;}
+function duckNow(){if(!running||paused)return;duck=42;beep(260,.07,'triangle',.02)}
+function jumpNow(){if(!running||paused||jump>0)return;jump=1;vy=11}
 let touchStartX=0,touchStartY=0,touchMoved=false;
-canvas.addEventListener('pointerdown',e=>{
- if(!running||paused)return;
- e.preventDefault();touchStartX=e.clientX;touchStartY=e.clientY;touchMoved=false;
- try{canvas.setPointerCapture(e.pointerId)}catch(_){}
-});
-canvas.addEventListener('pointermove',e=>{
- if(!running||paused||!e.buttons||touchMoved)return;
- e.preventDefault();
- const swipeDx=e.clientX-touchStartX;
- if(Math.abs(swipeDx)<28)return;
- // Перемещение выполняется один раз при отпускании пальца, через move().
- touchMoved=true;
-});
-canvas.addEventListener('pointerup',e=>{
- if(!running||paused)return;
- const swipeDx=e.clientX-touchStartX;
- 
- // Простое нажатие на закрытую дорогу не приводит к проигрышу.
- if(Math.abs(swipeDx)>28){move(swipeDx>0?1:-1);return;}
- const dy=e.clientY-touchStartY;
- if(dy < -28)jumpNow();
- else if(dy > 28)duckNow();
-});
-canvas.addEventListener('pointercancel',()=>{touchMoved=false;});
-
-function hold(d){if(!running||paused)return;held=d;move(d);}
-function release(){held=0;}
+canvas.addEventListener('pointerdown',e=>{if(!running||paused)return;e.preventDefault();touchStartX=e.clientX;touchStartY=e.clientY;touchMoved=false;try{canvas.setPointerCapture(e.pointerId)}catch(_){}});
+canvas.addEventListener('pointermove',e=>{if(!running||paused||!e.buttons||touchMoved)return;e.preventDefault();const swipeDx=e.clientX-touchStartX;if(Math.abs(swipeDx)<28)return;touchMoved=true;});
+canvas.addEventListener('pointerup',e=>{if(!running||paused)return;const swipeDx=e.clientX-touchStartX;if(Math.abs(swipeDx)>28){move(swipeDx>0?1:-1);return;}const dy=e.clientY-touchStartY;if(dy < -28)jumpNow();else if(dy > 28)duckNow();});
+canvas.addEventListener('pointercancel',()=>{touchMoved=false});
+function hold(d){if(!running||paused)return;held=d;move(d)}
+function release(){held=0}
 let lastStartPress=0;
-function pressStart(e){
- if(e){e.preventDefault();e.stopPropagation();}
- const now=Date.now();if(now-lastStartPress<450)return;lastStartPress=now;
- if(paused){paused=false;running=true;$('overlay').style.display='none';$('pause').textContent='Ⅱ ПАУЗА';music();loop();}
- else start();
-}
-const startButton=$('start');
-startButton.addEventListener('click',pressStart);
-startButton.addEventListener('pointerup',pressStart);
-startButton.addEventListener('touchend',pressStart,{passive:false});
+function pressStart(e){if(e){e.preventDefault();e.stopPropagation()}const now=Date.now();if(now-lastStartPress<450)return;lastStartPress=now;if(paused){paused=false;running=true;$('overlay').style.display='none';$('pause').textContent='Ⅱ ПАУЗА';music();loop()}else start()}
+const startButton=$('start');startButton.addEventListener('click',pressStart);startButton.addEventListener('pointerup',pressStart);startButton.addEventListener('touchend',pressStart,{passive:false});
 $('reset').onclick=start;
-$('pause').onclick=()=>{
- if(!running)return;paused=!paused;$('pause').textContent=paused?'▶ ПРОДОЛЖИТЬ':'Ⅱ ПАУЗА';
- if(paused){uiSfx();held=0;stopMusic();$('overlayTitle').textContent='ПАУЗА';$('overlayDesc').textContent='Продолжай, когда будешь готов!';$('start').textContent='▶ ПРОДОЛЖИТЬ';$('overlay').style.display='flex';}
- else{uiSfx();$('overlay').style.display='none';music();loop();}
-};
-$('speedRange').addEventListener('input',e=>{speedMultiplier=Number(e.target.value);update();});
-$('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'🔇 Звук ВЫКЛ':'🔊 Звук ВКЛ';if(muted)stopMusic();else if(running&&!paused){audio();music();}};
-window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' ','ArrowUp'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);if(e.key===' '||e.key==='ArrowUp')jumpNow();});
-window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')release();});
+$('pause').onclick=()=>{if(!running)return;paused=!paused;$('pause').textContent=paused?'▶ ПРОДОЛЖИТЬ':'Ⅱ ПАУЗА';if(paused){uiSfx();held=0;stopMusic();$('overlayTitle').textContent='ПАУЗА';$('overlayDesc').textContent='Продолжай, когда будешь готов!';$('start').textContent='▶ ПРОДОЛЖИТЬ';$('overlay').style.display='flex'}else{uiSfx();$('overlay').style.display='none';music();loop()}};
+$('speedRange').addEventListener('input',e=>{speedMultiplier=Number(e.target.value);update()});
+$('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'🔇 Звук ВЫКЛ':'🔊 Звук ВКЛ';if(muted)stopMusic();else if(running&&!paused){audio();music()}};
+window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' ','ArrowUp'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);if(e.key===' '||e.key==='ArrowUp')jumpNow()});
+window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')release()});
 draw();
 })();
 </script>
