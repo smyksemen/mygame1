@@ -110,11 +110,11 @@ const skins=[{id:'default',name:'Классика',price:0,color:'#62d8e8',head:
 let ownedSkins=['default'],equippedSkin='default';
 const wardrobe={
  shoes:[{name:'Стандартные кроссовки',icon:'👟',price:0,color:'#dceaf3'},{name:'Огненные кроссовки',icon:'🔥',price:35,color:'#f97316'},{name:'Неоновые кроссовки',icon:'✨',price:65,color:'#22d3ee'},{name:'Золотые кроссовки',icon:'👑',price:100,color:'#facc15'},{name:'Ледяные кроссовки',icon:'❄️',price:130,color:'#7dd3fc'}],
- top:[{name:'Стандартная броня',icon:'🤖',price:0,color:'#b9d0df'},{name:'Огненная броня',icon:'🔥',price:45,color:'#f97316'},{name:'Фиолетовая кофта',icon:'💜',price:75,color:'#8b5cf6'},{name:'Зелёная броня',icon:'🟢',price:105,color:'#22c55e'},{name:'Золотая броня',icon:'🌟',price:150,color:'#eab308'}],
+ top:[{name:'Роботический корпус',icon:'🤖',price:0,color:'#b9d0df'},{name:'Огненная футболка',icon:'🔥',price:45,color:'#f97316'},{name:'Фиолетовая футболка',icon:'👕',price:75,color:'#8b5cf6'},{name:'Зелёная футболка',icon:'👕',price:105,color:'#22c55e'},{name:'Золотая футболка',icon:'✨',price:150,color:'#eab308'}],
  pants:[{name:'Стандартные штаны',icon:'👖',price:0,color:'#68859d'},{name:'Огненные штаны',icon:'🔥',price:35,color:'#ea580c'},{name:'Красные штаны',icon:'❤️',price:60,color:'#dc2626'},{name:'Неоновые штаны',icon:'💠',price:90,color:'#06b6d4'},{name:'Золотые штаны',icon:'✨',price:125,color:'#ca8a04'}],
  hat:[{name:'Без головного убора',icon:'🤖',price:0,color:'#b9d0df'},{name:'Огненный шлем',icon:'🔥',price:40,color:'#dc2626'},{name:'Панамка',icon:'👒',price:65,color:'#facc15'},{name:'Корона',icon:'👑',price:110,color:'#eab308'},{name:'Шляпа',icon:'🎩',price:140,color:'#334155'}]
 };
-const categoryNames={shoes:'Обувь',top:'Кофточка',pants:'Штаны',hat:'Головные уборы'};
+const categoryNames={shoes:'Обувь',top:'Футболка',pants:'Штаны',hat:'Головные уборы'};
 let wardrobeOwned={shoes:[0],top:[0],pants:[0],hat:[0]},wardrobeEquipped={shoes:0,top:0,pants:0,hat:0},wardrobeCategory='shoes',wardrobeIndex=0;
 try{wardrobeOwned=JSON.parse(localStorage.getItem('city-run-wardrobe-owned')||'null')||wardrobeOwned;wardrobeEquipped=JSON.parse(localStorage.getItem('city-run-wardrobe-equipped')||'null')||wardrobeEquipped;}catch(e){}
 function saveWardrobe(){try{localStorage.setItem('city-run-wardrobe-owned',JSON.stringify(wardrobeOwned));localStorage.setItem('city-run-wardrobe-equipped',JSON.stringify(wardrobeEquipped));}catch(e){}}
@@ -292,26 +292,26 @@ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI
   const shoe=wardrobe.shoes[outfit.shoes],topItem=wardrobe.top[outfit.top],pants=wardrobe.pants[outfit.pants],hat=wardrobe.hat[outfit.hat];
   if(topItem&&outfit.top!==0){
    // Футболка с рукавами, плечами, воротом и складками; роботические руки и ноги остаются видны.
-   const shirtTop=bodyY+1,shirtBottom=bodyY+43;
+   const shirtTop=bodyY-1,shirtBottom=bodyY+44;
    g.save();
    g.shadowColor='rgba(0,0,0,.28)';g.shadowBlur=3;g.shadowOffsetY=2;
    g.fillStyle=topItem.color;g.strokeStyle='rgba(20,35,55,.72)';g.lineWidth=1.8;g.lineJoin='round';
    g.beginPath();
-   g.moveTo(cx-11,shirtTop+2);
-   g.quadraticCurveTo(cx-17,shirtTop+1,cx-21,shirtTop+6);
-   g.lineTo(cx-27,shirtTop+13);
-   g.quadraticCurveTo(cx-29,shirtTop+16,cx-26,shirtTop+19);
-   g.lineTo(cx-20,shirtTop+22);
-   g.lineTo(cx-17,shirtTop+17);
-   g.lineTo(cx-17,shirtBottom-3);
-   g.quadraticCurveTo(cx,shirtBottom+1,cx+17,shirtBottom-3);
-   g.lineTo(cx+17,shirtTop+17);
-   g.lineTo(cx+20,shirtTop+22);
-   g.lineTo(cx+26,shirtTop+19);
-   g.quadraticCurveTo(cx+29,shirtTop+16,cx+27,shirtTop+13);
-   g.lineTo(cx+21,shirtTop+6);
-   g.quadraticCurveTo(cx+17,shirtTop+1,cx+11,shirtTop+2);
-   g.quadraticCurveTo(cx,shirtTop+8,cx-11,shirtTop+2);
+   g.moveTo(cx-10,shirtTop+2);
+   g.lineTo(cx-18,shirtTop+3);
+   g.lineTo(cx-31,shirtTop+15);
+   g.quadraticCurveTo(cx-33,shirtTop+17,cx-31,shirtTop+20);
+   g.lineTo(cx-25,shirtTop+26);
+   g.lineTo(cx-19,shirtTop+21);
+   g.lineTo(cx-18,shirtBottom-2);
+   g.quadraticCurveTo(cx,shirtBottom+2,cx+18,shirtBottom-2);
+   g.lineTo(cx+19,shirtTop+21);
+   g.lineTo(cx+25,shirtTop+26);
+   g.lineTo(cx+31,shirtTop+20);
+   g.quadraticCurveTo(cx+33,shirtTop+17,cx+31,shirtTop+15);
+   g.lineTo(cx+18,shirtTop+3);
+   g.lineTo(cx+10,shirtTop+2);
+   g.quadraticCurveTo(cx,shirtTop+10,cx-10,shirtTop+2);
    g.closePath();g.fill();g.stroke();
    g.shadowColor='transparent';g.shadowBlur=0;g.shadowOffsetY=0;
    // Вырез горловины и воротник
