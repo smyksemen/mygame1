@@ -101,6 +101,10 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
       </div>
     </div>
     </div>
+    <div style="margin-top:14px;padding:12px;background:#182945;border-radius:12px">
+      <h3 style="margin:0 0 10px">🎭 КОСТЮМЫ РОБОТА</h3>
+      <div id="skinGrid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"></div>
+    </div>
     <div class="item-shop" id="itemShop">
       <div class="store-card"><div class="store-icon">❤️</div><strong>Дополнительная жизнь</strong><small>Даёт одно дополнительное сердце только на следующий раунд.</small><strong>🪙 250</strong><button data-buy="life">КУПИТЬ</button></div>
       <div class="store-card"><div class="store-icon">🧲</div><strong>Магнит монет</strong><small>Притягивает монетки в течение 10 секунд. В забеге нажми кнопку использования.</small><strong>🪙 80</strong><button data-buy="magnet">КУПИТЬ</button></div>
@@ -189,6 +193,8 @@ try{coins=Number(localStorage.getItem('city-run-coins')||0);bonusHeart=localStor
 function saveShop(){try{localStorage.setItem('city-run-coins',String(coins));localStorage.setItem('city-run-max-hearts','3');localStorage.setItem('city-run-bonus-heart',bonusHeart?'1':'0');localStorage.setItem('city-run-magnets',String(magnetInventory));localStorage.setItem('city-run-shields',String(shieldInventory));localStorage.setItem('city-run-lightnings',String(lightningInventory));localStorage.setItem('city-run-extra-lanes',String(extraLaneInventory));localStorage.setItem('city-run-owned-skins',JSON.stringify(ownedSkins));localStorage.setItem('city-run-equipped-skin',equippedSkin);}catch(e){}}
 
 function renderShop(){ $('wallet').textContent=coins;const costumeOrder=['fire','ice','crystal','cat','dog'];const orderedSkins=[...skins].sort((a,b)=>{const ai=costumeOrder.indexOf(a.id),bi=costumeOrder.indexOf(b.id);return (ai<0?99:ai)-(bi<0?99:bi)});$('skinGrid').innerHTML=orderedSkins.map(s=>{const owned=ownedSkins.includes(s.id),active=equippedSkin===s.id;return `<div class="skin-card"><canvas class="skin-preview-canvas" data-preview="${s.id}" width="180" height="112"></canvas><strong>${s.name}</strong><small>${s.price===0?'Бесплатно':'🪙 '+s.price+' монет'}</small><button data-skin="${s.id}" ${active?'disabled':''} style="background:${active?'#16a34a':owned?'#2563eb':'#475569'}">${active?'НАДЕТО':owned?'НАДЕТЬ':'КУПИТЬ'}</button></div>`}).join('');$('skinGrid').querySelectorAll('canvas[data-preview]').forEach(c=>{const s=skins.find(v=>v.id===c.dataset.preview),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);drawRobot(g,90,5,.78,s,1.1,false);}); }
+function activateSkin(id){const s=skins.find(v=>v.id===id);if(!s)return;if(ownedSkins.includes(id)){equippedSkin=id;saveShop();renderShop();draw();return;}if(coins<s.price){alert('Не хватает монет!');return;}coins-=s.price;ownedSkins.push(id);equippedSkin=id;saveShop();renderShop();draw();}
+
 
 let rightLanePhase='none',rightLaneTimer=0,closedLane=2,closedLane2=-1,lastClosedLane=-1,laneClosureCooldown=0,lastLaneSfxTime=0,nextMilestone=100,nextLaneClosure=100,falling=false,fallY=0,magnetTimer=0,shieldCharges=0,nextPowerupScore=120,nextHeartScore=300;
 try{best=Number(localStorage.getItem('city-run-best')||0)}catch(e){}
@@ -524,8 +530,10 @@ $('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'🔇 Звук
 window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' ','ArrowUp'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);if(e.key===' '||e.key==='ArrowUp')jumpNow()});
 window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')release()});
 draw();
-$('shopToggle').onclick=()=>{$('shopPanel').classList.toggle('open');if($('shopPanel').classList.contains('open'))renderWardrobe();};
+$('shopToggle').onclick=()=>{$('shopPanel').classList.toggle('open');if($('shopPanel').classList.contains('open')){renderWardrobe();renderShop();}};
 $('shopClose').onclick=()=>$('shopPanel').classList.remove('open');
+$('skinGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-skin]');if(b)activateSkin(b.dataset.skin);});
+
 document.querySelectorAll('.category').forEach(b=>b.addEventListener('click',()=>selectWardrobeCategory(b.dataset.category)));
 $('itemRange').addEventListener('input',e=>{wardrobeIndex=Number(e.target.value);renderWardrobe();});
 $('itemPrev').onclick=()=>changeWardrobeItem(-1);$('itemNext').onclick=()=>changeWardrobeItem(1);$('itemAction').onclick=activateWardrobeItem;
