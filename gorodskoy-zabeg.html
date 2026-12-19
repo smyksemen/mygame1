@@ -291,7 +291,7 @@ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI
  if(outfit){
   const shoe=wardrobe.shoes[outfit.shoes],topItem=wardrobe.top[outfit.top],pants=wardrobe.pants[outfit.pants],hat=wardrobe.hat[outfit.hat];
   if(topItem&&outfit.top!==0){
-   // Футболка с рукавами, плечами, воротом и складками; роботические руки и ноги остаются видны.
+   // Футболка с длинными рукавами до запястий: кисти и ноги робота остаются металлическими.
    const shirtTop=bodyY-1,shirtBottom=bodyY+44;
    g.save();
    g.shadowColor='rgba(0,0,0,.28)';g.shadowBlur=3;g.shadowOffsetY=2;
@@ -299,16 +299,18 @@ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI
    g.beginPath();
    g.moveTo(cx-10,shirtTop+2);
    g.lineTo(cx-18,shirtTop+3);
-   g.lineTo(cx-31,shirtTop+15);
-   g.quadraticCurveTo(cx-33,shirtTop+17,cx-31,shirtTop+20);
-   g.lineTo(cx-25,shirtTop+26);
-   g.lineTo(cx-19,shirtTop+21);
+   g.lineTo(cx-27,shirtTop+13);
+   g.lineTo(cx-30,bodyY+28);
+   g.quadraticCurveTo(cx-30,bodyY+31,cx-26,bodyY+32);
+   g.lineTo(cx-20,bodyY+31);
+   g.lineTo(cx-17,shirtTop+23);
    g.lineTo(cx-18,shirtBottom-2);
    g.quadraticCurveTo(cx,shirtBottom+2,cx+18,shirtBottom-2);
-   g.lineTo(cx+19,shirtTop+21);
-   g.lineTo(cx+25,shirtTop+26);
-   g.lineTo(cx+31,shirtTop+20);
-   g.quadraticCurveTo(cx+33,shirtTop+17,cx+31,shirtTop+15);
+   g.lineTo(cx+17,shirtTop+23);
+   g.lineTo(cx+20,bodyY+31);
+   g.lineTo(cx+26,bodyY+32);
+   g.quadraticCurveTo(cx+30,bodyY+31,cx+30,bodyY+28);
+   g.lineTo(cx+27,shirtTop+13);
    g.lineTo(cx+18,shirtTop+3);
    g.lineTo(cx+10,shirtTop+2);
    g.quadraticCurveTo(cx,shirtTop+10,cx-10,shirtTop+2);
@@ -317,9 +319,9 @@ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI
    // Вырез горловины и воротник
    g.fillStyle='#263b52';g.beginPath();g.ellipse(cx,shirtTop+3.5,7,3.8,0,0,Math.PI*2);g.fill();
    g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=1.5;g.beginPath();g.ellipse(cx,shirtTop+3.5,7,3.8,0,0,Math.PI);g.stroke();
-   // Швы рукавов, нижняя подгибка и мягкие складки ткани
-   g.strokeStyle='rgba(255,255,255,.62)';g.lineWidth=1.2;
-   g.beginPath();g.moveTo(cx-25,shirtTop+17);g.lineTo(cx-20,shirtTop+19);g.moveTo(cx+25,shirtTop+17);g.lineTo(cx+20,shirtTop+19);g.stroke();
+   // Манжеты у запястий, нижняя подгибка и складки ткани
+   g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=1.5;
+   g.beginPath();g.moveTo(cx-29,bodyY+29);g.lineTo(cx-21,bodyY+30);g.moveTo(cx+29,bodyY+29);g.lineTo(cx+21,bodyY+30);g.stroke();
    g.strokeStyle='rgba(25,40,60,.42)';g.lineWidth=1.4;
    g.beginPath();g.moveTo(cx-15,shirtBottom-3);g.quadraticCurveTo(cx,shirtBottom,cx+15,shirtBottom-3);g.stroke();
    g.strokeStyle='rgba(255,255,255,.38)';g.lineWidth=1;
