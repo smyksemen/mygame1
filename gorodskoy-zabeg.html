@@ -40,6 +40,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 .store-card button{padding:10px 5px;font-size:13px}
 .power-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .power-actions button{background:#24516a;font-size:14px;padding:11px 5px}
+ .power-actions #useLightning{background:#8054d6}
 #useExtraLane{background:#7c3aed}
 .lane-feature{display:flex;align-items:center;gap:12px;background:#263e61;border:2px solid #9b7bff;border-radius:12px;padding:12px}
 .lane-feature .lane-icon{font-size:34px}
@@ -103,7 +104,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
       <div class="store-card"><div class="store-icon">❤️</div><strong>Дополнительная жизнь</strong><small>Навсегда увеличивает запас жизней на 1. Максимум — 5.</small><strong>🪙 250</strong><button data-buy="life">КУПИТЬ</button></div>
       <div class="store-card"><div class="store-icon">🧲</div><strong>Магнит монет</strong><small>Притягивает монетки в течение 10 секунд. В забеге нажми кнопку использования.</small><strong>🪙 80</strong><button data-buy="magnet">КУПИТЬ</button></div>
       <div class="store-card"><div class="store-icon">🛡️</div><strong>Щит</strong><small>Защищает от одного столкновения с препятствием.</small><strong>🪙 100</strong><button data-buy="shield">КУПИТЬ</button></div>
-      <div class="store-card"><div class="store-icon">⚡</div><strong>Молния</strong><small>Убирает все препятствия на дорожках прямо сейчас.</small><strong>🪙 160</strong><button data-buy="lightning">КУПИТЬ</button></div>
+      <div class="store-card"><div class="store-icon">⚡</div><strong>Запасной заряд</strong><small>Дополнительный заряд щита. Используй его во время забега.</small><strong>🪙 160</strong><button data-buy="lightning">КУПИТЬ</button></div>
     </div>
     <button id="shopClose" style="background:#475569">ЗАКРЫТЬ</button>
   </section>
@@ -125,7 +126,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
     <button id="pause">Ⅱ ПАУЗА</button>
     <button id="reset">↻ ЗАНОВО</button>
   </div>
-  <div class="power-actions"><button id="useMagnet">🧲 Магнит ×0</button><button id="useShield">🛡️ Щит ×0</button><button id="useExtraLane">🛣️ Дорожка ×0</button><button id="useLightning">⚡ Молния ×0</button></div>
+  <div class="power-actions"><button id="useMagnet">🧲 Магнит ×0</button><button id="useShield">🛡️ Щит ×0</button><button id="useExtraLane">🛣️ Дорожка ×0</button><button id="useLightning">⚡ Запасной заряд ×0</button></div>
   <div class="hint">Влево/вправо — двигаться · вверх — прыгнуть · вниз — проскользнуть под летающей табличкой ↓.</div>
 </main>
 <script>
@@ -411,7 +412,7 @@ function draw(){
  const skin=skins.find(s=>s.id===equippedSkin)||skins[0];
  drawRobot(ctx,px,py,1.12,skin,frame/5+jump*.08,duck>0);ctx.globalAlpha=1;
 }
-function update(){ $('score').textContent=Math.floor(score);$('coins').textContent=coins;$('best').textContent=best;$('wallet').textContent=coins;$('hearts').textContent='❤️'.repeat(hearts)+'🖤'.repeat(maxHearts-hearts);$('speedValue').textContent=Math.round(speedMultiplier)+'×';$('useMagnet').textContent='🧲 Магнит ×'+magnetInventory;$('useShield').textContent='🛡️ Щит ×'+shieldInventory;$('useLightning').textContent='⚡ Молния ×'+lightningInventory;$('useExtraLane').textContent='🛣️ Дорожка ×'+extraLaneInventory+ (extraLaneTimer>0?' · '+Math.ceil(extraLaneTimer/60)+'с':'');$('useExtraLane').disabled=!running||paused||extraLaneInventory<1||extraLaneTimer>0;$('useMagnet').disabled=!running||paused||magnetInventory<1;$('useShield').disabled=!running||paused||shieldInventory<1;$('useLightning').disabled=!running||paused||lightningInventory<1; }
+function update(){ $('score').textContent=Math.floor(score);$('coins').textContent=coins;$('best').textContent=best;$('wallet').textContent=coins;$('hearts').textContent='❤️'.repeat(hearts)+'🖤'.repeat(maxHearts-hearts);$('speedValue').textContent=Math.round(speedMultiplier)+'×';$('useMagnet').textContent='🧲 Магнит ×'+magnetInventory;$('useShield').textContent='🛡️ Щит ×'+shieldInventory;$('useLightning').textContent='⚡ Запас ×'+lightningInventory;$('useExtraLane').textContent='🛣️ Дорожка ×'+extraLaneInventory+ (extraLaneTimer>0?' · '+Math.ceil(extraLaneTimer/60)+'с':'');$('useExtraLane').disabled=!running||paused||extraLaneInventory<1||extraLaneTimer>0;$('useMagnet').disabled=!running||paused||magnetInventory<1;$('useShield').disabled=!running||paused||shieldInventory<1;$('useLightning').disabled=!running||paused||lightningInventory<1; }
 function spawn(type){
  const closedSet=[closedLane,...(closedLane2>=0?[closedLane2]:[])];
  const openLanes=[0,1,2,...(extraLaneTimer>0?[3]:[])].filter(lane=>rightLanePhase!=='closed'||!closedSet.includes(lane));
@@ -511,7 +512,7 @@ $('itemsTab').onclick=()=>{$('wardrobeSection').style.display='none';$('itemShop
 $('useMagnet').onclick=()=>{if(!running||paused||magnetInventory<1)return;magnetInventory--;magnetTimer=600;saveShop();powerupSfx();update();};
 $('useShield').onclick=()=>{if(!running||paused||shieldInventory<1)return;shieldInventory--;shieldCharges=1;saveShop();shieldSfx();update();};
 $('useExtraLane').onclick=()=>{if(!running||paused||extraLaneInventory<1||extraLaneTimer>0)return;extraLaneInventory--;extraLaneTimer=3600;saveShop();powerupSfx();update();};
- $('useLightning').onclick=()=>{if(!running||paused||lightningInventory<1)return;lightningInventory--;items=items.filter(it=>it.type!=='obstacle');saveShop();powerupSfx();update();};
+ $('useLightning').onclick=()=>{if(!running||paused||lightningInventory<1)return;lightningInventory--;shieldCharges++;saveShop();shieldSfx();update();};
 const startButton=$('start');
 startButton.type='button';
 startButton.addEventListener('click',pressStart);
