@@ -178,11 +178,11 @@ function move(d){
  if(!running||paused||falling)return;
  const nextLane=Math.max(0,Math.min(2,playerLane+d));
  if(nextLane===playerLane)return;
- // На закрытую полосу нельзя перейти: простое нажатие или свайп
- // в её сторону не заканчивает игру и оставляет персонажа на месте.
+ // Если игрок стоит по центру и ведёт персонажа на исчезнувшую правую
+ // дорогу (или любую другую закрытую полосу), он переходит туда и проваливается.
  if(rightLanePhase==='closed'&&(nextLane===closedLane||nextLane===closedLane2)){
-  // Если игрок пытается перейти на исчезнувшую дорогу, он проваливается.
-  playerLane=nextLane;target=nextLane;falling=true;fallY=0;held=0;laneSfx();return;
+  playerLane=nextLane;target=nextLane;falling=true;fallY=0;held=0;laneSfx();
+  return;
  }
  playerLane=nextLane;target=nextLane;laneSfx();
 }
