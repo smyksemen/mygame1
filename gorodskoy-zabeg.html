@@ -175,7 +175,7 @@ canvas.addEventListener('pointermove',e=>{
 canvas.addEventListener('pointerup',e=>{
  if(!running||paused)return;
  const swipeDx=e.clientX-touchStartX;
- if(rightLanePhase==='closed'&&swipeDx>28&&closedLane2===2){falling=true;fallY=0;target=2;held=0;return;}
+ if(rightLanePhase==='closed'&&swipeDx>28&&(closedLane===2||closedLane2===2)){falling=true;fallY=0;target=2;held=0;return;}
  // Нажатие на закрытую полосу дороги приводит к окончанию игры.
  if(!touchMoved&&rightLanePhase==='closed'){
   const rect=canvas.getBoundingClientRect();
