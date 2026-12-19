@@ -119,10 +119,26 @@ function draw(){
 }
 function update(){ $('score').textContent=Math.floor(score);$('coins').textContent=coins;$('best').textContent=best;$('speedValue').textContent=Math.round(speedMultiplier)+'×'; }
 function spawn(){
- // Во время закрытия правой полосы предметы появляются только на открытых дорогах.
+ // Независимые вероятности: препятствие 80%, монетка 60%.
+ // Если появляются оба предмета, размещаем их на разных открытых полосах.
  const closedSet=[closedLane,...(closedLane2>=0?[closedLane2]:[])];
-  const openLanes=[0,1,2].filter(lane=>rightLanePhase!=='closed'||!closedSet.includes(lane));
- items.push({lane:openLanes[Math.floor(Math.random()*openLanes.length)],y:-35,type:Math.random()<.55?'obstacle':'coin',kind:Math.floor(Math.random()*3)});
+ const openLanes=[0,1,2].filter(lane=>rightLanePhase!=='closed'||!closedSet.includes(lane));
+ const makeObstacle=Math.random()<.80;
+ const makeCoin=Math.random()<.60;
+ if(makeObstacle&&makeCoin&&openLanes.length>1){
+  const firstIndex=Math.floor(Math.random()*openLanes.length);
+  const obstacleLane=openLanes[firstIndex];
+  const remaining=openLanes.filter(lane=>lane!==obstacleLane);
+  const coinLane=remaining[Math.floor(Math.random()*remaining.length)];
+  items.push({lane:obstacleLane,y:-35,type:'obstacle',kind:Math.floor(Math.random()*3)});
+  items.push({lane:coinLane,y:-35,type:'coin',kind:0});
+ }else if(makeObstacle){
+  const lane=openLanes[Math.floor(Math.random()*openLanes.length)];
+  items.push({lane,y:-35,type:'obstacle',kind:Math.floor(Math.random()*3)});
+ }else if(makeCoin){
+  const lane=openLanes[Math.floor(Math.random()*openLanes.length)];
+  items.push({lane,y:-35,type:'coin',kind:0});
+ }
 }
 function spawnRow(){
  // Каждый ряд использует все три цвета, но порядок цветов меняется.
