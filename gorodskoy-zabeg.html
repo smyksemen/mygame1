@@ -122,9 +122,12 @@ function saveWardrobe(){try{localStorage.setItem('city-run-wardrobe-owned',JSON.
 function wardrobeItem(){return wardrobe[wardrobeCategory][wardrobeIndex];}
 function drawWardrobePreview(){
  const cv=$('wardrobeRobot'),g=cv.getContext('2d');g.clearRect(0,0,260,300);g.fillStyle='#182945';g.fillRect(0,0,260,300);
- drawRobot(g,130,38,1.65,skins.find(s=>s.id===equippedSkin)||skins[0],1.1,false);
- const parts=[['shoes',wardrobeEquipped.shoes,130,238],['top',wardrobeEquipped.top,130,166],['pants',wardrobeEquipped.pants,130,216],['hat',wardrobeEquipped.hat,130,83]];
- for(const [cat,index,px,py] of parts){const item=wardrobe[cat][index];if(!item||index===0)continue;g.save();g.font='30px system-ui';g.textAlign='center';g.fillText(item.icon,px,py);g.restore();}
+ drawRobot(g,130,38,1.65,skins.find(s=>s.id===equippedSkin)||skins[0],performance.now()/180,false);
+}
+function animateWardrobePreview(){
+ const panel=$('shopPanel');
+ if(panel&&panel.classList.contains('open'))drawWardrobePreview();
+ requestAnimationFrame(animateWardrobePreview);
 }
 function renderWardrobe(){
  $('wallet').textContent=coins;
@@ -381,7 +384,7 @@ document.querySelectorAll('.category').forEach(b=>b.addEventListener('click',()=
 $('itemRange').addEventListener('input',e=>{wardrobeIndex=Number(e.target.value);renderWardrobe();});
 $('itemPrev').onclick=()=>changeWardrobeItem(-1);$('itemNext').onclick=()=>changeWardrobeItem(1);$('itemAction').onclick=activateWardrobeItem;
 $('wardrobeRobot').addEventListener('pointerdown',e=>{const rect=e.currentTarget.getBoundingClientRect(),px=(e.clientX-rect.left)/rect.width*260,py=(e.clientY-rect.top)/rect.height*300;if(py<125)selectWardrobeCategory('hat');else if(py<190)selectWardrobeCategory('top');else if(py<240)selectWardrobeCategory('pants');else selectWardrobeCategory('shoes');});
-renderWardrobe();update();
+renderWardrobe();update();requestAnimationFrame(animateWardrobePreview);
 })();
 </script>
 </body>
