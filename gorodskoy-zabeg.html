@@ -9,7 +9,7 @@
 *{box-sizing:border-box}
 body{margin:0;padding:14px;background:#0b1223;color:#fff;font-family:system-ui,-apple-system,Arial,sans-serif}
 .game{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900}.top-right{display:flex;align-items:center;gap:8px}.top-hearts{font-size:20px;white-space:nowrap;background:#202d48;padding:8px 10px;border-radius:10px;letter-spacing:1px}
 .stats,.controls,.actions{display:grid;gap:8px}
 .stats{grid-template-columns:repeat(4,1fr)}
 .stat{background:#202d48;text-align:center;padding:9px 4px;border-radius:10px;font-size:12px}
@@ -28,12 +28,11 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 </head>
 <body>
 <main class="game">
-  <div class="top"><div>🏃 ГОРОДСКОЙ ЗАБЕГ</div><button id="sound" class="primary">🔊 Звук ВКЛ</button></div>
+  <div class="top"><div>🏃 ГОРОДСКОЙ ЗАБЕГ</div><div class="top-right"><strong class="top-hearts" id="hearts">❤️❤️❤️</strong><button id="sound" class="primary">🔊 Звук ВКЛ</button></div></div>
   <div class="stats">
     <div class="stat">ОЧКИ<strong id="score">0</strong></div>
     <div class="stat">МОНЕТЫ<strong id="coins">0</strong></div>
     <div class="stat">РЕКОРД<strong id="best">0</strong></div>
-    <div class="stat">ЖИЗНИ<strong id="hearts">❤️❤️❤️</strong></div>
   </div>
   <div class="speed-control" style="background:#202d48;padding:10px 12px;border-radius:10px;display:flex;align-items:center;gap:12px">
     <label for="speedRange" style="font-weight:800;font-size:13px;white-space:nowrap">⚡ СКОРОСТЬ</label>
