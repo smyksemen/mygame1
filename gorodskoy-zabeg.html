@@ -29,6 +29,17 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 .hint{text-align:center;font-size:12px;opacity:.75}
 .shop-panel{display:none;background:#172642;border:2px solid #385579;border-radius:14px;padding:14px;gap:10px}
 .shop-panel.open{display:grid}
+.shop-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shop-tabs button{padding:11px 6px;font-size:14px;background:#293b59}
+.shop-tabs button.active{background:#7651d8;outline:2px solid #c4b5fd}
+.item-shop{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.item-shop.open{display:grid}
+.store-card{background:#243958;border:1px solid #456080;border-radius:12px;padding:12px;text-align:center;display:grid;gap:7px;align-content:start}
+.store-card .store-icon{font-size:34px}
+.store-card small{opacity:.8;min-height:34px}
+.store-card button{padding:10px 5px;font-size:13px}
+.power-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.power-actions button{background:#24516a;font-size:14px;padding:11px 5px}
 .shop-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .skin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .skin-card{background:#243958;border:1px solid #456080;border-radius:12px;padding:10px;text-align:center}
@@ -62,7 +73,9 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
   </div>
   <button id="shopToggle" style="background:#8b5cf6">🛍️ МАГАЗИН СКИНОВ</button>
 <section class="shop-panel" id="shopPanel">
-    <div class="shop-head"><strong>🛍️ МАГАЗИН КОСТЮМОВ</strong><strong>🪙 <span id="wallet">0</span></strong></div>
+    <div class="shop-head"><strong>🛍️ МАГАЗИН</strong><strong>🪙 <span id="wallet">0</span></strong></div>
+    <div class="shop-tabs"><button id="wardrobeTab" class="active">👕 Одежда</button><button id="itemsTab">🧰 Предметы</button></div>
+    <div id="wardrobeSection">
     <div class="wardrobe">
       <div class="wardrobe-preview"><canvas id="wardrobeRobot" width="260" height="300" aria-label="Нажми на часть робота, чтобы выбрать одежду"></canvas><div class="tap-hint">Нажимай на обувь, живот, штаны или голову робота</div></div>
       <div class="wardrobe-categories">
@@ -78,6 +91,13 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
         <div class="picker-actions"><button id="itemAction" class="primary">НАДЕТЬ</button><button id="itemPrev">◀</button><button id="itemNext">▶</button></div>
         <div class="tap-hint" id="itemStatus">Выбери вещь и нажми «Купить» или «Надеть».</div>
       </div>
+    </div>
+    </div>
+    <div class="item-shop" id="itemShop">
+      <div class="store-card"><div class="store-icon">❤️</div><strong>Дополнительная жизнь</strong><small>Навсегда увеличивает запас жизней на 1. Максимум — 5.</small><strong>🪙 250</strong><button data-buy="life">КУПИТЬ</button></div>
+      <div class="store-card"><div class="store-icon">🧲</div><strong>Магнит монет</strong><small>Притягивает монетки в течение 10 секунд. В забеге нажми кнопку использования.</small><strong>🪙 80</strong><button data-buy="magnet">КУПИТЬ</button></div>
+      <div class="store-card"><div class="store-icon">🛡️</div><strong>Щит</strong><small>Защищает от одного столкновения с препятствием.</small><strong>🪙 100</strong><button data-buy="shield">КУПИТЬ</button></div>
+      <div class="store-card"><div class="store-icon">⚡</div><strong>Запасной заряд</strong><small>Ещё один щит на случай опасности.</small><strong>🪙 160</strong><button data-buy="shield2">КУПИТЬ</button></div>
     </div>
     <button id="shopClose" style="background:#475569">ЗАКРЫТЬ</button>
   </section>
@@ -99,12 +119,14 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
     <button id="pause">Ⅱ ПАУЗА</button>
     <button id="reset">↻ ЗАНОВО</button>
   </div>
+  <div class="power-actions"><button id="useMagnet">🧲 Магнит ×0</button><button id="useShield">🛡️ Щит ×0</button></div>
   <div class="hint">Влево/вправо — двигаться · вверх — прыгнуть · вниз — проскользнуть под летающей табличкой ↓.</div>
 </main>
 <script>
 (()=>{ 
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
 let audioContext=null,muted=false,musicTimer=null;
+let maxHearts=3,magnetInventory=0,shieldInventory=0;
 let x=1,target=1,playerLane=1,jump=0,vy=0,duck=0,items=[],score=0,coins=0,best=0,hearts=3,frame=0,tick=0,running=false,paused=false,held=0,raf=0,speedMultiplier=1,nextSignScore=180,nextCoinBatchScore=200,nextObstacleBatchScore=50,coinSpawnQueue=0,obstacleSpawnQueue=0,obstacleSpawnTick=0;
 const skins=[{id:'default',name:'Классика',price:0,color:'#62d8e8',head:'#b6f0f4',icon:'🤖'},{id:'fire',name:'Огненный',price:50,color:'#f97316',head:'#fed7aa',icon:'🔥'},{id:'ninja',name:'Ниндзя',price:100,color:'#8b5cf6',head:'#c4b5fd',icon:'🥷'},{id:'gold',name:'Золотой',price:180,color:'#eab308',head:'#fef08a',icon:'👑'},{id:'ice',name:'Ледяной',price:300,color:'#38bdf8',head:'#e0f2fe',icon:'❄️'}];
 let ownedSkins=['default'],equippedSkin='default';
@@ -152,11 +174,11 @@ function activateWardrobeItem(){
  const item=wardrobeItem(),owned=wardrobeOwned[wardrobeCategory].includes(wardrobeIndex);
  if(owned){wardrobeEquipped[wardrobeCategory]=wardrobeIndex;saveWardrobe();renderWardrobe();draw();return;}
  if(coins<item.price){$('itemStatus').textContent='Не хватает монет! Собирай монетки во время забега.';return;}
- coins-=item.price;wardrobeOwned[wardrobeCategory].push(wardrobeIndex);wardrobeEquipped[wardrobeCategory]=wardrobeIndex;saveWardrobe();renderWardrobe();draw();
+ coins-=item.price;saveShop();wardrobeOwned[wardrobeCategory].push(wardrobeIndex);wardrobeEquipped[wardrobeCategory]=wardrobeIndex;saveWardrobe();renderWardrobe();draw();
 }
 
-try{coins=Number(localStorage.getItem('city-run-coins')||0);ownedSkins=JSON.parse(localStorage.getItem('city-run-owned-skins')||'["default"]');equippedSkin=localStorage.getItem('city-run-equipped-skin')||'default';if(!Array.isArray(ownedSkins))ownedSkins=['default'];if(!ownedSkins.includes('default'))ownedSkins.unshift('default');if(!skins.some(s=>s.id===equippedSkin)||!ownedSkins.includes(equippedSkin))equippedSkin='default';}catch(e){coins=0;ownedSkins=['default'];equippedSkin='default';}
-function saveShop(){try{localStorage.setItem('city-run-coins',String(coins));localStorage.setItem('city-run-owned-skins',JSON.stringify(ownedSkins));localStorage.setItem('city-run-equipped-skin',equippedSkin);}catch(e){}}
+try{coins=Number(localStorage.getItem('city-run-coins')||0);maxHearts=Math.max(3,Math.min(5,Number(localStorage.getItem('city-run-max-hearts')||3)));magnetInventory=Math.max(0,Number(localStorage.getItem('city-run-magnets')||0));shieldInventory=Math.max(0,Number(localStorage.getItem('city-run-shields')||0));ownedSkins=JSON.parse(localStorage.getItem('city-run-owned-skins')||'["default"]');equippedSkin=localStorage.getItem('city-run-equipped-skin')||'default';if(!Array.isArray(ownedSkins))ownedSkins=['default'];if(!ownedSkins.includes('default'))ownedSkins.unshift('default');if(!skins.some(s=>s.id===equippedSkin)||!ownedSkins.includes(equippedSkin))equippedSkin='default';}catch(e){coins=0;ownedSkins=['default'];equippedSkin='default';}
+function saveShop(){try{localStorage.setItem('city-run-coins',String(coins));localStorage.setItem('city-run-max-hearts',String(maxHearts));localStorage.setItem('city-run-magnets',String(magnetInventory));localStorage.setItem('city-run-shields',String(shieldInventory));localStorage.setItem('city-run-owned-skins',JSON.stringify(ownedSkins));localStorage.setItem('city-run-equipped-skin',equippedSkin);}catch(e){}}
 
 function renderShop(){ $('wallet').textContent=coins;$('skinGrid').innerHTML=skins.map(s=>{const owned=ownedSkins.includes(s.id),active=equippedSkin===s.id;return `<div class="skin-card"><canvas class="skin-preview-canvas" data-preview="${s.id}" width="180" height="112"></canvas><strong>${s.name}</strong><small>${s.price===0?'Бесплатно':'🪙 '+s.price+' монет'}</small><button data-skin="${s.id}" ${active?'disabled':''} style="background:${active?'#16a34a':owned?'#2563eb':'#475569'}">${active?'НАДЕТО':owned?'НАДЕТЬ':'КУПИТЬ'}</button></div>`}).join('');$('skinGrid').querySelectorAll('canvas[data-preview]').forEach(c=>{const s=skins.find(v=>v.id===c.dataset.preview),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);drawRobot(g,90,5,.78,s,1.1,false);}); }
 
@@ -382,7 +404,7 @@ function draw(){
  const skin=skins.find(s=>s.id===equippedSkin)||skins[0];
  drawRobot(ctx,px,py,1.12,skin,frame/5+jump*.08,duck>0);ctx.globalAlpha=1;
 }
-function update(){ $('score').textContent=Math.floor(score);$('coins').textContent=coins;$('best').textContent=best;$('wallet').textContent=coins;$('hearts').textContent='❤️'.repeat(hearts)+'🖤'.repeat(3-hearts);$('speedValue').textContent=Math.round(speedMultiplier)+'×'; }
+function update(){ $('score').textContent=Math.floor(score);$('coins').textContent=coins;$('best').textContent=best;$('wallet').textContent=coins;$('hearts').textContent='❤️'.repeat(hearts)+'🖤'.repeat(maxHearts-hearts);$('speedValue').textContent=Math.round(speedMultiplier)+'×';$('useMagnet').textContent='🧲 Магнит ×'+magnetInventory;$('useShield').textContent='🛡️ Щит ×'+shieldInventory;$('useMagnet').disabled=!running||paused||magnetInventory<1;$('useShield').disabled=!running||paused||shieldInventory<1; }
 function spawn(type){
  const closedSet=[closedLane,...(closedLane2>=0?[closedLane2]:[])];
  const openLanes=[0,1,2].filter(lane=>rightLanePhase!=='closed'||!closedSet.includes(lane));
@@ -406,7 +428,7 @@ function loop(){
  if(falling){if(Math.abs(x-target)>.06){x+=(target-x)*.22;}else{fallY+=9;}frame+=speedMultiplier;draw();if(fallY>=190){falling=false;fallY=0;hearts--;heartLostSfx();if(hearts<=0){hearts=0;finish();return;}const safeLane=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);playerLane=safeLane??1;x=playerLane;target=playerLane;items=items.filter(it=>it.lane!==playerLane||it.y<470||it.y>650);update();}raf=requestAnimationFrame(loop);return;}
  frame+=speedMultiplier;tick+=1;if(score>=nextMilestone){milestoneSfx();nextMilestone+=100;}
  if(score>=nextPowerupScore){spawnPowerup();nextPowerupScore+=260;}
- if(score>=nextHeartScore){if(hearts<3)spawn('heart');nextHeartScore+=300;}
+ if(score>=nextHeartScore){if(hearts<maxHearts)spawn('heart');nextHeartScore+=300;}
  if(magnetTimer>0)magnetTimer--;
  if(rightLanePhase==='none'&&score>=nextLaneClosure){laneClosureCount++;closedLane2=-1;if(Math.floor(score)>=500){closedLane=0;closedLane2=2;}else if(laneClosureCount===1){closedLane=2;}else if(laneClosureCount===2){closedLane=0;}else{const choices=[0,1,2].filter(l=>l!==closedLane);closedLane=choices[Math.floor(Math.random()*choices.length)];}rightLanePhase='warning';rightLaneTimer=90;items=items.filter(it=>it.lane!==closedLane&&it.lane!==closedLane2);nextLaneClosure+=100;alertSfx();}
  if(rightLanePhase!=='none'){rightLaneTimer--;if(rightLaneTimer<=0){if(rightLanePhase==='warning'){rightLanePhase='solid';rightLaneTimer=45;alertSfx();}else if(rightLanePhase==='solid'){rightLanePhase='closed';rightLaneTimer=300;items=items.filter(it=>it.lane!==closedLane&&it.lane!==closedLane2);if(playerLane===closedLane||playerLane===closedLane2){const safeLane=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);playerLane=safeLane;x=safeLane;target=safeLane;}}else{rightLanePhase='none';rightLaneTimer=0;}}}
@@ -424,7 +446,7 @@ function loop(){
   if(!(rightLanePhase!=='none'&&(it.lane===closedLane||it.lane===closedLane2))&&Math.abs(hitY-590)<(it.type==='coin'&&magnetTimer>0?34:20)&&Math.abs(it.lane-x)<(it.type==='coin'&&magnetTimer>0?.55:.36)){
    if(it.type==='sign'){if(duck<=0){finish();return;}items.splice(i,1);continue;}
    if(it.type==='coin'){coins+=10;saveShop();score=Math.floor(score)+10;beep(850);setTimeout(()=>beep(1200),80);items.splice(i,1);continue;}
-   if(it.type==='heart'){hearts=Math.min(3,hearts+1);powerupSfx();items.splice(i,1);update();continue;}
+   if(it.type==='heart'){hearts=Math.min(maxHearts,hearts+1);powerupSfx();items.splice(i,1);update();continue;}
    if(it.type==='magnet'){magnetTimer=420;powerupSfx();items.splice(i,1);continue;}
    if(it.type==='shield'){shieldCharges=1;powerupSfx();items.splice(i,1);continue;}
    if(jump<30){items.splice(i,1);if(shieldCharges>0){shieldCharges=0;shieldSfx();}else{hearts--;heartLostSfx();}update();if(hearts<=0){hearts=0;finish();return;}continue;}
@@ -437,7 +459,7 @@ function loop(){
  ctx.save();ctx.font='bold 17px system-ui';ctx.textAlign='left';if(magnetTimer>0){ctx.fillStyle='#5ee7ff';ctx.fillText('🧲 МАГНИТ '+Math.ceil(magnetTimer/60)+'с',155,32);}if(shieldCharges>0){ctx.fillStyle='#7df0b1';ctx.fillText('🛡️ ЩИТ',155,magnetTimer>0?57:32);}ctx.restore();update();raf=requestAnimationFrame(loop);
 }
 function start(){
- cancelAnimationFrame(raf);audio();hearts=3;x=1;target=1;playerLane=1;jump=0;vy=0;duck=0;falling=false;fallY=0;magnetTimer=0;shieldCharges=0;nextPowerupScore=120;nextHeartScore=300;items=[];score=0;frame=0;tick=0;nextSignScore=180;nextCoinBatchScore=200;coinSpawnQueue=0;obstacleSpawnTick=0;spawn('obstacle');nextMilestone=100;nextLaneClosure=100;rightLanePhase='none';rightLaneTimer=0;closedLane=2;closedLane2=-1;laneClosureCount=0;running=true;paused=false;held=0;
+ cancelAnimationFrame(raf);audio();hearts=maxHearts;x=1;target=1;playerLane=1;jump=0;vy=0;duck=0;falling=false;fallY=0;magnetTimer=0;shieldCharges=0;nextPowerupScore=120;nextHeartScore=300;items=[];score=0;frame=0;tick=0;nextSignScore=180;nextCoinBatchScore=200;coinSpawnQueue=0;obstacleSpawnTick=0;spawn('obstacle');nextMilestone=100;nextLaneClosure=100;rightLanePhase='none';rightLaneTimer=0;closedLane=2;closedLane2=-1;laneClosureCount=0;running=true;paused=false;held=0;
  $('overlay').style.display='none';$('pause').textContent='Ⅱ ПАУЗА';startSfx();music();draw();update();loop();
 }
 function move(d){
@@ -464,6 +486,21 @@ function pressStart(){
  if(paused){paused=false;running=true;$('overlay').style.display='none';$('pause').textContent='Ⅱ ПАУЗА';music();loop();}
  else start();
 }
+function buyStoreItem(kind){
+ let price=kind==='life'?250:kind==='magnet'?80:kind==='shield'?100:160;
+ if(kind==='life'&&maxHearts>=5){$('itemStatus').textContent='У тебя уже максимальные 5 жизней!';return;}
+ if(coins<price){alert('Не хватает монет!');return;}
+ coins-=price;
+ if(kind==='life'){maxHearts++;hearts=Math.min(maxHearts,hearts+1);}
+ else if(kind==='magnet')magnetInventory++;
+ else shieldInventory++;
+ saveShop();update();$('wallet').textContent=coins;uiSfx();
+}
+document.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',()=>buyStoreItem(b.dataset.buy)));
+$('wardrobeTab').onclick=()=>{$('wardrobeSection').style.display='block';$('itemShop').classList.remove('open');$('wardrobeTab').classList.add('active');$('itemsTab').classList.remove('active');renderWardrobe();};
+$('itemsTab').onclick=()=>{$('wardrobeSection').style.display='none';$('itemShop').classList.add('open');$('itemsTab').classList.add('active');$('wardrobeTab').classList.remove('active');update();};
+$('useMagnet').onclick=()=>{if(!running||paused||magnetInventory<1)return;magnetInventory--;magnetTimer=600;saveShop();powerupSfx();update();};
+$('useShield').onclick=()=>{if(!running||paused||shieldInventory<1)return;shieldInventory--;shieldCharges=1;saveShop();shieldSfx();update();};
 const startButton=$('start');
 startButton.type='button';
 startButton.addEventListener('click',pressStart);
