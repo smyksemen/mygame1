@@ -474,7 +474,7 @@ function loop(){
  if(score>=nextPowerupScore){spawnPowerup();nextPowerupScore+=260;}
  if(score>=nextHeartScore){if(hearts<maxHearts)spawn('heart');nextHeartScore+=300;}
  if(magnetTimer>0)magnetTimer--;
- if(rightLanePhase==='none'){if(nextLaneClosure===Infinity&&laneClosureCooldown>0)laneClosureCooldown--;if(score>=nextLaneClosure||(nextLaneClosure===Infinity&&laneClosureCooldown<=0)){closedLane2=-1;const choices=[0,1,2].filter(l=>l!==lastClosedLane);closedLane=choices[Math.floor(Math.random()*choices.length)];lastClosedLane=closedLane;rightLanePhase='warning';rightLaneTimer=90;items=items.filter(it=>it.lane!==closedLane);nextLaneClosure=Infinity;alertSfx();}}
+ if(rightLanePhase==='none'&&score>=nextLaneClosure){closedLane2=-1;const choices=[0,1,2].filter(l=>l!==lastClosedLane);closedLane=choices[Math.floor(Math.random()*choices.length)];lastClosedLane=closedLane;rightLanePhase='warning';rightLaneTimer=90;items=items.filter(it=>it.lane!==closedLane);nextLaneClosure+=100;alertSfx();}
  if(rightLanePhase!=='none'){rightLaneTimer--;if(rightLaneTimer<=0){if(rightLanePhase==='warning'){rightLanePhase='solid';rightLaneTimer=45;alertSfx();}else if(rightLanePhase==='solid'){rightLanePhase='closed';rightLaneTimer=300;items=items.filter(it=>it.lane!==closedLane&&it.lane!==closedLane2);if(playerLane===closedLane||playerLane===closedLane2){const safeLane=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);playerLane=safeLane;x=safeLane;target=safeLane;}}else{rightLanePhase='none';rightLaneTimer=0;laneClosureCooldown=1800;}}}
  while(score>=nextCoinBatchScore){coinSpawnQueue+=25;nextCoinBatchScore+=100;}
  if(++obstacleSpawnTick>=55){obstacleSpawnTick=0;spawn('obstacle');}
