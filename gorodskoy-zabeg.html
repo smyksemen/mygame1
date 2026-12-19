@@ -58,7 +58,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
   <div class="top"><div>🏃 ГОРОДСКОЙ ЗАБЕГ</div><div class="top-right"><strong id="hearts">❤️❤️❤️</strong><button id="sound" class="primary">🔊 Звук ВКЛ</button></div></div>
   <div class="stats">
     <div class="stat">ОЧКИ<strong id="score">0</strong></div>
-    <div class="stat">МОНЕТЫ<strong id="coins">0</strong></div>
+    <div class="stat" style="display:none">МОНЕТЫ<strong id="coins">0</strong></div>
     <div class="stat">РЕКОРД<strong id="best">0</strong></div>
   </div>
   <button id="shopToggle" style="background:#8b5cf6">🛍️ МАГАЗИН СКИНОВ</button>
@@ -304,7 +304,7 @@ function spawnRow(){
 function finish(){
  running=false;held=0;stopMusic();beep(110,.4,'sawtooth',.1);setTimeout(()=>beep(220,.35),300);
  best=Math.max(best,Math.floor(score));try{localStorage.setItem('city-run-best',best)}catch(e){}update();
- $('overlayTitle').textContent='ИГРА ОКОНЧЕНА';$('overlayDesc').textContent='Очки: '+Math.floor(score)+' · Монеты: '+coins;
+ $('overlayTitle').textContent='ИГРА ОКОНЧЕНА';$('overlayDesc').textContent='Очки: '+Math.floor(score);
  $('start').textContent='↻ ЕЩЁ РАЗ';$('overlay').style.display='flex';
 }
 function loop(){
