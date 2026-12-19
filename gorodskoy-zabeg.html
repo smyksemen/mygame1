@@ -165,6 +165,8 @@ canvas.addEventListener('pointermove',e=>{
  e.preventDefault();
  const rect=canvas.getBoundingClientRect();
  const lane=Math.max(0,Math.min(2,Math.floor((e.clientX-rect.left)/rect.width*3)));
+ // Если вести пальцем в закрытую полосу, игрок проваливается.
+ if(rightLanePhase==='closed'&&lane===closedLane){finish();return;}
  if(target!==lane)laneSfx();target=lane;touchMoved=true;
 });
 canvas.addEventListener('pointerup',e=>{
