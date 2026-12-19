@@ -105,7 +105,7 @@ function loop(){
  frame++;tick++;
  if(tick%60===0)spawn();                 // препятствия появляются немного чаще
  if(held)target=Math.max(0,Math.min(2,target+held*.035));
- x+=(target-x)*.24;
+ x+=(target-x)*.52;
  for(let i=items.length-1;i>=0;i--){
   const it=items[i];it.y+=3.7;             // скорость препятствий немного увеличена
   if(Math.abs(it.y-565)<20&&Math.abs(it.lane-x)<.36){
@@ -156,12 +156,7 @@ const startButton=$('start');
 startButton.addEventListener('click',pressStart);
 startButton.addEventListener('pointerup',pressStart);
 startButton.addEventListener('touchend',pressStart,{passive:false});
-for(const [id,d] of [['left',-1],['right',1]]){
- const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();hold(d);});
- b.addEventListener('pointerup',release);b.addEventListener('pointerleave',release);b.addEventListener('pointercancel',release);
-}
-window.addEventListener('pointerup',release);
-$('jump').onclick=jumpNow;$('reset').onclick=start;
+$('reset').onclick=start;
 $('pause').onclick=()=>{
  if(!running)return;paused=!paused;$('pause').textContent=paused?'▶ ПРОДОЛЖИТЬ':'Ⅱ ПАУЗА';
  if(paused){held=0;stopMusic();$('overlayTitle').textContent='ПАУЗА';$('overlayDesc').textContent='Продолжай, когда будешь готов!';$('start').textContent='▶ ПРОДОЛЖИТЬ';$('overlay').style.display='flex';}
