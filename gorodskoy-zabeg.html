@@ -99,11 +99,13 @@ function draw(){
 }
 function update(){ $('score').textContent=Math.floor(score);$('coins').textContent=coins;$('best').textContent=best;$('speedValue').textContent=Math.round(speedMultiplier)+'×'; }
 function spawn(){
+ // Обычные препятствия и монетки получают случайный цвет из трёх вариантов.
  items.push({lane:Math.floor(Math.random()*3),y:-35,type:Math.random()<.7?'obstacle':'coin',kind:Math.floor(Math.random()*3)});
 }
 function spawnRow(){
- // Три препятствия одновременно перекрывают все три дорожки — ряд нужно перепрыгнуть.
- for(let lane=0;lane<3;lane++)items.push({lane,y:-35,type:'obstacle',kind:lane,row:true});
+ // Каждый ряд использует все три цвета, но порядок цветов меняется.
+ const colors=[0,1,2].sort(()=>Math.random()-.5);
+ for(let lane=0;lane<3;lane++)items.push({lane,y:-35,type:'obstacle',kind:colors[lane],row:true});
 }
 function finish(){
  running=false;held=0;stopMusic();beep(110,.4,'sawtooth',.1);setTimeout(()=>beep(220,.35),300);
@@ -113,8 +115,8 @@ function finish(){
 }
 function loop(){
  if(!running||paused)return;
- frame+=speedMultiplier;tick+=speedMultiplier;
- const spawnInterval=Math.max(12,60-Math.floor(score/100)*4); // каждые 100 очков препятствия появляются чаще
+ frame+=speedMultiplier;tick+=1;
+ const spawnInterval=100; // обычные препятствия появляются реже и с постоянным интервалом
  if(tick>=spawnInterval){tick-=spawnInterval;spawn();}
  while(score>=nextRowScore){spawnRow();nextRowScore+=100;}
  if(held)target=Math.max(0,Math.min(2,target+held*.035));
