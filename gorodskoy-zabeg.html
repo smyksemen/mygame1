@@ -59,6 +59,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
 let audioContext=null,muted=false,musicTimer=null;
 let x=1,target=1,jump=0,vy=0,items=[],score=0,coins=0,best=0,frame=0,tick=0,running=false,paused=false,held=0,raf=0,speedMultiplier=1,nextRowScore=300;
+let rightLaneEvent=false,rightLanePhase='none',rightLaneTimer=0;
 try{best=Number(localStorage.getItem('city-run-best')||0)}catch(e){}
 $('best').textContent=best;
 function audio(){try{if(!audioContext)audioContext=new(window.AudioContext||window.webkitAudioContext)();if(audioContext.state==='suspended')audioContext.resume()}catch(e){}}
@@ -79,6 +80,10 @@ function draw(){
   }
  }
  ctx.fillStyle='#39465d';ctx.fillRect(140,0,320,700);
+ // Правая полоса мигает красным, затем закрывается; белая граница остаётся видна.
+ if(rightLanePhase==='warning'&&(Math.floor(rightLaneTimer/10)%2===0)){ctx.fillStyle='#e33445';ctx.fillRect(353,0,103,700);}
+ if(rightLanePhase==='solid'){ctx.fillStyle='#e33445';ctx.fillRect(353,0,103,700);}
+ if(rightLanePhase==='closed'){ctx.fillStyle='#111d35';ctx.fillRect(353,0,103,700);}
  ctx.fillStyle='#7adcec';ctx.fillRect(140,0,4,700);ctx.fillRect(456,0,4,700);
  for(let j=1;j<3;j++)for(let y=-80+(frame*3.2%90);y<710;y+=90){ctx.fillStyle='#a6b8cb';ctx.fillRect(140+j*106-2,y,4,30)}
  for(const it of items){
@@ -99,13 +104,14 @@ function draw(){
 }
 function update(){ $('score').textContent=Math.floor(score);$('coins').textContent=coins;$('best').textContent=best;$('speedValue').textContent=Math.round(speedMultiplier)+'×'; }
 function spawn(){
- // Обычные препятствия и монетки получают случайный цвет из трёх вариантов.
- items.push({lane:Math.floor(Math.random()*3),y:-35,type:Math.random()<.7?'obstacle':'coin',kind:Math.floor(Math.random()*3)});
+ // Во время закрытия правой полосы предметы появляются только на открытых дорогах.
+ const lanes=rightLanePhase==='closed'?2:3;
+ items.push({lane:Math.floor(Math.random()*lanes),y:-35,type:Math.random()<.7?'obstacle':'coin',kind:Math.floor(Math.random()*3)});
 }
 function spawnRow(){
  // Каждый ряд использует все три цвета, но порядок цветов меняется.
  const colors=[0,1,2].sort(()=>Math.random()-.5);
- for(let lane=0;lane<3;lane++)items.push({lane,y:-35,type:'obstacle',kind:colors[lane],row:true});
+ for(let lane=0;lane<(rightLanePhase==='closed'?2:3);lane++)items.push({lane,y:-35,type:'obstacle',kind:colors[lane],row:true});
 }
 function finish(){
  running=false;held=0;stopMusic();beep(110,.4,'sawtooth',.1);setTimeout(()=>beep(220,.35),300);
@@ -116,10 +122,13 @@ function finish(){
 function loop(){
  if(!running||paused)return;
  frame+=speedMultiplier;tick+=1;
+ if(!rightLaneEvent&&score>=500){rightLaneEvent=true;rightLanePhase='warning';rightLaneTimer=90;}
+ if(rightLanePhase!=='none'){rightLaneTimer--;if(rightLaneTimer<=0){if(rightLanePhase==='warning'){rightLanePhase='solid';rightLaneTimer=45;}else if(rightLanePhase==='solid'){rightLanePhase='closed';rightLaneTimer=300;items=items.filter(it=>it.lane!==2);x=Math.min(x,1);target=Math.min(target,1);}else{rightLanePhase='none';rightLaneTimer=0;}}}
  const spawnInterval=100; // обычные препятствия появляются реже и с постоянным интервалом
  if(tick>=spawnInterval){tick-=spawnInterval;spawn();}
  while(score>=nextRowScore){spawnRow();nextRowScore+=100;}
- if(held)target=Math.max(0,Math.min(2,target+held*.035));
+ if(held)target=Math.max(0,Math.min(rightLanePhase==='closed'?1:2,target+held*.035));
+ if(rightLanePhase==='closed')target=Math.min(target,1);
  x+=(target-x)*.52;
  for(let i=items.length-1;i>=0;i--){
   const it=items[i];it.y+=3.7*speedMultiplier; // скорость препятствий регулируется ползунком
@@ -133,7 +142,7 @@ function loop(){
  score+=.035*speedMultiplier;draw();update();raf=requestAnimationFrame(loop);
 }
 function start(){
- cancelAnimationFrame(raf);audio();x=1;target=1;jump=0;vy=0;items=[];score=0;coins=0;frame=0;tick=0;nextRowScore=300;running=true;paused=false;held=0;
+ cancelAnimationFrame(raf);audio();x=1;target=1;jump=0;vy=0;items=[];score=0;coins=0;frame=0;tick=0;nextRowScore=300;rightLaneEvent=false;rightLanePhase='none';rightLaneTimer=0;running=true;paused=false;held=0;
  $('overlay').style.display='none';$('pause').textContent='Ⅱ ПАУЗА';music();draw();update();loop();
 }
 function move(d){if(running&&!paused)target=Math.max(0,Math.min(2,target+d));}
