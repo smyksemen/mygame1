@@ -266,9 +266,14 @@ canvas.addEventListener('pointerup',e=>{if(!running||paused)return;const swipeDx
 canvas.addEventListener('pointercancel',()=>{touchMoved=false});
 function hold(d){if(!running||paused)return;held=d;move(d)}
 function release(){held=0}
-let lastStartPress=0;
-function pressStart(e){if(e){e.preventDefault();e.stopPropagation()}const now=Date.now();if(now-lastStartPress<450)return;lastStartPress=now;if(paused){paused=false;running=true;$('overlay').style.display='none';$('pause').textContent='Ⅱ ПАУЗА';music();loop()}else start()}
-const startButton=$('start');startButton.addEventListener('click',pressStart);startButton.addEventListener('pointerup',pressStart);startButton.addEventListener('touchend',pressStart,{passive:false});
+function pressStart(){
+ if(running&&!paused)return;
+ if(paused){paused=false;running=true;$('overlay').style.display='none';$('pause').textContent='Ⅱ ПАУЗА';music();loop();}
+ else start();
+}
+const startButton=$('start');
+startButton.type='button';
+startButton.addEventListener('click',pressStart);
 $('reset').onclick=start;
 $('pause').onclick=()=>{if(!running)return;paused=!paused;$('pause').textContent=paused?'▶ ПРОДОЛЖИТЬ':'Ⅱ ПАУЗА';if(paused){uiSfx();held=0;stopMusic();$('overlayTitle').textContent='ПАУЗА';$('overlayDesc').textContent='Продолжай, когда будешь готов!';$('start').textContent='▶ ПРОДОЛЖИТЬ';$('overlay').style.display='flex'}else{uiSfx();$('overlay').style.display='none';music();loop()}};
 $('speedRange').addEventListener('input',e=>{speedMultiplier=Number(e.target.value);update()});
