@@ -138,7 +138,7 @@ let audioContext=null,muted=false,musicTimer=null;
 let maxHearts=3,bonusHeart=false,magnetInventory=0,shieldInventory=0,lightningInventory=0,extraLaneInventory=0,extraLaneTimer=0;
 let x=1,target=1,playerLane=1,jump=0,vy=0,duck=0,items=[],score=0,coins=0,best=0,hearts=3,frame=0,tick=0,running=false,paused=false,held=0,raf=0,speedMultiplier=1,nextSignScore=180,nextCoinBatchScore=200,nextObstacleBatchScore=50,coinSpawnQueue=0,obstacleSpawnQueue=0,obstacleSpawnTick=0;
 let elementCooldown=0,elementProjectile=null;
-function activeElementSet(){const w=wardrobeEquipped; if(w.shoes===1&&w.top===1&&w.pants===1&&w.hat===1)return 'fire';if(w.shoes===4&&w.top===1&&w.pants===1&&w.hat===1)return 'ice';return null;}
+function activeElementSet(){const w=wardrobeEquipped;const sets=[['fire',1,1,1,1],['ice',4,2,2,2],['sparkle',5,6,6,6],['water',6,7,7,7],['stone',7,8,8,8]];const found=sets.find(s=>w.shoes===s[1]&&w.top===s[2]&&w.pants===s[3]&&w.hat===s[4]);return found?found[0]:null;}
 const skins=[{id:'fire',name:'Огненный',price:50,color:'#f97316',head:'#fed7aa',icon:'🔥'},{id:'ice',name:'Ледяной',price:300,color:'#38bdf8',head:'#e0f2fe',icon:'❄️'},{id:'crystal',name:'Кристалловый',price:450,color:'#a78bfa',head:'#ede9fe',icon:'💎'},{id:'cat',name:'Кошачий',price:550,color:'#f472b6',head:'#fce7f3',icon:'🐱'},{id:'dog',name:'Собачий',price:550,color:'#b77945',head:'#f5d0a9',icon:'🐶'},{id:'default',name:'Классика',price:0,color:'#62d8e8',head:'#b6f0f4',icon:'🤖'},{id:'ninja',name:'Ниндзя',price:100,color:'#8b5cf6',head:'#c4b5fd',icon:'🥷'},{id:'gold',name:'Золотой',price:180,color:'#eab308',head:'#fef08a',icon:'👑'}];
 let ownedSkins=['default'],equippedSkin='default';
 const wardrobe={
@@ -147,6 +147,26 @@ const wardrobe={
  pants:[{name:'Стандартные штаны',icon:'👖',price:0,color:'#68859d'},{name:'Огненные штаны',icon:'🔥',price:35,color:'#ea580c'},{name:'Ледяные штаны',icon:'❄️',price:95,color:'#38bdf8'},{name:'Красные штаны',icon:'❤️',price:60,color:'#dc2626'},{name:'Неоновые штаны',icon:'💠',price:90,color:'#06b6d4'},{name:'Золотые штаны',icon:'✨',price:125,color:'#ca8a04'}],
  hat:[{name:'Без головного убора',icon:'🤖',price:0,color:'#b9d0df'},{name:'Огненный шлем',icon:'🔥',price:40,color:'#dc2626'},{name:'Ледяной шлем',icon:'❄️',price:95,color:'#bae6fd'},{name:'Панамка',icon:'👒',price:65,color:'#facc15'},{name:'Корона',icon:'👑',price:110,color:'#eab308'},{name:'Шляпа',icon:'🎩',price:140,color:'#334155'}]
 };
+wardrobe.shoes.push(
+ {name:'Блестящие кроссовки',icon:'✨',price:150,color:'#f0abfc'},
+ {name:'Водные кроссовки',icon:'💧',price:175,color:'#38bdf8'},
+ {name:'Каменные кроссовки',icon:'🪨',price:200,color:'#a8a29e'}
+);
+wardrobe.top.push(
+ {name:'Блестящая футболка',icon:'✨',price:150,color:'#e879f9'},
+ {name:'Водная футболка',icon:'💧',price:175,color:'#0ea5e9'},
+ {name:'Каменная футболка',icon:'🪨',price:200,color:'#78716c'}
+);
+wardrobe.pants.push(
+ {name:'Блестящие штаны',icon:'✨',price:150,color:'#d946ef'},
+ {name:'Водные штаны',icon:'💧',price:175,color:'#0284c7'},
+ {name:'Каменные штаны',icon:'🪨',price:200,color:'#57534e'}
+);
+wardrobe.hat.push(
+ {name:'Блестящий шлем',icon:'✨',price:150,color:'#f0abfc'},
+ {name:'Водный шлем',icon:'💧',price:175,color:'#38bdf8'},
+ {name:'Каменный шлем',icon:'🪨',price:200,color:'#a8a29e'}
+);
 const categoryNames={shoes:'Обувь',top:'Футболка',pants:'Штаны',hat:'Головные уборы'};
 let wardrobeOwned={shoes:[0],top:[0],pants:[0],hat:[0]},wardrobeEquipped={shoes:0,top:0,pants:0,hat:0},wardrobeCategory='shoes',wardrobeIndex=0;
 try{wardrobeOwned=JSON.parse(localStorage.getItem('city-run-wardrobe-owned')||'null')||wardrobeOwned;wardrobeEquipped=JSON.parse(localStorage.getItem('city-run-wardrobe-equipped')||'null')||wardrobeEquipped;}catch(e){}
@@ -388,7 +408,7 @@ function draw(){
  }
  ctx.fillStyle='#7adcec';ctx.fillRect(140,0,4,700);ctx.fillRect(456,0,4,700);
  for(let j=1;j<(extraLaneTimer>0?4:3);j++)for(let y=-80+(frame*3.2%90);y<710;y+=90){ctx.fillStyle='#a6b8cb';ctx.fillRect(140+j*106-2,y,4,30)}
- if(elementProjectile){const ex=193+elementProjectile.lane*106,ey=elementProjectile.y;ctx.save();ctx.font='bold 34px sans-serif';ctx.textAlign='center';ctx.shadowBlur=20;ctx.shadowColor=elementProjectile.kind==='ice'?'#7dd3fc':'#fb923c';ctx.fillText(elementProjectile.kind==='ice'?'❄️':'🔥',ex,ey);ctx.restore();}
+ if(elementProjectile){const ex=193+elementProjectile.lane*106,ey=elementProjectile.y;ctx.save();ctx.font='bold 34px sans-serif';ctx.textAlign='center';ctx.shadowBlur=20;ctx.shadowColor=({fire:'#fb923c',ice:'#7dd3fc',sparkle:'#e879f9',water:'#0ea5e9',stone:'#a8a29e'})[elementProjectile.kind]||'#fb923c';ctx.fillText(({fire:'🔥',ice:'❄️',sparkle:'✨',water:'💧',stone:'🪨'})[elementProjectile.kind]||'🔥',ex,ey);ctx.restore();}
  for(const it of items){
   const px=193+it.lane*106,py=it.type==='sign'?it.y+Math.sin(frame/8+it.lane)*11:it.y;
   if(it.type==='sign'){
@@ -413,7 +433,7 @@ function draw(){
  const skin=skins.find(s=>s.id===equippedSkin)||skins[0];
  drawRobot(ctx,px,py,1.12,skin,frame/5+jump*.08,duck>0);ctx.globalAlpha=1;
 }
-function update(){ $('score').textContent=Math.floor(score);$('coins').textContent=coins;$('best').textContent=best;$('wallet').textContent=coins;$('hearts').textContent='❤️'.repeat(hearts)+'🖤'.repeat(maxHearts-hearts);$('speedValue').textContent=Math.round(speedMultiplier)+'×';$('useMagnet').textContent='🧲 Магнит ×'+magnetInventory;$('useShield').textContent='🛡️ Щит ×'+shieldInventory;$('useLightning').textContent='⚡ Запас ×'+lightningInventory;$('useExtraLane').textContent='🛣️ Дорожка ×'+extraLaneInventory+ (extraLaneTimer>0?' · '+Math.ceil(extraLaneTimer/60)+'с':'');$('useExtraLane').disabled=!running||paused||extraLaneInventory<1||extraLaneTimer>0;$('useMagnet').disabled=!running||paused||magnetInventory<1;$('useShield').disabled=!running||paused||shieldInventory<1;$('useLightning').disabled=!running||paused||lightningInventory<1;const element=$('throwElement'),elementKind=activeElementSet();element.style.display=elementKind?'block':'none';element.textContent=elementKind==='ice'?'❄️ КИНУТЬ ЛЁД':'🔥 КИНУТЬ ОГОНЬ';element.disabled=!running||paused||!elementKind||elementCooldown>0;element.textContent+=(elementCooldown>0?' · '+Math.ceil(elementCooldown/60)+'с':''); }
+function update(){ $('score').textContent=Math.floor(score);$('coins').textContent=coins;$('best').textContent=best;$('wallet').textContent=coins;$('hearts').textContent='❤️'.repeat(hearts)+'🖤'.repeat(maxHearts-hearts);$('speedValue').textContent=Math.round(speedMultiplier)+'×';$('useMagnet').textContent='🧲 Магнит ×'+magnetInventory;$('useShield').textContent='🛡️ Щит ×'+shieldInventory;$('useLightning').textContent='⚡ Запас ×'+lightningInventory;$('useExtraLane').textContent='🛣️ Дорожка ×'+extraLaneInventory+ (extraLaneTimer>0?' · '+Math.ceil(extraLaneTimer/60)+'с':'');$('useExtraLane').disabled=!running||paused||extraLaneInventory<1||extraLaneTimer>0;$('useMagnet').disabled=!running||paused||magnetInventory<1;$('useShield').disabled=!running||paused||shieldInventory<1;$('useLightning').disabled=!running||paused||lightningInventory<1;const element=$('throwElement'),elementKind=activeElementSet();element.style.display=elementKind?'block':'none';element.textContent=({fire:'🔥 КИНУТЬ ОГОНЬ',ice:'❄️ КИНУТЬ ЛЁД',sparkle:'✨ КИНУТЬ БЛЁСТКИ',water:'💧 КИНУТЬ ВОДУ',stone:'🪨 КИНУТЬ КАМНИ'})[elementKind];element.disabled=!running||paused||!elementKind||elementCooldown>0;element.textContent+=(elementCooldown>0?' · '+Math.ceil(elementCooldown/60)+'с':''); }
 function spawn(type){
  const closedSet=[closedLane,...(closedLane2>=0?[closedLane2]:[])];
  const openLanes=[0,1,2,...(extraLaneTimer>0?[3]:[])].filter(lane=>rightLanePhase!=='closed'||!closedSet.includes(lane));
