@@ -82,7 +82,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
   <button id="shopToggle" style="background:#8b5cf6">🛍️ МАГАЗИН</button>
 <section class="shop-panel" id="shopPanel">
     <div class="shop-head"><strong>🛍️ МАГАЗИН</strong><strong>🪙 <span id="wallet">0</span></strong></div>
-    <div class="shop-tabs"><button id="wardrobeTab" class="active">👕 Одежда</button><button id="itemsTab">🧰 Предметы</button></div>
+    <div class="shop-tabs" style="grid-template-columns:repeat(3,1fr)"><button id="wardrobeTab" class="active">👕 Одежда</button><button id="itemsTab">🧰 Предметы</button><button id="portalsTab">🌀 Порталы</button></div>
     <div class="lane-feature"><div class="lane-icon">🛣️</div><div class="lane-info"><strong>Новая дорожка — 60 секунд</strong><div style="font-size:12px;opacity:.85">Четвёртая полоса с монетами и препятствиями · 200 монет</div></div><button data-buy="lane">КУПИТЬ</button></div>
     <div id="wardrobeSection">
     <div class="wardrobe">
@@ -102,6 +102,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
       </div>
     </div>
     </div>
+    <div class="item-shop" id="portalShop" style="margin-bottom:10px"><div class="store-card"><div class="store-icon">🍭</div><strong>Конфетный мир</strong><small>Розовые дороги и сладкие препятствия.</small><strong>🪙 500</strong><button data-portal="candy">ОТКРЫТЬ</button></div><div class="store-card"><div class="store-icon">🚗</div><strong>Настоящий город</strong><small>Машины, дома и городские улицы.</small><strong>🪙 650</strong><button data-portal="real">ОТКРЫТЬ</button></div><div class="store-card"><div class="store-icon">🌴</div><strong>Дикие джунгли</strong><small>Пальмы и тропические животные.</small><strong>🪙 800</strong><button data-portal="jungle">ОТКРЫТЬ</button></div><div class="store-card"><div class="store-icon">🐬</div><strong>Подводный мир</strong><small>Рыбки, дельфины и морская дорога.</small><strong>🪙 950</strong><button data-portal="ocean">ОТКРЫТЬ</button></div></div>
     <div class="item-shop" id="itemShop">
       <div class="store-card"><div class="store-icon">❤️</div><strong>Дополнительная жизнь</strong><small>Даёт одно дополнительное сердце только на следующий раунд.</small><strong>🪙 250</strong><button data-buy="life">КУПИТЬ</button></div>
       <div class="store-card"><div class="store-icon">🧲</div><strong>Магнит монет</strong><small>Притягивает монетки в течение 10 секунд. В забеге нажми кнопку использования.</small><strong>🪙 80</strong><button data-buy="magnet">КУПИТЬ</button></div>
@@ -121,8 +122,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
       <div style="font-size:54px">🏃</div>
       <h1 id="overlayTitle">ГОТОВ ИГРАТЬ?</h1>
       <p id="overlayDesc">Собирай монетки и избегай препятствий!</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 10px"><button id="worldCity" style="padding:10px">🏙️ ГОРОД</button><button id="worldCandy" style="padding:10px;background:#a21caf">🍭 КОНФЕТНЫЙ МИР · 500 🪙</button></div>
-      <div id="worldStatus" style="font-size:13px;margin-bottom:10px">Выбери мир для забега</div>
+      <div id="worldStatus" style="font-size:13px;margin:0 0 10px">Выбери портал в магазине!</div>
       <button id="start" class="primary" style="padding:15px 34px">▶ ИГРАТЬ</button>
     </div>
   </div>
@@ -140,7 +140,7 @@ let audioContext=null,muted=false,musicTimer=null;
 let maxHearts=3,bonusHeart=false,magnetInventory=0,shieldInventory=0,lightningInventory=0,extraLaneInventory=0,extraLaneTimer=0;
 let x=1,target=1,playerLane=1,jump=0,vy=0,duck=0,items=[],score=0,coins=0,best=0,hearts=3,frame=0,tick=0,running=false,paused=false,held=0,raf=0,speedMultiplier=1,nextSignScore=180,nextCoinBatchScore=200,nextObstacleBatchScore=50,coinSpawnQueue=0,obstacleSpawnQueue=0,obstacleSpawnTick=0;
 let elementCooldown=0,elementProjectile=null,nextRoadDisappearScore=100,roadGoneTimer=0,boss=null,bossShot=null,nextBossScore=500,bossMessageTimer=0,rainbowTimer=0,carSpawnTick=0;
-let currentWorld='city',candyWorldUnlocked=false;
+let currentWorld='city',candyWorldUnlocked=false,ownedPortals=['city'];
 function activeElementSet(){const w=wardrobeEquipped;const sets=[['fire',1,1,1,1],['ice',4,2,2,2],['sparkle',5,6,6,6],['water',6,7,7,7],['stone',7,8,8,8]];const found=sets.find(s=>w.shoes===s[1]&&w.top===s[2]&&w.pants===s[3]&&w.hat===s[4]);return found?found[0]:null;}
 const skins=[{id:'fire',name:'Огненный',price:50,color:'#f97316',head:'#fed7aa',icon:'🔥'},{id:'ice',name:'Ледяной',price:300,color:'#38bdf8',head:'#e0f2fe',icon:'❄️'},{id:'crystal',name:'Кристалловый',price:450,color:'#a78bfa',head:'#ede9fe',icon:'💎'},{id:'cat',name:'Кошачий',price:550,color:'#f472b6',head:'#fce7f3',icon:'🐱'},{id:'dog',name:'Собачий',price:550,color:'#b77945',head:'#f5d0a9',icon:'🐶'},{id:'default',name:'Классика',price:0,color:'#62d8e8',head:'#b6f0f4',icon:'🤖'},{id:'ninja',name:'Ниндзя',price:100,color:'#8b5cf6',head:'#c4b5fd',icon:'🥷'},{id:'gold',name:'Золотой',price:180,color:'#eab308',head:'#fef08a',icon:'👑'}];
 let ownedSkins=['default'],equippedSkin='default';
@@ -207,8 +207,8 @@ function activateWardrobeItem(){
  coins-=item.price;saveShop();wardrobeOwned[wardrobeCategory].push(wardrobeIndex);wardrobeEquipped[wardrobeCategory]=wardrobeIndex;saveWardrobe();renderWardrobe();draw();
 }
 
-try{currentWorld=localStorage.getItem('city-run-world')||'city';candyWorldUnlocked=localStorage.getItem('city-run-candy-unlocked')==='1';if(currentWorld==='candy'&&!candyWorldUnlocked)currentWorld='city';coins=Number(localStorage.getItem('city-run-coins')||0);bonusHeart=localStorage.getItem('city-run-bonus-heart')==='1';maxHearts=bonusHeart?4:3;magnetInventory=Math.max(0,Number(localStorage.getItem('city-run-magnets')||0));shieldInventory=Math.max(0,Number(localStorage.getItem('city-run-shields')||0));lightningInventory=Math.max(0,Number(localStorage.getItem('city-run-lightnings')||0));extraLaneInventory=Math.max(0,Number(localStorage.getItem('city-run-extra-lanes')||0));ownedSkins=JSON.parse(localStorage.getItem('city-run-owned-skins')||'["default"]');equippedSkin=localStorage.getItem('city-run-equipped-skin')||'default';if(!Array.isArray(ownedSkins))ownedSkins=['default'];if(!ownedSkins.includes('default'))ownedSkins.unshift('default');if(!skins.some(s=>s.id===equippedSkin)||!ownedSkins.includes(equippedSkin))equippedSkin='default';}catch(e){coins=0;ownedSkins=['default'];equippedSkin='default';}
-function saveShop(){try{localStorage.setItem('city-run-world',currentWorld);localStorage.setItem('city-run-candy-unlocked',candyWorldUnlocked?'1':'0');localStorage.setItem('city-run-coins',String(coins));localStorage.setItem('city-run-max-hearts','3');localStorage.setItem('city-run-bonus-heart',bonusHeart?'1':'0');localStorage.setItem('city-run-magnets',String(magnetInventory));localStorage.setItem('city-run-shields',String(shieldInventory));localStorage.setItem('city-run-lightnings',String(lightningInventory));localStorage.setItem('city-run-extra-lanes',String(extraLaneInventory));localStorage.setItem('city-run-owned-skins',JSON.stringify(ownedSkins));localStorage.setItem('city-run-equipped-skin',equippedSkin);}catch(e){}}
+try{currentWorld=localStorage.getItem('city-run-world')||'city';candyWorldUnlocked=localStorage.getItem('city-run-candy-unlocked')==='1';try{ownedPortals=JSON.parse(localStorage.getItem('city-run-portals')||'null')||['city'];}catch(e){ownedPortals=['city'];}if(candyWorldUnlocked&&!ownedPortals.includes('candy'))ownedPortals.push('candy');if(!ownedPortals.includes('city'))ownedPortals.unshift('city');if(!ownedPortals.includes(currentWorld))currentWorld='city';coins=Number(localStorage.getItem('city-run-coins')||0);bonusHeart=localStorage.getItem('city-run-bonus-heart')==='1';maxHearts=bonusHeart?4:3;magnetInventory=Math.max(0,Number(localStorage.getItem('city-run-magnets')||0));shieldInventory=Math.max(0,Number(localStorage.getItem('city-run-shields')||0));lightningInventory=Math.max(0,Number(localStorage.getItem('city-run-lightnings')||0));extraLaneInventory=Math.max(0,Number(localStorage.getItem('city-run-extra-lanes')||0));ownedSkins=JSON.parse(localStorage.getItem('city-run-owned-skins')||'["default"]');equippedSkin=localStorage.getItem('city-run-equipped-skin')||'default';if(!Array.isArray(ownedSkins))ownedSkins=['default'];if(!ownedSkins.includes('default'))ownedSkins.unshift('default');if(!skins.some(s=>s.id===equippedSkin)||!ownedSkins.includes(equippedSkin))equippedSkin='default';}catch(e){coins=0;ownedSkins=['default'];equippedSkin='default';}
+function saveShop(){try{localStorage.setItem('city-run-world',currentWorld);localStorage.setItem('city-run-candy-unlocked',candyWorldUnlocked?'1':'0');localStorage.setItem('city-run-portals',JSON.stringify(ownedPortals));localStorage.setItem('city-run-coins',String(coins));localStorage.setItem('city-run-max-hearts','3');localStorage.setItem('city-run-bonus-heart',bonusHeart?'1':'0');localStorage.setItem('city-run-magnets',String(magnetInventory));localStorage.setItem('city-run-shields',String(shieldInventory));localStorage.setItem('city-run-lightnings',String(lightningInventory));localStorage.setItem('city-run-extra-lanes',String(extraLaneInventory));localStorage.setItem('city-run-owned-skins',JSON.stringify(ownedSkins));localStorage.setItem('city-run-equipped-skin',equippedSkin);}catch(e){}}
 
 function renderShop(){ $('wallet').textContent=coins; }
 
@@ -386,32 +386,33 @@ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI
  g.restore();
 }
 function draw(){
- const candy=currentWorld==='candy';ctx.clearRect(0,0,600,700);ctx.fillStyle=candy?'#ffd9ef':'#080f27';ctx.fillRect(0,0,600,700);
+ const candy=currentWorld==='candy',jungle=currentWorld==='jungle',ocean=currentWorld==='ocean',real=currentWorld==='real';const palette=candy?{sky:'#ffd9ef',side:'#f5a8d2',building:'#ffb9df',road:'#f7b6df',edge:'#fff5fb',dash:'#fff5fb'}:jungle?{sky:'#b8e5a0',side:'#39734b',building:'#55945b',road:'#526b45',edge:'#d7f7a5',dash:'#d7f7a5'}:ocean?{sky:'#79d9ed',side:'#087eaa',building:'#1598bd',road:'#12658b',edge:'#b7f4ff',dash:'#b7f4ff'}:real?{sky:'#9bb8d2',side:'#536b7d',building:'#8499a8',road:'#353e49',edge:'#f8fafc',dash:'#e2e8f0'}:{sky:'#080f27',side:'#111c3b',building:'#202d50',road:'#252d4b',edge:'#7adcec',dash:'#a6b8cb'};ctx.clearRect(0,0,600,700);ctx.fillStyle=palette.sky;ctx.fillRect(0,0,600,700);
  // Ночное небо и луна
- ctx.fillStyle=candy?'#fff2a8':'#e8f2ff';ctx.beginPath();ctx.arc(535,62,25,0,Math.PI*2);ctx.fill();ctx.fillStyle=candy?'#ffd9ef':'#080f27';ctx.beginPath();ctx.arc(546,52,23,0,Math.PI*2);ctx.fill();
- for(let s=0;s<34;s++){const sx=(s*97+31)%600,sy=(s*53+17)%260;ctx.globalAlpha=.35+.45*Math.sin(frame/35+s);ctx.fillStyle=candy?'#ff8ac7':'#d9eaff';ctx.fillRect(sx,sy,2,2); }ctx.globalAlpha=1;
+ ctx.fillStyle=candy?'#fff2a8':ocean?'#e0fbff':jungle?'#fff1a8':'#e8f2ff';ctx.beginPath();ctx.arc(535,62,25,0,Math.PI*2);ctx.fill();ctx.fillStyle=palette.sky;ctx.beginPath();ctx.arc(546,52,23,0,Math.PI*2);ctx.fill();
+ for(let s=0;s<34;s++){const sx=(s*97+31)%600,sy=(s*53+17)%260;ctx.globalAlpha=.35+.45*Math.sin(frame/35+s);ctx.fillStyle=candy?'#ff8ac7':jungle?'#e4f5a5':ocean?'#d9fbff':'#d9eaff';ctx.fillRect(sx,sy,2,2); }ctx.globalAlpha=1;
  for(const side of [0,460]){
-  ctx.fillStyle=candy?'#f5a8d2':'#111c3b';ctx.fillRect(side,0,140,700);
+  ctx.fillStyle=palette.side;ctx.fillRect(side,0,140,700);
   for(let y=-100+(frame*1.1%115);y<720;y+=115){
-   ctx.fillStyle=candy?'#ffb9df':'#202d50';ctx.fillRect(side+13,y,112,88);
+   ctx.fillStyle=palette.building;ctx.fillRect(side+13,y,112,88);
    for(let a=0;a<3;a++)for(let b=0;b<2;b++){
     const glow=.65+.35*Math.sin(frame/100+y/140+a+b);
-    ctx.fillStyle=candy?(glow>.82?'#fff1a8':'#ffffff'):(glow>.82?'#ffe28a':'#20b8d0');ctx.globalAlpha=.6+glow*.4;
+    ctx.fillStyle=candy?(glow>.82?'#fff1a8':'#ffffff'):jungle?(glow>.82?'#fef08a':'#bbf7d0'):ocean?(glow>.82?'#cffafe':'#67e8f9'):(glow>.82?'#ffe28a':'#20b8d0');ctx.globalAlpha=.6+glow*.4;
     ctx.fillRect(side+23+a*32,y+15+b*35,13,18);ctx.globalAlpha=1;
    }
   }
  }
+ if(real||jungle||ocean){ctx.save();ctx.textAlign='center';ctx.font='36px sans-serif';for(let y=-35+(frame*2.1%190);y<740;y+=190){if(real){ctx.fillText('🏠',65,y+25);ctx.fillText('🏢',525,y+55);ctx.fillText('🚙',68,y+125);}else if(jungle){ctx.fillText('🌴',65,y+25);ctx.fillText('🦜',525,y+55);ctx.fillText('🐒',68,y+125);}else{ctx.fillText('🌊',65,y+25);ctx.fillText('🐠',525,y+55);ctx.fillText('🐬',68,y+125);}}ctx.restore();}
  {
- ctx.fillStyle=candy?'#f7b6df':'#252d4b';ctx.fillRect(140,0,320,700);
- if(extraLaneTimer>0){ctx.fillStyle=candy?'#f7b6df':'#252d4b';ctx.fillRect(460,0,106,700);ctx.fillStyle=candy?'#fff5fb':'#7adcec';ctx.fillRect(460,0,4,700);ctx.fillRect(564,0,4,700);}
+ ctx.fillStyle=palette.road;ctx.fillRect(140,0,320,700);
+ if(extraLaneTimer>0){ctx.fillStyle=palette.road;ctx.fillRect(460,0,106,700);ctx.fillStyle=palette.edge;ctx.fillRect(460,0,4,700);ctx.fillRect(564,0,4,700);}
  const closingLanes=[closedLane,...(closedLane2>=0?[closedLane2]:[])];
  for(const lane of closingLanes){const laneLeft=141+lane*106;
   if(rightLanePhase==='warning'&&(Math.floor(rightLaneTimer/8)%2===0)){ctx.fillStyle='#e33445';ctx.fillRect(laneLeft,0,103,700);}
   if(rightLanePhase==='solid'){ctx.fillStyle='#e33445';ctx.fillRect(laneLeft,0,103,700);}
   if(rightLanePhase==='closed'){ctx.fillStyle='#111d35';ctx.fillRect(laneLeft,0,103,700);}
  }
- ctx.fillStyle=candy?'#fff5fb':'#7adcec';ctx.fillRect(140,0,4,700);ctx.fillRect(456,0,4,700);
- for(let j=1;j<(extraLaneTimer>0?4:3);j++)for(let y=-80+(frame*3.2%90);y<710;y+=90){ctx.fillStyle=candy?'#fff5fb':'#a6b8cb';ctx.fillRect(140+j*106-2,y,4,30)}
+ ctx.fillStyle=palette.edge;ctx.fillRect(140,0,4,700);ctx.fillRect(456,0,4,700);
+ for(let j=1;j<(extraLaneTimer>0?4:3);j++)for(let y=-80+(frame*3.2%90);y<710;y+=90){ctx.fillStyle=palette.dash;ctx.fillRect(140+j*106-2,y,4,30)}
  }
  if(elementProjectile){const ex=193+elementProjectile.lane*106,ey=elementProjectile.y;ctx.save();ctx.font='bold 34px sans-serif';ctx.textAlign='center';ctx.shadowBlur=20;ctx.shadowColor=({fire:'#fb923c',ice:'#7dd3fc',sparkle:'#e879f9',water:'#0ea5e9',stone:'#a8a29e'})[elementProjectile.kind]||'#fb923c';ctx.fillText(({fire:'🔥',ice:'❄️',sparkle:'✨',water:'💧',stone:'🪨'})[elementProjectile.kind]||'🔥',ex,ey);ctx.restore();}
  for(const it of items){
@@ -554,8 +555,8 @@ function buyStoreItem(kind){
  saveShop();update();$('wallet').textContent=coins;uiSfx();
 }
 document.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',()=>buyStoreItem(b.dataset.buy)));
-$('wardrobeTab').onclick=()=>{$('wardrobeSection').style.display='block';$('itemShop').classList.remove('open');$('wardrobeTab').classList.add('active');$('itemsTab').classList.remove('active');renderWardrobe();};
-$('itemsTab').onclick=()=>{$('wardrobeSection').style.display='none';$('itemShop').classList.add('open');$('itemsTab').classList.add('active');$('wardrobeTab').classList.remove('active');update();};
+$('wardrobeTab').onclick=()=>{$('wardrobeSection').style.display='block';$('itemShop').classList.remove('open');$('portalShop').classList.remove('open');$('wardrobeTab').classList.add('active');$('itemsTab').classList.remove('active');$('portalsTab').classList.remove('active');renderWardrobe();};$('portalsTab').onclick=()=>{$('wardrobeSection').style.display='none';$('itemShop').classList.remove('open');$('portalShop').classList.add('open');$('portalsTab').classList.add('active');$('itemsTab').classList.remove('active');$('wardrobeTab').classList.remove('active');refreshWorldButtons();};
+$('itemsTab').onclick=()=>{$('wardrobeSection').style.display='none';$('itemShop').classList.add('open');$('portalShop').classList.remove('open');$('itemsTab').classList.add('active');$('wardrobeTab').classList.remove('active');$('portalsTab').classList.remove('active');update();};
 $('useMagnet').onclick=()=>{if(!running||paused||magnetInventory<1)return;magnetInventory--;magnetTimer=600;saveShop();powerupSfx();update();};
 $('useShield').onclick=()=>{if(!running||paused||shieldInventory<1)return;shieldInventory--;shieldCharges=1;saveShop();shieldSfx();update();};
 $('useExtraLane').onclick=()=>{if(!running||paused||extraLaneInventory<1||extraLaneTimer>0)return;extraLaneInventory--;extraLaneTimer=3600;saveShop();powerupSfx();update();};
@@ -564,10 +565,8 @@ $('throwElement').onclick=throwElement;
 const startButton=$('start');
 startButton.type='button';
 startButton.addEventListener('click',pressStart);
-function refreshWorldButtons(){const a=$('worldCity'),b=$('worldCandy');a.style.outline=currentWorld==='city'?'3px solid #86efac':'none';b.style.outline=currentWorld==='candy'?'3px solid #f0abfc':'none';b.textContent=candyWorldUnlocked?'🍭 КОНФЕТНЫЙ МИР · ОТКРЫТ':'🍭 КОНФЕТНЫЙ МИР · 500 🪙';$('worldStatus').textContent=currentWorld==='candy'?'🍬 Выбран Конфетный мир!':'🏙️ Выбран обычный город';}
-$('worldCity').onclick=()=>{currentWorld='city';saveShop();refreshWorldButtons();uiSfx();};
-$('worldCandy').onclick=()=>{if(!candyWorldUnlocked){if(coins<500){$('worldStatus').textContent='Не хватает '+(500-coins)+' монет для портала!';return;}coins-=500;candyWorldUnlocked=true;}currentWorld='candy';saveShop();update();refreshWorldButtons();uiSfx();};
-refreshWorldButtons();
+function refreshWorldButtons(){const s=$('worldStatus');if(s)s.textContent='🌍 Выбран: '+({city:'Обычный город',candy:'Конфетный мир',real:'Настоящий город',jungle:'Дикие джунгли',ocean:'Подводный мир'}[currentWorld])+'.';document.querySelectorAll('[data-portal]').forEach(b=>{const id=b.dataset.portal,own=ownedPortals.includes(id);b.textContent=id===currentWorld?'ВЫБРАН':own?'ВЫБРАТЬ':'КУПИТЬ · '+({candy:500,real:650,jungle:800,ocean:950}[id])+' 🪙';b.style.background=id===currentWorld?'#16834a':own?'#2563eb':'#16a34a';});}
+document.querySelectorAll('[data-portal]').forEach(b=>b.onclick=()=>{const id=b.dataset.portal,p={candy:500,real:650,jungle:800,ocean:950};if(!ownedPortals.includes(id)){if(coins<p[id]){alert('Не хватает '+(p[id]-coins)+' монет!');return;}coins-=p[id];ownedPortals.push(id);if(id==='candy')candyWorldUnlocked=true;}currentWorld=id;saveShop();update();refreshWorldButtons();uiSfx();});refreshWorldButtons();
 $('reset').onclick=start;
 $('pause').onclick=()=>{if(!running)return;paused=!paused;$('pause').textContent=paused?'▶ ПРОДОЛЖИТЬ':'Ⅱ ПАУЗА';if(paused){uiSfx();held=0;stopMusic();$('overlayTitle').textContent='ПАУЗА';$('overlayDesc').textContent='Продолжай, когда будешь готов!';$('start').textContent='▶ ПРОДОЛЖИТЬ';$('overlay').style.display='flex'}else{uiSfx();$('overlay').style.display='none';music();loop()}};
 $('speedRange').addEventListener('input',e=>{speedMultiplier=Number(e.target.value);update()});
