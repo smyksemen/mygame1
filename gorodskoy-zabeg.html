@@ -169,6 +169,13 @@ canvas.addEventListener('pointermove',e=>{
 });
 canvas.addEventListener('pointerup',e=>{
  if(!running||paused)return;
+ // Нажатие на закрытую полосу дороги приводит к окончанию игры.
+ if(!touchMoved&&rightLanePhase==='closed'){
+  const rect=canvas.getBoundingClientRect();
+  const roadX=(touchStartX-rect.left)/rect.width*600;
+  const tappedLane=Math.floor((roadX-140)/106);
+  if(roadX>=140&&roadX<458&&tappedLane===closedLane){finish();return;}
+ }
  const dy=e.clientY-touchStartY;
  if(dy < -28)jumpNow();
 });
