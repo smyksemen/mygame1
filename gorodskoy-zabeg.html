@@ -145,13 +145,10 @@ function loop(){
  if(rightLanePhase==='none'&&score>=nextLaneClosure){laneClosureCount++;closedLane2=-1;if(Math.floor(score)>=500){closedLane=0;closedLane2=2;}else if(laneClosureCount===1){closedLane=2;}else if(laneClosureCount===2){closedLane=0;}else{const choices=[0,1,2].filter(l=>l!==closedLane);closedLane=choices[Math.floor(Math.random()*choices.length)];}rightLanePhase='warning';rightLaneTimer=90;items=items.filter(it=>it.lane!==closedLane&&it.lane!==closedLane2);nextLaneClosure+=100;alertSfx();}
  if(rightLanePhase!=='none'){rightLaneTimer--;if(rightLaneTimer<=0){if(rightLanePhase==='warning'){rightLanePhase='solid';rightLaneTimer=45;alertSfx();}else if(rightLanePhase==='solid'){rightLanePhase='closed';rightLaneTimer=300;items=items.filter(it=>it.lane!==closedLane&&it.lane!==closedLane2);if(playerLane===closedLane||playerLane===closedLane2){const safeLane=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);playerLane=safeLane;x=safeLane;target=safeLane;}}else{rightLanePhase='none';rightLaneTimer=0;}}}
  while(score>=nextCoinBatchScore){coinSpawnQueue+=10;nextCoinBatchScore+=100;}
- while(score>=nextObstacleBatchScore){obstacleSpawnQueue+=10;nextObstacleBatchScore+=50;}
- const spawnInterval=80;
- if(tick>=spawnInterval&&(coinSpawnQueue>0||obstacleSpawnQueue>0)){
-  tick-=spawnInterval;
-  if(obstacleSpawnQueue>0){spawn('obstacle');obstacleSpawnQueue--;}
-  else{spawn('coin');coinSpawnQueue--;}
- }
+ // Препятствия появляются постоянно с самого начала игры — независимо от счёта.
+ if(++obstacleSpawnTick>=80){obstacleSpawnTick=0;spawn('obstacle');}
+ // Монетки появляются отдельно и не задерживают препятствия.
+ if(tick>=80&&coinSpawnQueue>0){tick-=80;spawn('coin');coinSpawnQueue--;}
  if(score>=nextSignScore){items.push({lane:playerLane,y:-90,type:'sign'});nextSignScore+=180;}
  if(held){let next=Math.max(0,Math.min(2,target+held*.035));if(rightLanePhase==='closed'&&(Math.round(next)===closedLane||Math.round(next)===closedLane2))next=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);target=next;}
  if(rightLanePhase==='closed'&&(playerLane===closedLane||playerLane===closedLane2)){const safeLane=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);playerLane=safeLane;target=safeLane;}
