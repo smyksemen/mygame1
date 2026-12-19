@@ -88,7 +88,7 @@ function draw(){
    ctx.fillStyle='#fff';ctx.font='bold 16px sans-serif';ctx.textAlign='center';ctx.fillText('$',px,py+5);
   }else{
    ctx.fillStyle='#20202d';ctx.fillRect(px-27,py+10,54,29);
-   ctx.fillStyle=['#e85b72','#eea03d','#9271e9'][it.kind];ctx.fillRect(px-24,py-13,48,35);
+   ctx.fillStyle=['#e85b72','#9271e9','#f2cf45'][it.kind];ctx.fillRect(px-24,py-13,48,35);
   }
  }
  const px=193+x*106,py=535-jump;
@@ -103,7 +103,7 @@ function spawn(){
 }
 function spawnRow(){
  // Три препятствия одновременно перекрывают все три дорожки — ряд нужно перепрыгнуть.
- for(let lane=0;lane<3;lane++)items.push({lane,y:-35,type:'obstacle',kind:1,row:true});
+ for(let lane=0;lane<3;lane++)items.push({lane,y:-35,type:'obstacle',kind:lane,row:true});
 }
 function finish(){
  running=false;held=0;stopMusic();beep(110,.4,'sawtooth',.1);setTimeout(()=>beep(220,.35),300);
@@ -116,7 +116,7 @@ function loop(){
  frame+=speedMultiplier;tick+=speedMultiplier;
  const spawnInterval=Math.max(12,60-Math.floor(score/100)*4); // каждые 100 очков препятствия появляются чаще
  if(tick>=spawnInterval){tick-=spawnInterval;spawn();}
- while(score>=nextRowScore){spawnRow();nextRowScore+=50;}
+ while(score>=nextRowScore){spawnRow();nextRowScore+=100;}
  if(held)target=Math.max(0,Math.min(2,target+held*.035));
  x+=(target-x)*.52;
  for(let i=items.length-1;i>=0;i--){
