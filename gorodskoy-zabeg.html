@@ -110,7 +110,7 @@ function draw(){
  const px=193+x*106,py=535-jump+fallY+(duck>0?22:0);
  ctx.globalAlpha=falling?Math.max(0,1-fallY/190):1;
  ctx.fillStyle='#62d8e8';ctx.fillRect(px-(duck>0?29:23),py+(duck>0?40:30),duck>0?58:46,duck>0?35:54);
- ctx.fillStyle='#b6f0f4';ctx.beginPath();ctx.roundRect(px-20,py+(duck>0?25:0),40,34,9);ctx.fill();
+ ctx.fillStyle='#b6f0f4';ctx.beginPath();ctx.fillRect(px-20,py+(duck>0?25:0),40,34);ctx.fill();
  ctx.fillStyle='#14243d';ctx.beginPath();ctx.arc(px-9,py+(duck>0?39:14),3,0,Math.PI*2);ctx.arc(px+9,py+(duck>0?39:14),3,0,Math.PI*2);ctx.fill();
  ctx.fillStyle='#8be6ee';ctx.fillRect(px-19,py+82,14,17);ctx.fillRect(px+5,py+82,14,17);ctx.globalAlpha=1;
 }
