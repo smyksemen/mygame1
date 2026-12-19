@@ -145,7 +145,7 @@ function activateWardrobeItem(){
  const item=wardrobeItem(),owned=wardrobeOwned[wardrobeCategory].includes(wardrobeIndex);
  if(owned){wardrobeEquipped[wardrobeCategory]=wardrobeIndex;saveWardrobe();renderWardrobe();draw();return;}
  if(coins<item.price){$('itemStatus').textContent='Не хватает монет! Собирай монетки во время забега.';return;}
- coins-=item.price;wardrobeOwned[wardrobeCategory].push(wardrobeIndex);wardrobeEquipped[wardrobeCategory]=wardrobeIndex;saveWardrobe();renderWardrobe();if($('museumPanel').classList.contains('open'))renderMuseum();draw();
+ coins-=item.price;wardrobeOwned[wardrobeCategory].push(wardrobeIndex);wardrobeEquipped[wardrobeCategory]=wardrobeIndex;saveWardrobe();renderWardrobe();draw();
 }
 
 try{coins=Number(localStorage.getItem('city-run-coins')||0);ownedSkins=JSON.parse(localStorage.getItem('city-run-owned-skins')||'["default"]');equippedSkin=localStorage.getItem('city-run-equipped-skin')||'default';if(!Array.isArray(ownedSkins))ownedSkins=['default'];if(!ownedSkins.includes('default'))ownedSkins.unshift('default');if(!skins.some(s=>s.id===equippedSkin)||!ownedSkins.includes(equippedSkin))equippedSkin='default';}catch(e){coins=0;ownedSkins=['default'];equippedSkin='default';}
