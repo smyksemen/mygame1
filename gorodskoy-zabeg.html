@@ -27,6 +27,14 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 .controls{grid-template-columns:1fr 1fr 1fr}
 .actions{grid-template-columns:1fr 1fr}
 .hint{text-align:center;font-size:12px;opacity:.75}
+.shop-panel{display:none;background:#172642;border:2px solid #385579;border-radius:14px;padding:14px;gap:10px}
+.shop-panel.open{display:grid}
+.shop-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.skin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.skin-card{background:#243958;border:1px solid #456080;border-radius:12px;padding:10px;text-align:center}
+.skin-preview{font-size:34px;line-height:1.5}
+.skin-card small{display:block;opacity:.8;margin:4px 0 8px}
+.skin-card button{width:100%;padding:10px 5px;font-size:13px}
 </style>
 </head>
 <body>
@@ -37,6 +45,12 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
     <div class="stat">МОНЕТЫ<strong id="coins">0</strong></div>
     <div class="stat">РЕКОРД<strong id="best">0</strong></div>
   </div>
+  <button id="shopToggle" style="background:#8b5cf6">🛍️ МАГАЗИН СКИНОВ</button>
+  <section class="shop-panel" id="shopPanel">
+    <div class="shop-head"><strong>🛍️ МАГАЗИН КОСТЮМОВ</strong><strong>🪙 <span id="wallet">0</span></strong></div>
+    <div class="skin-grid" id="skinGrid"></div>
+    <button id="shopClose" style="background:#475569">ЗАКРЫТЬ</button>
+  </section>
   <div class="speed-control" style="background:#202d48;padding:10px 12px;border-radius:10px;display:flex;align-items:center;gap:12px">
     <label for="speedRange" style="font-weight:800;font-size:13px;white-space:nowrap">⚡ СКОРОСТЬ</label>
     <input id="speedRange" type="range" min="1" max="10" step="1" value="1" style="flex:1;min-width:0;accent-color:#16a34a">
@@ -62,6 +76,12 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
 let audioContext=null,muted=false,musicTimer=null;
 let x=1,target=1,playerLane=1,jump=0,vy=0,duck=0,items=[],score=0,coins=0,best=0,hearts=3,frame=0,tick=0,running=false,paused=false,held=0,raf=0,speedMultiplier=1,nextSignScore=180,nextCoinBatchScore=200,nextObstacleBatchScore=50,coinSpawnQueue=0,obstacleSpawnQueue=0,obstacleSpawnTick=0;
+const skins=[{id:'default',name:'Классика',price:0,color:'#62d8e8',head:'#b6f0f4',icon:'🏃'},{id:'fire',name:'Огненный',price:50,color:'#f97316',head:'#fed7aa',icon:'🔥'},{id:'ninja',name:'Ниндзя',price:100,color:'#8b5cf6',head:'#c4b5fd',icon:'🥷'},{id:'gold',name:'Золотой',price:180,color:'#eab308',head:'#fef08a',icon:'👑'},{id:'ice',name:'Ледяной',price:300,color:'#38bdf8',head:'#e0f2fe',icon:'❄️'}];
+let ownedSkins=['default'],equippedSkin='default';
+try{coins=Number(localStorage.getItem('city-run-coins')||0);ownedSkins=JSON.parse(localStorage.getItem('city-run-owned-skins')||'["default"]');equippedSkin=localStorage.getItem('city-run-equipped-skin')||'default';if(!Array.isArray(ownedSkins))ownedSkins=['default'];if(!ownedSkins.includes('default'))ownedSkins.unshift('default');if(!skins.some(s=>s.id===equippedSkin)||!ownedSkins.includes(equippedSkin))equippedSkin='default';}catch(e){coins=0;ownedSkins=['default'];equippedSkin='default';}
+function saveShop(){try{localStorage.setItem('city-run-coins',String(coins));localStorage.setItem('city-run-owned-skins',JSON.stringify(ownedSkins));localStorage.setItem('city-run-equipped-skin',equippedSkin);}catch(e){}}
+function renderShop(){ $('wallet').textContent=coins;$('skinGrid').innerHTML=skins.map(s=>{const owned=ownedSkins.includes(s.id),active=equippedSkin===s.id;return `<div class="skin-card"><div class="skin-preview" style="color:${s.color}">${s.icon}</div><strong>${s.name}</strong><small>${s.price===0?'Бесплатно':'🪙 '+s.price+' монет'}</small><button data-skin="${s.id}" ${active?'disabled':''} style="background:${active?'#16a34a':owned?'#2563eb':'#475569'}">${active?'НАДЕТО':owned?'НАДЕТЬ':'КУПИТЬ'}</button></div>`}).join(''); }
+
 let rightLanePhase='none',rightLaneTimer=0,closedLane=2,closedLane2=-1,laneClosureCount=0,lastLaneSfxTime=0,nextMilestone=100,nextLaneClosure=100,falling=false,fallY=0,magnetTimer=0,shieldCharges=0,nextPowerupScore=120;
 try{best=Number(localStorage.getItem('city-run-best')||0)}catch(e){}
 $('best').textContent=best;
@@ -146,12 +166,12 @@ function draw(){
  }
  const px=193+x*106,py=535-jump+fallY+(duck>0?22:0);
  ctx.globalAlpha=falling?Math.max(0,1-fallY/190):1;
- ctx.fillStyle='#62d8e8';ctx.fillRect(px-(duck>0?29:23),py+(duck>0?40:30),duck>0?58:46,duck>0?35:54);
- ctx.fillStyle='#b6f0f4';ctx.beginPath();ctx.fillRect(px-20,py+(duck>0?25:0),40,34);ctx.fill();
+ const skin=skins.find(s=>s.id===equippedSkin)||skins[0];ctx.fillStyle=skin.color;ctx.fillRect(px-(duck>0?29:23),py+(duck>0?40:30),duck>0?58:46,duck>0?35:54);
+ ctx.fillStyle=skin.head;ctx.beginPath();ctx.fillRect(px-20,py+(duck>0?25:0),40,34);ctx.fill();
  ctx.fillStyle='#14243d';ctx.beginPath();ctx.arc(px-9,py+(duck>0?39:14),3,0,Math.PI*2);ctx.arc(px+9,py+(duck>0?39:14),3,0,Math.PI*2);ctx.fill();
  ctx.fillStyle='#8be6ee';ctx.fillRect(px-19,py+82,14,17);ctx.fillRect(px+5,py+82,14,17);ctx.globalAlpha=1;
 }
-function update(){ $('score').textContent=Math.floor(score);$('coins').textContent=coins;$('best').textContent=best;$('hearts').textContent='❤️'.repeat(hearts)+'🖤'.repeat(3-hearts);$('speedValue').textContent=Math.round(speedMultiplier)+'×'; }
+function update(){ $('score').textContent=Math.floor(score);$('coins').textContent=coins;$('best').textContent=best;$('wallet').textContent=coins;$('hearts').textContent='❤️'.repeat(hearts)+'🖤'.repeat(3-hearts);$('speedValue').textContent=Math.round(speedMultiplier)+'×'; }
 function spawn(type){
  const closedSet=[closedLane,...(closedLane2>=0?[closedLane2]:[])];
  const openLanes=[0,1,2].filter(lane=>rightLanePhase!=='closed'||!closedSet.includes(lane));
@@ -191,7 +211,7 @@ function loop(){
   const hitY=it.type==='sign'?it.y+Math.sin(frame/8+it.lane)*11:it.y;
   if(!(rightLanePhase!=='none'&&(it.lane===closedLane||it.lane===closedLane2))&&Math.abs(hitY-565)<(it.type==='coin'&&magnetTimer>0?34:20)&&Math.abs(it.lane-x)<(it.type==='coin'&&magnetTimer>0?.55:.36)){
    if(it.type==='sign'){if(duck<=0){finish();return;}items.splice(i,1);continue;}
-   if(it.type==='coin'){coins++;score=Math.floor(score)+10;beep(850);setTimeout(()=>beep(1200),80);items.splice(i,1);continue;}
+   if(it.type==='coin'){coins++;saveShop();score=Math.floor(score)+10;beep(850);setTimeout(()=>beep(1200),80);items.splice(i,1);continue;}
    if(it.type==='magnet'){magnetTimer=420;powerupSfx();items.splice(i,1);continue;}
    if(it.type==='shield'){shieldCharges=1;powerupSfx();items.splice(i,1);continue;}
    if(jump<30){items.splice(i,1);if(shieldCharges>0){shieldCharges=0;shieldSfx();}else{hearts--;heartLostSfx();}update();if(hearts<=0){hearts=0;finish();return;}continue;}
@@ -204,7 +224,7 @@ function loop(){
  ctx.save();ctx.font='bold 17px system-ui';ctx.textAlign='left';if(magnetTimer>0){ctx.fillStyle='#5ee7ff';ctx.fillText('🧲 МАГНИТ '+Math.ceil(magnetTimer/60)+'с',155,32);}if(shieldCharges>0){ctx.fillStyle='#7df0b1';ctx.fillText('🛡️ ЩИТ',155,magnetTimer>0?57:32);}ctx.restore();update();raf=requestAnimationFrame(loop);
 }
 function start(){
- cancelAnimationFrame(raf);audio();hearts=3;x=1;target=1;playerLane=1;jump=0;vy=0;duck=0;falling=false;fallY=0;magnetTimer=0;shieldCharges=0;nextPowerupScore=120;items=[];score=0;coins=0;frame=0;tick=0;nextSignScore=180;nextCoinBatchScore=200;coinSpawnQueue=0;obstacleSpawnTick=0;spawn('obstacle');nextMilestone=100;nextLaneClosure=100;rightLanePhase='none';rightLaneTimer=0;closedLane=2;closedLane2=-1;laneClosureCount=0;running=true;paused=false;held=0;
+ cancelAnimationFrame(raf);audio();hearts=3;x=1;target=1;playerLane=1;jump=0;vy=0;duck=0;falling=false;fallY=0;magnetTimer=0;shieldCharges=0;nextPowerupScore=120;items=[];score=0;frame=0;tick=0;nextSignScore=180;nextCoinBatchScore=200;coinSpawnQueue=0;obstacleSpawnTick=0;spawn('obstacle');nextMilestone=100;nextLaneClosure=100;rightLanePhase='none';rightLaneTimer=0;closedLane=2;closedLane2=-1;laneClosureCount=0;running=true;paused=false;held=0;
  $('overlay').style.display='none';$('pause').textContent='Ⅱ ПАУЗА';startSfx();music();draw();update();loop();
 }
 function move(d){
@@ -236,6 +256,10 @@ $('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'🔇 Звук
 window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' ','ArrowUp'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);if(e.key===' '||e.key==='ArrowUp')jumpNow()});
 window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')release()});
 draw();
+$('shopToggle').onclick=()=>{renderShop();$('shopPanel').classList.toggle('open');};
+$('shopClose').onclick=()=>$('shopPanel').classList.remove('open');
+$('skinGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-skin]');if(!b)return;const s=skins.find(v=>v.id===b.dataset.skin);if(!s)return;if(ownedSkins.includes(s.id)){equippedSkin=s.id;saveShop();renderShop();draw();return;}if(coins>=s.price){coins-=s.price;ownedSkins.push(s.id);equippedSkin=s.id;saveShop();renderShop();update();draw();}else{b.textContent='НЕ ХВАТАЕТ МОНЕТ';setTimeout(renderShop,1000);}});
+renderShop();update();
 })();
 </script>
 </body>
