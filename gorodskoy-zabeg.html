@@ -108,7 +108,7 @@ function finish(){
 function loop(){
  if(!running||paused)return;
  frame+=speedMultiplier;tick+=speedMultiplier;
- const spawnInterval=Math.max(18,60-Math.floor(score/500)*6); // каждые 500 очков препятствия появляются чаще
+ const spawnInterval=Math.max(12,60-Math.floor(score/100)*4); // каждые 100 очков препятствия появляются чаще
  if(tick>=spawnInterval){tick-=spawnInterval;spawn();}
  if(held)target=Math.max(0,Math.min(2,target+held*.035));
  x+=(target-x)*.52;
