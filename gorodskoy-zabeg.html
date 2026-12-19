@@ -124,7 +124,7 @@ function loop(){
  for(let i=items.length-1;i>=0;i--){
   const it=items[i];it.y+=3.7*speedMultiplier; // скорость препятствий регулируется ползунком
   if(Math.abs(it.y-565)<20&&Math.abs(it.lane-x)<.36){
-   if(it.type==='coin'){coins++;score+=10;beep(850);setTimeout(()=>beep(1200),80);items.splice(i,1);continue;}
+   if(it.type==='coin'){coins++;score=Math.floor(score)+10;beep(850);setTimeout(()=>beep(1200),80);items.splice(i,1);continue;}
    if(jump<30){finish();return;}
   }
   if(it.y>730){items.splice(i,1);if(it.type==='obstacle')score+=5;}
