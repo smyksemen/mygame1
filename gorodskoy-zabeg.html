@@ -83,10 +83,6 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
     <div class="shop-head"><strong>🛍️ МАГАЗИН</strong><strong>🪙 <span id="wallet">0</span></strong></div>
     <div class="shop-tabs"><button id="wardrobeTab" class="active">👕 Одежда</button><button id="itemsTab">🧰 Предметы</button></div>
     <div class="lane-feature"><div class="lane-icon">🛣️</div><div class="lane-info"><strong>Новая дорожка — 60 секунд</strong><div style="font-size:12px;opacity:.85">Четвёртая полоса с монетами и препятствиями · 200 монет</div></div><button data-buy="lane">КУПИТЬ</button></div>
-    <div style="margin-top:14px;padding:12px;background:#182945;border-radius:12px">
-      <h3 style="margin:0 0 10px">🎭 КОСТЮМЫ РОБОТА</h3>
-      <div id="skinGrid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"></div>
-    </div>
     <div id="wardrobeSection">
     <div class="wardrobe">
       <div class="wardrobe-preview"><canvas id="wardrobeRobot" width="260" height="300" aria-label="Нажми на часть робота, чтобы выбрать одежду"></canvas><div class="tap-hint">Нажимай на обувь, живот, штаны или голову робота</div></div>
@@ -104,6 +100,10 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
         <div class="tap-hint" id="itemStatus">Выбери вещь и нажми «Купить» или «Надеть».</div>
       </div>
     </div>
+    </div>
+    <div style="margin-top:14px;padding:12px;background:#182945;border-radius:12px">
+      <h3 style="margin:0 0 10px">🎭 КОСТЮМЫ РОБОТА</h3>
+      <div id="skinGrid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"></div>
     </div>
     <div class="item-shop" id="itemShop">
       <div class="store-card"><div class="store-icon">❤️</div><strong>Дополнительная жизнь</strong><small>Даёт одно дополнительное сердце только на следующий раунд.</small><strong>🪙 250</strong><button data-buy="life">КУПИТЬ</button></div>
@@ -514,7 +514,7 @@ function buyStoreItem(kind){
  saveShop();update();$('wallet').textContent=coins;uiSfx();
 }
 document.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',()=>buyStoreItem(b.dataset.buy)));
-$('wardrobeTab').onclick=()=>{$('wardrobeSection').style.display='block';$('itemShop').classList.remove('open');$('wardrobeTab').classList.add('active');$('itemsTab').classList.remove('active');renderWardrobe();renderShop();};
+$('wardrobeTab').onclick=()=>{$('wardrobeSection').style.display='block';$('itemShop').classList.remove('open');$('wardrobeTab').classList.add('active');$('itemsTab').classList.remove('active');renderWardrobe();};
 $('itemsTab').onclick=()=>{$('wardrobeSection').style.display='none';$('itemShop').classList.add('open');$('itemsTab').classList.add('active');$('wardrobeTab').classList.remove('active');update();};
 $('useMagnet').onclick=()=>{if(!running||paused||magnetInventory<1)return;magnetInventory--;magnetTimer=600;saveShop();powerupSfx();update();};
 $('useShield').onclick=()=>{if(!running||paused||shieldInventory<1)return;shieldInventory--;shieldCharges=1;saveShop();shieldSfx();update();};
