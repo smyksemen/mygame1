@@ -98,7 +98,14 @@ function draw(){
  ctx.fillStyle='#8be6ee';ctx.fillRect(px-19,py+82,14,17);ctx.fillRect(px+5,py+82,14,17);
 }
 function update(){ $('score').textContent=Math.floor(score);$('coins').textContent=coins;$('best').textContent=best;$('speedValue').textContent=Math.round(speedMultiplier)+'×'; }
-function spawn(){items.push({lane:Math.floor(Math.random()*3),y:-35,type:Math.random()<.7?'obstacle':'coin',kind:Math.floor(Math.random()*3)});}
+function spawn(){
+ if(score>=300&&Math.random()<.35){
+  // После 300 очков иногда появляется сплошной ряд: его можно преодолеть только прыжком.
+  for(let lane=0;lane<3;lane++)items.push({lane,y:-35,type:'obstacle',kind:1,row:true});
+ }else{
+  items.push({lane:Math.floor(Math.random()*3),y:-35,type:Math.random()<.7?'obstacle':'coin',kind:Math.floor(Math.random()*3)});
+ }
+}
 function finish(){
  running=false;held=0;stopMusic();beep(110,.4,'sawtooth',.1);setTimeout(()=>beep(220,.35),300);
  best=Math.max(best,Math.floor(score));try{localStorage.setItem('city-run-best',best)}catch(e){}update();
