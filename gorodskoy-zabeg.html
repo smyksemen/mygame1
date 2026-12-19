@@ -151,12 +151,6 @@ function activateWardrobeItem(){
 try{coins=Number(localStorage.getItem('city-run-coins')||0);ownedSkins=JSON.parse(localStorage.getItem('city-run-owned-skins')||'["default"]');equippedSkin=localStorage.getItem('city-run-equipped-skin')||'default';if(!Array.isArray(ownedSkins))ownedSkins=['default'];if(!ownedSkins.includes('default'))ownedSkins.unshift('default');if(!skins.some(s=>s.id===equippedSkin)||!ownedSkins.includes(equippedSkin))equippedSkin='default';}catch(e){coins=0;ownedSkins=['default'];equippedSkin='default';}
 function saveShop(){try{localStorage.setItem('city-run-coins',String(coins));localStorage.setItem('city-run-owned-skins',JSON.stringify(ownedSkins));localStorage.setItem('city-run-equipped-skin',equippedSkin);}catch(e){}}
 
-function renderMuseum(){
- $('museumSkins').innerHTML=skins.filter(s=>ownedSkins.includes(s.id)).map(s=>'<div class="museum-item"><span class="museum-icon">'+s.icon+'</span><strong>'+s.name+'</strong><small>'+(equippedSkin===s.id?'НАДЕТО':'ОТКРЫТО')+'</small></div>').join('');
- const wardrobeCards=[];
- Object.keys(wardrobe).forEach(cat=>wardrobe[cat].forEach((item,index)=>{if(wardrobeOwned[cat].includes(index))wardrobeCards.push('<div class="museum-item"><span class="museum-icon">'+item.icon+'</span><strong>'+item.name+'</strong><small>'+(wardrobeEquipped[cat]===index?'НАДЕТО':'ОТКРЫТО')+'</small></div>')}));
- $('museumWardrobe').innerHTML=wardrobeCards.length?wardrobeCards.join(''):'<div class="museum-item">Пока нет открытых вещей</div>';
-}
 function renderShop(){ $('wallet').textContent=coins;$('skinGrid').innerHTML=skins.map(s=>{const owned=ownedSkins.includes(s.id),active=equippedSkin===s.id;return `<div class="skin-card"><canvas class="skin-preview-canvas" data-preview="${s.id}" width="180" height="112"></canvas><strong>${s.name}</strong><small>${s.price===0?'Бесплатно':'🪙 '+s.price+' монет'}</small><button data-skin="${s.id}" ${active?'disabled':''} style="background:${active?'#16a34a':owned?'#2563eb':'#475569'}">${active?'НАДЕТО':owned?'НАДЕТЬ':'КУПИТЬ'}</button></div>`}).join('');$('skinGrid').querySelectorAll('canvas[data-preview]').forEach(c=>{const s=skins.find(v=>v.id===c.dataset.preview),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);drawRobot(g,90,5,.78,s,1.1,false);}); }
 
 let rightLanePhase='none',rightLaneTimer=0,closedLane=2,closedLane2=-1,laneClosureCount=0,lastLaneSfxTime=0,nextMilestone=100,nextLaneClosure=100,falling=false,fallY=0,magnetTimer=0,shieldCharges=0,nextPowerupScore=120;
