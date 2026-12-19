@@ -121,7 +121,8 @@ function saveWardrobe(){try{localStorage.setItem('city-run-wardrobe-owned',JSON.
 function wardrobeItem(){return wardrobe[wardrobeCategory][wardrobeIndex];}
 function drawWardrobePreview(){
  const cv=$('wardrobeRobot'),g=cv.getContext('2d');g.clearRect(0,0,260,300);g.fillStyle='#182945';g.fillRect(0,0,260,300);
- drawRobot(g,130,38,1.65,skins.find(s=>s.id===equippedSkin)||skins[0],performance.now()/180,false);
+ const previewOutfit={...wardrobeEquipped,[wardrobeCategory]:wardrobeIndex};
+ drawRobot(g,130,38,1.65,skins.find(s=>s.id===equippedSkin)||skins[0],performance.now()/180,false,previewOutfit);
 }
 function animateWardrobePreview(){
  const panel=$('shopPanel');
@@ -198,10 +199,11 @@ function heartLostSfx(){
 }
 function stopMusic(){if(musicTimer)clearInterval(musicTimer);musicTimer=null}
 function music(){stopMusic();if(!audioContext||muted)return;const notes=[262,330,392,330,294,349];let i=0;musicTimer=setInterval(()=>{if(running&&!paused)beep(notes[i++%notes.length],.2,'sine',.012)},600)}
-function drawRobot(g,cx,top,scale,skin,phase,ducked){
+function drawRobot(g,cx,top,scale,skin,phase,ducked,outfitOverride){
  const line=(x1,y1,x2,y2,w,color)=>{g.strokeStyle=color;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();};
  const stride=Math.sin(phase),liftA=Math.max(0,Math.cos(phase))*6,liftB=Math.max(0,-Math.cos(phase))*6;
  const headY=top+(ducked?20:7),bodyY=top+(ducked?49:39),hipY=top+(ducked?77:78);
+ const outfit=outfitOverride||(typeof wardrobeEquipped!=='undefined'?wardrobeEquipped:null);
  const fullFireSet=!!(typeof wardrobeEquipped!=='undefined'&&wardrobeEquipped.shoes===1&&wardrobeEquipped.top===1&&wardrobeEquipped.pants===1&&wardrobeEquipped.hat===1);
  const accent=fullFireSet?'#ffb02e':skin.id==='fire'?'#ff9b45':skin.id==='gold'?'#ffd45a':skin.id==='ice'?'#7de7ff':skin.id==='ninja'?'#b7a1ff':'#50e5ff';
  const metal=g.createLinearGradient(cx-24,top,cx+24,top+110);
@@ -221,7 +223,6 @@ function drawRobot(g,cx,top,scale,skin,phase,ducked){
  g.restore();
 }
 g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI*2);g.fill();
- const outfit=typeof wardrobeEquipped!=='undefined'?wardrobeEquipped:null;
  const shoe=outfit&&typeof wardrobe!=='undefined'?wardrobe.shoes[outfit.shoes]:null;
  const pantsItem=outfit&&typeof wardrobe!=='undefined'?wardrobe.pants[outfit.pants]:null;
  const customShoes=shoe&&outfit.shoes!==0;
