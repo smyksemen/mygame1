@@ -159,10 +159,10 @@ function start(){
 }
 function move(d){if(running&&!paused){const old=target;target=Math.max(0,Math.min(2,target+d));if(target!==old)laneSfx();}}
 function jumpNow(){if(!running||paused||jump>0)return;jump=1;vy=11;}
-let touchStartX=0,touchStartY=0,touchMoved=false;
+let touchStartX=0,touchStartY=0,touchStartLane=1,touchMoved=false;
 canvas.addEventListener('pointerdown',e=>{
  if(!running||paused)return;
- e.preventDefault();touchStartX=e.clientX;touchStartY=e.clientY;touchMoved=false;
+ e.preventDefault();touchStartX=e.clientX;touchStartY=e.clientY;touchStartLane=Math.round(target);touchMoved=false;
  try{canvas.setPointerCapture(e.pointerId)}catch(_){}
 });
 canvas.addEventListener('pointermove',e=>{
@@ -172,14 +172,18 @@ canvas.addEventListener('pointermove',e=>{
  if(Math.abs(swipeDx)<28)return;
  // Один свайп перемещает игрока только на одну соседнюю полосу.
  const old=target;
- target=Math.max(0,Math.min(2,Math.round(target)+(swipeDx>0?1:-1)));
- if(target!==old)laneSfx();
+ const nextLane=Math.max(0,Math.min(2,touchStartLane+(swipeDx>0?1:-1)));
+ // Если правая полоса закрыта, переход с центра направо запускает падение при отпускании.
+ if(!(rightLanePhase==='closed'&&swipeDx>0&&touchStartLane===1&&(closedLane===2||closedLane2===2))){
+  target=nextLane;
+  if(target!==old)laneSfx();
+ }
  touchMoved=true;
 });
 canvas.addEventListener('pointerup',e=>{
  if(!running||paused)return;
  const swipeDx=e.clientX-touchStartX;
- if(rightLanePhase==='closed'&&swipeDx>28&&(closedLane===2||closedLane2===2)){falling=true;fallY=0;target=2;held=0;return;}
+ if(rightLanePhase==='closed'&&swipeDx>28&&touchStartLane===1&&(closedLane===2||closedLane2===2)){falling=true;fallY=0;target=2;held=0;return;}
  // Нажатие на закрытую полосу дороги приводит к окончанию игры.
  if(!touchMoved&&rightLanePhase==='closed'){
   const rect=canvas.getBoundingClientRect();
