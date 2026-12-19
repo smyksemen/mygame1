@@ -58,7 +58,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 (()=>{
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
 let audioContext=null,muted=false,musicTimer=null;
-let x=1,target=1,playerLane=1,jump=0,vy=0,duck=0,items=[],score=0,coins=0,best=0,frame=0,tick=0,running=false,paused=false,held=0,raf=0,speedMultiplier=1,nextSignScore=180,nextCoinBatchScore=200,nextObstacleBatchScore=50,coinSpawnQueue=0,obstacleSpawnQueue=0;
+let x=1,target=1,playerLane=1,jump=0,vy=0,duck=0,items=[],score=0,coins=0,best=0,frame=0,tick=0,running=false,paused=false,held=0,raf=0,speedMultiplier=1,nextSignScore=180,nextCoinBatchScore=200,nextObstacleBatchScore=50,coinSpawnQueue=0,obstacleSpawnQueue=0,obstacleSpawnTick=0;
 let rightLanePhase='none',rightLaneTimer=0,closedLane=2,closedLane2=-1,laneClosureCount=0,lastLaneSfxTime=0,nextMilestone=100,nextLaneClosure=100,falling=false,fallY=0;
 try{best=Number(localStorage.getItem('city-run-best')||0)}catch(e){}
 $('best').textContent=best;
@@ -171,7 +171,7 @@ function loop(){
  score+=.035*speedMultiplier;draw();update();raf=requestAnimationFrame(loop);
 }
 function start(){
- cancelAnimationFrame(raf);audio();x=1;target=1;playerLane=1;jump=0;vy=0;duck=0;falling=false;fallY=0;items=[];score=0;coins=0;frame=0;tick=0;nextSignScore=180;nextCoinBatchScore=200;nextObstacleBatchScore=50;coinSpawnQueue=0;obstacleSpawnQueue=0;nextMilestone=100;nextLaneClosure=100;rightLanePhase='none';rightLaneTimer=0;closedLane=2;closedLane2=-1;laneClosureCount=0;running=true;paused=false;held=0;
+ cancelAnimationFrame(raf);audio();x=1;target=1;playerLane=1;jump=0;vy=0;duck=0;falling=false;fallY=0;items=[];score=0;coins=0;frame=0;tick=0;nextSignScore=180;nextCoinBatchScore=200;nextObstacleBatchScore=50;coinSpawnQueue=0;obstacleSpawnQueue=0;obstacleSpawnTick=0;nextMilestone=100;nextLaneClosure=100;rightLanePhase='none';rightLaneTimer=0;closedLane=2;closedLane2=-1;laneClosureCount=0;running=true;paused=false;held=0;
  $('overlay').style.display='none';$('pause').textContent='Ⅱ ПАУЗА';startSfx();music();draw();update();loop();
 }
 function move(d){
