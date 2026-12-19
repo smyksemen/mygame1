@@ -43,16 +43,11 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
       <button id="start" class="primary" style="padding:15px 34px">▶ ИГРАТЬ</button>
     </div>
   </div>
-  <div class="controls">
-    <button id="left" aria-label="Влево">◀</button>
-    <button id="jump" class="primary">⬆ ПРЫЖОК</button>
-    <button id="right" aria-label="Вправо">▶</button>
-  </div>
   <div class="actions">
     <button id="pause">Ⅱ ПАУЗА</button>
     <button id="reset">↻ ЗАНОВО</button>
   </div>
-  <div class="hint">Удерживай ◀ или ▶ для движения. Можно также использовать стрелки на клавиатуре и пробел для прыжка.</div>
+  <div class="hint">Веди пальцем по экрану влево и вправо, чтобы двигаться. Проведи вверх, чтобы прыгнуть.</div>
 </main>
 <script>
 (()=>{
@@ -128,6 +123,26 @@ function start(){
 }
 function move(d){if(running&&!paused)target=Math.max(0,Math.min(2,target+d));}
 function jumpNow(){if(!running||paused||jump>0)return;jump=1;vy=11;}
+let touchStartX=0,touchStartY=0,touchMoved=false;
+canvas.addEventListener('pointerdown',e=>{
+ if(!running||paused)return;
+ e.preventDefault();touchStartX=e.clientX;touchStartY=e.clientY;touchMoved=false;
+ try{canvas.setPointerCapture(e.pointerId)}catch(_){}
+});
+canvas.addEventListener('pointermove',e=>{
+ if(!running||paused||!e.buttons)return;
+ e.preventDefault();
+ const rect=canvas.getBoundingClientRect();
+ const lane=Math.max(0,Math.min(2,Math.floor((e.clientX-rect.left)/rect.width*3)));
+ target=lane;touchMoved=true;
+});
+canvas.addEventListener('pointerup',e=>{
+ if(!running||paused)return;
+ const dy=e.clientY-touchStartY;
+ if(dy < -28)jumpNow();
+});
+canvas.addEventListener('pointercancel',()=>{touchMoved=false;});
+
 function hold(d){if(!running||paused)return;held=d;move(d);}
 function release(){held=0;}
 let lastStartPress=0;
