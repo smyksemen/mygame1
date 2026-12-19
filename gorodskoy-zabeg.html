@@ -581,12 +581,12 @@ document.querySelectorAll('[data-pet]').forEach(b=>b.addEventListener('click',()
  coins-=price;ownedPets.push(id);equippedPet=id;saveShop();refreshPets();update();draw();
 }));
 let wheelBusy=false,wheelTimer=null;
-function finishWheel(){if(!wheelBusy)return;wheelBusy=false;clearTimeout(wheelTimer);const visual=$('wheelVisual');visual.classList.remove('spinning');visual.style.transform='rotate(0deg)';$('spinWheel').disabled=false;$('skipWheel').style.display='none';const prize=wheelPrize;prize.run();saveShop();update();$('wheelResult').textContent='🎉 Выпало: '+prize.name+'!';}
+function finishWheel(){if(!wheelBusy)return;wheelBusy=false;clearTimeout(wheelTimer);const visual=$('wheelVisual');visual.classList.remove('spinning');visual.style.transform='rotate(0deg)';$('spinWheel').disabled=false;$('skipWheel').style.display='none';const prize=wheelPrize;prize.run();saveShop();update();$('wheelResult').textContent=prize.name==='Ничего'?'😅 Увы, ничего не выиграли!':'🎉 Выпало: '+prize.name+'!';}
 let wheelPrize=null;
 $('spinWheel').onclick=()=>{
  if(wheelBusy)return;
  if(coins<50){$('wheelResult').textContent='Не хватает 50 монет!';return;}
- coins-=50;const prizes=[{name:'+100 монет',run:()=>coins+=100},{name:'+50 монет',run:()=>coins+=50},{name:'Магнит ×1',run:()=>magnetInventory++},{name:'Щит ×1',run:()=>shieldInventory++},{name:'Запасной заряд ×1',run:()=>lightningInventory++},{name:'+200 монет',run:()=>coins+=200}];
+ coins-=50;const prizes=[{name:'Ничего',run:()=>{}},{name:'+100 монет',run:()=>coins+=100},{name:'+50 монет',run:()=>coins+=50},{name:'❤️ Дополнительное сердце',run:()=>{if(hearts<maxHearts)hearts++;else bonusHeart=true;}},{name:'🧲 Магнит ×1',run:()=>magnetInventory++},{name:'🛡️ Щит ×1',run:()=>shieldInventory++},{name:'⚡ Запасной заряд ×1',run:()=>lightningInventory++},{name:'🛣️ Дополнительная дорожка ×1',run:()=>extraLaneInventory++},{name:'+200 монет',run:()=>coins+=200}];
  wheelPrize=prizes[Math.floor(Math.random()*prizes.length)];wheelBusy=true;$('spinWheel').disabled=true;$('wheelResult').textContent='🎡 Колесо вращается...';$('skipWheel').style.display='inline-block';const visual=$('wheelVisual');visual.classList.remove('spinning');visual.style.transform='rotate(0deg)';void visual.offsetWidth;visual.classList.add('spinning');$('wheelRotation').beginElement();update();wheelTimer=setTimeout(finishWheel,4800);
 };
 $('skipWheel').onclick=finishWheel;
