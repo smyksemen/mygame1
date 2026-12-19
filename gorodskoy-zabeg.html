@@ -140,7 +140,7 @@ function finish(){
 }
 function loop(){
  if(!running||paused)return;
- if(falling){if(x<1.94){x+=(2-x)*.22;}else{fallY+=9;}frame+=speedMultiplier;draw();if(fallY>=190){falling=false;finish();return;}raf=requestAnimationFrame(loop);return;}
+ if(falling){if(Math.abs(x-target)>.06){x+=(target-x)*.22;}else{fallY+=9;}frame+=speedMultiplier;draw();if(fallY>=190){falling=false;finish();return;}raf=requestAnimationFrame(loop);return;}
  frame+=speedMultiplier;tick+=1;if(score>=nextMilestone){milestoneSfx();nextMilestone+=100;}
  if(rightLanePhase==='none'&&score>=nextLaneClosure){laneClosureCount++;closedLane2=-1;if(Math.floor(score)>=500){closedLane=0;closedLane2=2;}else if(laneClosureCount===1){closedLane=2;}else if(laneClosureCount===2){closedLane=0;}else{const choices=[0,1,2].filter(l=>l!==closedLane);closedLane=choices[Math.floor(Math.random()*choices.length)];}rightLanePhase='warning';rightLaneTimer=90;items=items.filter(it=>it.lane!==closedLane&&it.lane!==closedLane2);nextLaneClosure+=100;alertSfx();}
  if(rightLanePhase!=='none'){rightLaneTimer--;if(rightLaneTimer<=0){if(rightLanePhase==='warning'){rightLanePhase='solid';rightLaneTimer=45;alertSfx();}else if(rightLanePhase==='solid'){rightLanePhase='closed';rightLaneTimer=300;items=items.filter(it=>it.lane!==closedLane&&it.lane!==closedLane2);if(playerLane===closedLane||playerLane===closedLane2){const safeLane=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);playerLane=safeLane;x=safeLane;target=safeLane;}}else{rightLanePhase='none';rightLaneTimer=0;}}}
@@ -180,7 +180,10 @@ function move(d){
  if(nextLane===playerLane)return;
  // На закрытую полосу нельзя перейти: простое нажатие или свайп
  // в её сторону не заканчивает игру и оставляет персонажа на месте.
- if(rightLanePhase==='closed'&&(nextLane===closedLane||nextLane===closedLane2))return;
+ if(rightLanePhase==='closed'&&(nextLane===closedLane||nextLane===closedLane2)){
+  // Если игрок пытается перейти на исчезнувшую дорогу, он проваливается.
+  playerLane=nextLane;target=nextLane;falling=true;fallY=0;held=0;laneSfx();return;
+ }
  playerLane=nextLane;target=nextLane;laneSfx();
 }
 function duckNow(){if(!running||paused)return;duck=42;beep(260,.07,'triangle',.02);}
