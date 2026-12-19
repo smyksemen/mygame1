@@ -166,11 +166,15 @@ canvas.addEventListener('pointerdown',e=>{
  try{canvas.setPointerCapture(e.pointerId)}catch(_){}
 });
 canvas.addEventListener('pointermove',e=>{
- if(!running||paused||!e.buttons)return;
+ if(!running||paused||!e.buttons||touchMoved)return;
  e.preventDefault();
- const rect=canvas.getBoundingClientRect();
- const lane=Math.max(0,Math.min(2,Math.floor((e.clientX-rect.left)/rect.width*3)));
- if(target!==lane)laneSfx();target=lane;touchMoved=true;
+ const swipeDx=e.clientX-touchStartX;
+ if(Math.abs(swipeDx)<28)return;
+ // Один свайп перемещает игрока только на одну соседнюю полосу.
+ const old=target;
+ target=Math.max(0,Math.min(2,Math.round(target)+(swipeDx>0?1:-1)));
+ if(target!==old)laneSfx();
+ touchMoved=true;
 });
 canvas.addEventListener('pointerup',e=>{
  if(!running||paused)return;
