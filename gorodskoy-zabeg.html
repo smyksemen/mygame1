@@ -188,12 +188,8 @@ function move(d){
  if(!running||paused||falling)return;
  const nextLane=Math.max(0,Math.min(2,playerLane+d));
  if(nextLane===playerLane)return;
- // Если правая дорога закрыта, падение возможно только с центральной полосы.
- // Слева первый шаг вправо всегда ведёт в центр.
- if(d>0&&playerLane===1&&rightLanePhase==='closed'&&(closedLane===2||closedLane2===2)){
-  playerLane=2;target=2;falling=true;fallY=0;held=0;laneSfx();return;
- }
- // На любую другую уже закрытую полосу перейти нельзя.
+ // На закрытую полосу нельзя перейти: простое нажатие или свайп
+ // в её сторону не заканчивает игру и оставляет персонажа на месте.
  if(rightLanePhase==='closed'&&(nextLane===closedLane||nextLane===closedLane2))return;
  playerLane=nextLane;target=nextLane;laneSfx();
 }
