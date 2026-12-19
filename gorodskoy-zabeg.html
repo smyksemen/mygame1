@@ -41,6 +41,10 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 .power-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .power-actions button{background:#24516a;font-size:14px;padding:11px 5px}
 #useExtraLane{background:#7c3aed}
+.lane-feature{display:flex;align-items:center;gap:12px;background:#263e61;border:2px solid #9b7bff;border-radius:12px;padding:12px}
+.lane-feature .lane-icon{font-size:34px}
+.lane-feature .lane-info{flex:1;min-width:0}
+.lane-feature button{white-space:nowrap;background:#7651d8;padding:10px 12px}
 .shop-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .skin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .skin-card{background:#243958;border:1px solid #456080;border-radius:12px;padding:10px;text-align:center}
@@ -76,6 +80,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 <section class="shop-panel" id="shopPanel">
     <div class="shop-head"><strong>🛍️ МАГАЗИН</strong><strong>🪙 <span id="wallet">0</span></strong></div>
     <div class="shop-tabs"><button id="wardrobeTab" class="active">👕 Одежда</button><button id="itemsTab">🧰 Предметы</button></div>
+    <div class="lane-feature"><div class="lane-icon">🛣️</div><div class="lane-info"><strong>Новая дорожка — 60 секунд</strong><div style="font-size:12px;opacity:.85">Четвёртая полоса с монетами и препятствиями · 200 монет</div></div><button data-buy="lane">КУПИТЬ</button></div>
     <div id="wardrobeSection">
     <div class="wardrobe">
       <div class="wardrobe-preview"><canvas id="wardrobeRobot" width="260" height="300" aria-label="Нажми на часть робота, чтобы выбрать одежду"></canvas><div class="tap-hint">Нажимай на обувь, живот, штаны или голову робота</div></div>
@@ -99,7 +104,6 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
       <div class="store-card"><div class="store-icon">🧲</div><strong>Магнит монет</strong><small>Притягивает монетки в течение 10 секунд. В забеге нажми кнопку использования.</small><strong>🪙 80</strong><button data-buy="magnet">КУПИТЬ</button></div>
       <div class="store-card"><div class="store-icon">🛡️</div><strong>Щит</strong><small>Защищает от одного столкновения с препятствием.</small><strong>🪙 100</strong><button data-buy="shield">КУПИТЬ</button></div>
       <div class="store-card"><div class="store-icon">⚡</div><strong>Запасной заряд</strong><small>Ещё один щит на случай опасности.</small><strong>🪙 160</strong><button data-buy="shield2">КУПИТЬ</button></div>
-      <div class="store-card"><div class="store-icon">🛣️</div><strong>Дополнительная дорожка</strong><small>Открывает четвёртую полосу на 60 секунд. На ней появляются монетки и препятствия.</small><strong>🪙 200</strong><button data-buy="lane">КУПИТЬ</button></div>
     </div>
     <button id="shopClose" style="background:#475569">ЗАКРЫТЬ</button>
   </section>
