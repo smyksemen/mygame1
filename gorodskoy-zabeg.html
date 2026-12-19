@@ -128,7 +128,7 @@ function start(){
  $('overlay').style.display='none';$('pause').textContent='Ⅱ ПАУЗА';music();draw();update();loop();
 }
 function move(d){if(running&&!paused)target=Math.max(0,Math.min(2,target+d));}
-function jumpNow(){if(!running||paused||jump>0)return;jump=1;vy=9.5;}
+function jumpNow(){if(!running||paused||jump>0)return;jump=1;vy=11;}
 let touchStartX=0,touchStartY=0,touchMoved=false;
 canvas.addEventListener('pointerdown',e=>{
  if(!running||paused)return;
