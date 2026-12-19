@@ -52,7 +52,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
     <button id="pause">Ⅱ ПАУЗА</button>
     <button id="reset">↻ ЗАНОВО</button>
   </div>
-  <div class="hint">Влево/вправо — двигаться · вверх — прыгнуть · стрелка ↓ на препятствии — просто обозначение.</div>
+  <div class="hint">Влево/вправо — двигаться · вверх — прыгнуть · вниз — проскользнуть под летающей табличкой ↓.</div>
 </main>
 <script>
 (()=>{
@@ -96,12 +96,14 @@ function draw(){
  ctx.fillStyle='#7adcec';ctx.fillRect(140,0,4,700);ctx.fillRect(456,0,4,700);
  for(let j=1;j<3;j++)for(let y=-80+(frame*3.2%90);y<710;y+=90){ctx.fillStyle='#a6b8cb';ctx.fillRect(140+j*106-2,y,4,30)}
  for(const it of items){
-  const px=193+it.lane*106,py=it.y;
+  const px=193+it.lane*106,py=it.type==='sign'?it.y+Math.sin(frame/8+it.lane)*11:it.y;
   if(it.type==='sign'){
-   // Обычное препятствие с дополнительной стрелкой вниз.
-   ctx.fillStyle='#20202d';ctx.fillRect(px-27,py+10,54,29);
-   ctx.fillStyle='#e85b72';ctx.fillRect(px-24,py-13,48,35);
-   ctx.fillStyle='#fff';ctx.font='bold 29px sans-serif';ctx.textAlign='center';ctx.fillText('↓',px,py+14);
+   // Парящая табличка со стрелкой вниз — под ней можно проскользнуть.
+   ctx.strokeStyle='#c9d7e8';ctx.lineWidth=3;
+   ctx.beginPath();ctx.moveTo(px-17,py-22);ctx.lineTo(px-17,py-14);ctx.moveTo(px+17,py-22);ctx.lineTo(px+17,py-14);ctx.stroke();
+   ctx.fillStyle='#202a3b';ctx.fillRect(px-31,py-16,62,42);
+   ctx.strokeStyle='#f7e6a1';ctx.lineWidth=3;ctx.strokeRect(px-31,py-16,62,42);
+   ctx.fillStyle='#fff';ctx.font='bold 31px sans-serif';ctx.textAlign='center';ctx.fillText('↓',px,py+15);
   }else if(it.type==='coin'){
    ctx.fillStyle='#ffc642';ctx.beginPath();ctx.arc(px,py,14,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff0a1';ctx.lineWidth=3;ctx.stroke();
    ctx.fillStyle='#fff';ctx.font='bold 16px sans-serif';ctx.textAlign='center';ctx.fillText('$',px,py+5);
@@ -166,8 +168,9 @@ function loop(){
  x+=(target-x)*.52;
  for(let i=items.length-1;i>=0;i--){
   const it=items[i];it.y+=3.7*speedMultiplier; // скорость препятствий регулируется ползунком
-  if(Math.abs(it.y-565)<20&&Math.abs(it.lane-x)<.36){
-   if(it.type==='sign'){finish();return;}
+  const hitY=it.type==='sign'?it.y+Math.sin(frame/8+it.lane)*11:it.y;
+  if(Math.abs(hitY-565)<20&&Math.abs(it.lane-x)<.36){
+   if(it.type==='sign'){if(duck<=0){finish();return;}items.splice(i,1);continue;}
    if(it.type==='coin'){coins++;score=Math.floor(score)+10;beep(850);setTimeout(()=>beep(1200),80);items.splice(i,1);continue;}
    if(jump<30){finish();return;}
   }
