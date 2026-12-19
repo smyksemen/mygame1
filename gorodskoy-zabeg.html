@@ -135,7 +135,7 @@ const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('
 let audioContext=null,muted=false,musicTimer=null;
 let maxHearts=3,bonusHeart=false,magnetInventory=0,shieldInventory=0,lightningInventory=0,extraLaneInventory=0,extraLaneTimer=0;
 let x=1,target=1,playerLane=1,jump=0,vy=0,duck=0,items=[],score=0,coins=0,best=0,hearts=3,frame=0,tick=0,running=false,paused=false,held=0,raf=0,speedMultiplier=1,nextSignScore=180,nextCoinBatchScore=200,nextObstacleBatchScore=50,coinSpawnQueue=0,obstacleSpawnQueue=0,obstacleSpawnTick=0;
-const skins=[{id:'default',name:'Классика',price:0,color:'#62d8e8',head:'#b6f0f4',icon:'🤖'},{id:'fire',name:'Огненный',price:50,color:'#f97316',head:'#fed7aa',icon:'🔥'},{id:'ninja',name:'Ниндзя',price:100,color:'#8b5cf6',head:'#c4b5fd',icon:'🥷'},{id:'gold',name:'Золотой',price:180,color:'#eab308',head:'#fef08a',icon:'👑'},{id:'ice',name:'Ледяной',price:300,color:'#38bdf8',head:'#e0f2fe',icon:'❄️'}];
+const skins=[{id:'fire',name:'Огненный',price:50,color:'#f97316',head:'#fed7aa',icon:'🔥'},{id:'ice',name:'Ледяной',price:300,color:'#38bdf8',head:'#e0f2fe',icon:'❄️'},{id:'crystal',name:'Кристалловый',price:450,color:'#a78bfa',head:'#ede9fe',icon:'💎'},{id:'cat',name:'Кошачий',price:550,color:'#f472b6',head:'#fce7f3',icon:'🐱'},{id:'dog',name:'Собачий',price:550,color:'#b77945',head:'#f5d0a9',icon:'🐶'},{id:'default',name:'Классика',price:0,color:'#62d8e8',head:'#b6f0f4',icon:'🤖'},{id:'ninja',name:'Ниндзя',price:100,color:'#8b5cf6',head:'#c4b5fd',icon:'🥷'},{id:'gold',name:'Золотой',price:180,color:'#eab308',head:'#fef08a',icon:'👑'}];
 let ownedSkins=['default'],equippedSkin='default';
 const wardrobe={
  shoes:[{name:'Стандартные кроссовки',icon:'👟',price:0,color:'#dceaf3'},{name:'Огненные кроссовки',icon:'🔥',price:35,color:'#f97316'},{name:'Неоновые кроссовки',icon:'✨',price:65,color:'#22d3ee'},{name:'Золотые кроссовки',icon:'👑',price:100,color:'#facc15'},{name:'Ледяные кроссовки',icon:'❄️',price:130,color:'#7dd3fc'}],
@@ -234,7 +234,7 @@ function drawRobot(g,cx,top,scale,skin,phase,ducked,outfitOverride){
  const headY=top+(ducked?20:7),bodyY=top+(ducked?49:39),hipY=top+(ducked?77:78);
  const outfit=outfitOverride||(typeof wardrobeEquipped!=='undefined'?wardrobeEquipped:null);
  const fullFireSet=!!(typeof wardrobeEquipped!=='undefined'&&wardrobeEquipped.shoes===1&&wardrobeEquipped.top===1&&wardrobeEquipped.pants===1&&wardrobeEquipped.hat===1);
- const accent=fullFireSet?'#ffb02e':skin.id==='fire'?'#ff9b45':skin.id==='gold'?'#ffd45a':skin.id==='ice'?'#7de7ff':skin.id==='ninja'?'#b7a1ff':'#50e5ff';
+ const accent=fullFireSet?'#ffb02e':skin.id==='fire'?'#ff9b45':skin.id==='gold'?'#ffd45a':skin.id==='ice'?'#7de7ff':skin.id==='crystal'?'#d8b4fe':skin.id==='cat'?'#fb8acb':skin.id==='dog'?'#d6a06b':skin.id==='ninja'?'#b7a1ff':'#50e5ff';
  const metal=g.createLinearGradient(cx-24,top,cx+24,top+110);
  if(fullFireSet){metal.addColorStop(0,'#fff7ad');metal.addColorStop(.22,'#ffb02e');metal.addColorStop(.52,'#f97316');metal.addColorStop(.78,'#dc2626');metal.addColorStop(1,'#7f1d1d');}
  else{metal.addColorStop(0,'#ffffff');metal.addColorStop(.35,'#b9d0df');metal.addColorStop(.72,'#68859d');metal.addColorStop(1,'#edfaff');}
@@ -295,7 +295,7 @@ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI
  }
  // Голова полностью роботизированная: гладкая металлическая маска вместо кожи и волос
  g.fillStyle=dark;g.beginPath();g.roundRect(cx-7,bodyY-9,14,13,4);g.fill();g.fillStyle=metal;g.beginPath();g.roundRect(cx-5,bodyY-8,10,11,3);g.fill();
- g.fillStyle=dark;g.beginPath();g.roundRect(cx-20,headY-2,40,37,12);g.fill();
+ g.fillStyle=dark;g.beginPath();g.roundRect(cx-20,headY-2,40,37,12);g.fill();if(skin.id==='cat'||skin.id==='dog'){g.fillStyle=skin.id==='cat'?'#ec4899':'#9a633c';g.beginPath();if(skin.id==='cat'){g.moveTo(cx-15,headY+5);g.lineTo(cx-12,headY-10);g.lineTo(cx-3,headY+2);g.closePath();g.moveTo(cx+15,headY+5);g.lineTo(cx+12,headY-10);g.lineTo(cx+3,headY+2);g.closePath();}else{g.ellipse(cx-17,headY+5,6,13,-.35,0,Math.PI*2);g.ellipse(cx+17,headY+5,6,13,.35,0,Math.PI*2);}g.fill();if(skin.id==='cat'){g.fillStyle='#fbcfe8';g.beginPath();g.moveTo(cx-12,headY+1);g.lineTo(cx-11,headY-5);g.lineTo(cx-7,headY+2);g.closePath();g.moveTo(cx+12,headY+1);g.lineTo(cx+11,headY-5);g.lineTo(cx+7,headY+2);g.closePath();g.fill();}}
  const hg=g.createLinearGradient(cx-16,headY,cx+16,headY+31);if(fullFireSet){hg.addColorStop(0,'#fff7ad');hg.addColorStop(.4,'#fb923c');hg.addColorStop(1,'#b91c1c');}else{hg.addColorStop(0,'#ffffff');hg.addColorStop(.4,'#dceaf3');hg.addColorStop(1,'#7894aa');}g.fillStyle=hg;g.beginPath();g.roundRect(cx-17,headY,34,31,10);g.fill();
  // Боковые аудиомодули и антенна
  for(const side of [-1,1]){g.fillStyle=dark;g.beginPath();g.roundRect(cx+side*15-3,headY+9,7,13,3);g.fill();g.fillStyle=accent;g.beginPath();g.roundRect(cx+side*17-2,headY+12,3,7,1.5);g.fill();}
