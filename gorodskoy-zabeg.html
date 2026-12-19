@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#101a32">
+<meta name="theme-color" content="#dff4ff">
 <title>Городской забег</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:14px;background:#0b1223;color:#fff;font-family:system-ui,-apple-system,Arial,sans-serif}
+body{margin:0;padding:14px;background:linear-gradient(180deg,#dff4ff 0%,#b8e3ff 100%);color:#183047;font-family:system-ui,-apple-system,Arial,sans-serif}
 .game{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900}
 .top-right{display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:8px;flex-shrink:0}
@@ -19,9 +19,9 @@ body{margin:0;padding:14px;background:#0b1223;color:#fff;font-family:system-ui,-
 .stat strong{display:block;font-size:27px;margin-top:3px}
 button{border:0;border-radius:12px;background:#293b59;color:white;padding:14px 8px;font-size:16px;font-weight:800;touch-action: manipulation}
 button.primary{background:#16a34a !important}
-.stage{position:relative;overflow:hidden;border-radius:14px;background:#101a32}
+.stage{position:relative;overflow:hidden;border-radius:14px;background:#8fd3ff;box-shadow:0 5px 18px #315b7a33}
 canvas{display:block;width:100%;height:auto;touch-action:none}
-.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:#101a32df}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:#dff4ffe8;color:#183047}
 .overlay h1{font-size:clamp(26px,7vw,38px);margin:12px 0}
 .overlay p{margin:0 0 18px}
 .controls{grid-template-columns:1fr 1fr 1fr}
@@ -390,7 +390,7 @@ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI
  g.restore();
 }
 function draw(){
- const candy=currentWorld==='candy',jungle=currentWorld==='jungle',ocean=currentWorld==='ocean',real=currentWorld==='real',paris=currentWorld==='paris',tokyo=currentWorld==='tokyo',newyork=currentWorld==='newyork',dubai=currentWorld==='dubai',rome=currentWorld==='rome',cityPortal=paris||tokyo||newyork||dubai||rome;const palette=candy?{sky:'#ffd9ef',side:'#f5a8d2',building:'#ffb9df',road:'#f7b6df',edge:'#fff5fb',dash:'#fff5fb'}:jungle?{sky:'#b8e5a0',side:'#39734b',building:'#55945b',road:'#526b45',edge:'#d7f7a5',dash:'#d7f7a5'}:ocean?{sky:'#79d9ed',side:'#087eaa',building:'#1598bd',road:'#12658b',edge:'#b7f4ff',dash:'#b7f4ff'}:paris?{sky:'#b9d9f5',side:'#586b92',building:'#8ca4c8',road:'#424b68',edge:'#fce7a5',dash:'#fef3c7'}:tokyo?{sky:'#241c4b',side:'#30245d',building:'#5b347b',road:'#272d50',edge:'#fb72b5',dash:'#f0abfc'}:newyork?{sky:'#25364d',side:'#354b64',building:'#617b91',road:'#303c4c',edge:'#facc15',dash:'#fef08a'}:dubai?{sky:'#f6c98a',side:'#a96f45',building:'#d59a62',road:'#5a4a45',edge:'#ffe7a3',dash:'#fff0c2'}:rome?{sky:'#e7c7a0',side:'#96705a',building:'#c49a78',road:'#665247',edge:'#f7dfb5',dash:'#fce7c2'}:real?{sky:'#9bb8d2',side:'#536b7d',building:'#8499a8',road:'#353e49',edge:'#f8fafc',dash:'#e2e8f0'}:{sky:'#080f27',side:'#111c3b',building:'#202d50',road:'#252d4b',edge:'#7adcec',dash:'#a6b8cb'};ctx.clearRect(0,0,600,700);ctx.fillStyle=palette.sky;ctx.fillRect(0,0,600,700);
+ const candy=currentWorld==='candy',jungle=currentWorld==='jungle',ocean=currentWorld==='ocean',real=currentWorld==='real',paris=currentWorld==='paris',tokyo=currentWorld==='tokyo',newyork=currentWorld==='newyork',dubai=currentWorld==='dubai',rome=currentWorld==='rome',cityPortal=paris||tokyo||newyork||dubai||rome;const palette=candy?{sky:'#ffd9ef',side:'#f5a8d2',building:'#ffb9df',road:'#f7b6df',edge:'#fff5fb',dash:'#fff5fb'}:jungle?{sky:'#b8e5a0',side:'#39734b',building:'#55945b',road:'#526b45',edge:'#d7f7a5',dash:'#d7f7a5'}:ocean?{sky:'#79d9ed',side:'#087eaa',building:'#1598bd',road:'#12658b',edge:'#b7f4ff',dash:'#b7f4ff'}:paris?{sky:'#b9d9f5',side:'#586b92',building:'#8ca4c8',road:'#424b68',edge:'#fce7a5',dash:'#fef3c7'}:tokyo?{sky:'#241c4b',side:'#30245d',building:'#5b347b',road:'#272d50',edge:'#fb72b5',dash:'#f0abfc'}:newyork?{sky:'#25364d',side:'#354b64',building:'#617b91',road:'#303c4c',edge:'#facc15',dash:'#fef08a'}:dubai?{sky:'#f6c98a',side:'#a96f45',building:'#d59a62',road:'#5a4a45',edge:'#ffe7a3',dash:'#fff0c2'}:rome?{sky:'#e7c7a0',side:'#96705a',building:'#c49a78',road:'#665247',edge:'#f7dfb5',dash:'#fce7c2'}:real?{sky:'#9bb8d2',side:'#536b7d',building:'#8499a8',road:'#353e49',edge:'#f8fafc',dash:'#e2e8f0'}:{sky:'#8fd3ff',side:'#69b96e',building:'#f0c27b',road:'#454b56',edge:'#ffffff',dash:'#ffe16b'};ctx.clearRect(0,0,600,700);ctx.fillStyle=palette.sky;ctx.fillRect(0,0,600,700);
  // Ночное небо и луна
  ctx.fillStyle=candy?'#fff2a8':ocean?'#e0fbff':jungle?'#fff1a8':'#e8f2ff';ctx.beginPath();ctx.arc(535,62,25,0,Math.PI*2);ctx.fill();ctx.fillStyle=palette.sky;ctx.beginPath();ctx.arc(546,52,23,0,Math.PI*2);ctx.fill();
  for(let s=0;s<34;s++){const sx=(s*97+31)%600,sy=(s*53+17)%260;ctx.globalAlpha=.35+.45*Math.sin(frame/35+s);ctx.fillStyle=candy?'#ff8ac7':jungle?'#e4f5a5':ocean?'#d9fbff':'#d9eaff';ctx.fillRect(sx,sy,2,2); }ctx.globalAlpha=1;
