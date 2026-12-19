@@ -253,7 +253,16 @@ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI
   const shoe=wardrobe.shoes[outfit.shoes],topItem=wardrobe.top[outfit.top],pants=wardrobe.pants[outfit.pants],hat=wardrobe.hat[outfit.hat];
   if(topItem&&outfit.top!==0){g.fillStyle=topItem.color;g.beginPath();g.roundRect(cx-16,bodyY+4,32,29,7);g.fill();g.strokeStyle='#ffffff88';g.lineWidth=2;g.stroke();}
   if(pants&&outfit.pants!==0){g.fillStyle=pants.color;g.fillRect(cx-15,hipY-1,30,23);g.fillStyle='#ffffff66';g.fillRect(cx-2,hipY+2,4,18);}
-  if(shoe&&outfit.shoes!==0){g.fillStyle=shoe.color;g.beginPath();g.roundRect(cx-29,top+102,25,11,5);g.roundRect(cx+4,top+102,25,11,5);g.fill();g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke();}
+  if(shoe&&outfit.shoes!==0){
+    for(const l of legs){
+     g.save();g.translate(l.fx,l.fy);g.rotate(stride*(l===legs[1]?.1:-.1));
+     g.fillStyle=dark;g.beginPath();g.roundRect(-15,-7,30,13,5);g.fill();
+     g.fillStyle=shoe.color;g.beginPath();g.roundRect(-13,-9,26,10,4);g.fill();
+     g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke();
+     if(shoe.name.includes('Огненные')){g.fillStyle='#fb923c';g.beginPath();g.moveTo(-8,-8);g.quadraticCurveTo(-13,-17,-5,-19);g.quadraticCurveTo(-3,-12,1,-16);g.quadraticCurveTo(7,-11,5,-8);g.closePath();g.fill();g.fillStyle='#fde68a';g.fillRect(-2,-11,3,4);}
+     g.restore();
+    }
+   }
   if(hat&&outfit.hat!==0){g.fillStyle=hat.color;g.beginPath();g.roundRect(cx-17,headY-5,34,7,3);g.fill();g.beginPath();g.roundRect(cx-12,headY-16,24,13,5);g.fill();g.strokeStyle='#fff';g.lineWidth=1;g.stroke();}
  }
  g.restore();
