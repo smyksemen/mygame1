@@ -120,7 +120,7 @@ function loop(){
   }
   if(it.y>730){items.splice(i,1);if(it.type==='obstacle')score+=5;}
  }
- if(jump>0){jump+=vy*speedMultiplier;vy-=.45*speedMultiplier;if(jump<=0){jump=0;vy=0;}}
+ if(jump>0){jump+=vy;vy-=.65;if(jump<=0){jump=0;vy=0;}}
  score+=.035*speedMultiplier;draw();update();raf=requestAnimationFrame(loop);
 }
 function start(){
@@ -128,7 +128,7 @@ function start(){
  $('overlay').style.display='none';$('pause').textContent='Ⅱ ПАУЗА';music();draw();update();loop();
 }
 function move(d){if(running&&!paused)target=Math.max(0,Math.min(2,target+d));}
-function jumpNow(){if(!running||paused||jump>0)return;jump=1;vy=13*speedMultiplier*(1+0.04*(speedMultiplier-1));}
+function jumpNow(){if(!running||paused||jump>0)return;jump=1;vy=9.5+0.12*(speedMultiplier-1);}
 let touchStartX=0,touchStartY=0,touchMoved=false;
 canvas.addEventListener('pointerdown',e=>{
  if(!running||paused)return;
