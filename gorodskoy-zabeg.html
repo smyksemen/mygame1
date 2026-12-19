@@ -148,7 +148,7 @@ function loop(){
  for(let i=items.length-1;i>=0;i--){
   const it=items[i];it.y+=3.7*speedMultiplier; // скорость препятствий регулируется ползунком
   if(Math.abs(it.y-565)<20&&Math.abs(it.lane-x)<.36){
-   if(it.type==='sign'){items.splice(i,1);continue;}
+   if(it.type==='sign'){if(duck<=0){finish();return;}items.splice(i,1);continue;}
    if(it.type==='coin'){coins++;score=Math.floor(score)+10;beep(850);setTimeout(()=>beep(1200),80);items.splice(i,1);continue;}
    if(jump<30){finish();return;}
   }
@@ -205,6 +205,7 @@ canvas.addEventListener('pointerup',e=>{
  if(Math.abs(swipeDx)>28){move(swipeDx>0?1:-1);return;}
  const dy=e.clientY-touchStartY;
  if(dy < -28)jumpNow();
+ else if(dy > 28)duckNow();
 });
 canvas.addEventListener('pointercancel',()=>{touchMoved=false;});
 
