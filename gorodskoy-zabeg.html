@@ -218,12 +218,24 @@ function drawRobot(g,cx,top,scale,skin,phase,ducked){
  g.restore();
 }
 g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI*2);g.fill();
+ const outfit=typeof wardrobeEquipped!=='undefined'?wardrobeEquipped:null;
+ const shoe=outfit&&typeof wardrobe!=='undefined'?wardrobe.shoes[outfit.shoes]:null;
+ const customShoes=shoe&&outfit.shoes!==0;
  // Роботические ноги с шарнирами
  const legs=[{x:cx+8,kx:cx+12-stride*9,ky:top+92-liftB*.4,fx:cx+17-stride*15,fy:top+108-liftB},{x:cx-8,kx:cx-12+stride*9,ky:top+92-liftA*.4,fx:cx-17+stride*15,fy:top+108-liftA}];
  for(const l of legs){
   line(l.x,hipY,l.kx,l.ky,16,dark);line(l.x,hipY,l.kx,l.ky,11,metal);line(l.kx,l.ky,l.fx,l.fy-3,14,dark);line(l.kx,l.ky,l.fx,l.fy-3,9,metal);
   g.fillStyle=dark;g.beginPath();g.arc(l.kx,l.ky,5.5,0,Math.PI*2);g.fill();g.fillStyle=accent;g.beginPath();g.arc(l.kx,l.ky,2.4,0,Math.PI*2);g.fill();
-  g.save();g.translate(l.fx,l.fy);g.rotate(stride*(l===legs[1]?.1:-.1));g.fillStyle=dark;g.beginPath();g.roundRect(-14,-5,29,13,5);g.fill();g.fillStyle=metal;g.beginPath();g.roundRect(-12,-8,24,10,4);g.fill();g.fillStyle=accent;g.beginPath();g.roundRect(-5,-6,11,3,1.5);g.fill();g.fillStyle='#fff';g.beginPath();g.roundRect(-10,3,21,2,1);g.fill();g.restore();
+  g.save();g.translate(l.fx,l.fy);g.rotate(stride*(l===legs[1]?.1:-.1));
+  if(customShoes){
+   g.fillStyle=dark;g.beginPath();g.roundRect(-15,-7,30,13,5);g.fill();
+   g.fillStyle=shoe.color;g.beginPath();g.roundRect(-13,-9,26,10,4);g.fill();
+   g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke();
+   if(shoe.name.includes('Огненные')){g.fillStyle='#fb923c';g.beginPath();g.moveTo(-8,-8);g.quadraticCurveTo(-13,-17,-5,-19);g.quadraticCurveTo(-3,-12,1,-16);g.quadraticCurveTo(7,-11,5,-8);g.closePath();g.fill();g.fillStyle='#fde68a';g.fillRect(-2,-11,3,4);}
+  }else{
+   g.fillStyle=dark;g.beginPath();g.roundRect(-14,-5,29,13,5);g.fill();g.fillStyle=metal;g.beginPath();g.roundRect(-12,-8,24,10,4);g.fill();g.fillStyle=accent;g.beginPath();g.roundRect(-5,-6,11,3,1.5);g.fill();g.fillStyle='#fff';g.beginPath();g.roundRect(-10,3,21,2,1);g.fill();
+  }
+  g.restore();
  }
  // Бронекорпус и светящееся энергетическое сердце
  g.fillStyle=dark;g.beginPath();g.roundRect(cx-22,bodyY-4,44,49,13);g.fill();g.fillStyle=metal;g.beginPath();g.roundRect(cx-18,bodyY,36,41,10);g.fill();
@@ -248,21 +260,11 @@ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI
  g.strokeStyle=accent;g.lineWidth=1.7;g.beginPath();g.arc(cx,headY+20,5,.18,Math.PI-.18);g.stroke();
  line(cx-9,headY+3,cx-4,headY+3,1,'rgba(255,255,255,.8)');line(cx+4,headY+3,cx+9,headY+3,1,'rgba(255,255,255,.8)');
  // Надетые предметы гардероба
- const outfit=typeof wardrobeEquipped!=='undefined'?wardrobeEquipped:null;
+ 
  if(outfit){
   const shoe=wardrobe.shoes[outfit.shoes],topItem=wardrobe.top[outfit.top],pants=wardrobe.pants[outfit.pants],hat=wardrobe.hat[outfit.hat];
   if(topItem&&outfit.top!==0){g.fillStyle=topItem.color;g.beginPath();g.roundRect(cx-16,bodyY+4,32,29,7);g.fill();g.strokeStyle='#ffffff88';g.lineWidth=2;g.stroke();}
   if(pants&&outfit.pants!==0){g.fillStyle=pants.color;g.fillRect(cx-15,hipY-1,30,23);g.fillStyle='#ffffff66';g.fillRect(cx-2,hipY+2,4,18);}
-  if(shoe&&outfit.shoes!==0){
-    for(const l of legs){
-     g.save();g.translate(l.fx,l.fy);g.rotate(stride*(l===legs[1]?.1:-.1));
-     g.fillStyle=dark;g.beginPath();g.roundRect(-15,-7,30,13,5);g.fill();
-     g.fillStyle=shoe.color;g.beginPath();g.roundRect(-13,-9,26,10,4);g.fill();
-     g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke();
-     if(shoe.name.includes('Огненные')){g.fillStyle='#fb923c';g.beginPath();g.moveTo(-8,-8);g.quadraticCurveTo(-13,-17,-5,-19);g.quadraticCurveTo(-3,-12,1,-16);g.quadraticCurveTo(7,-11,5,-8);g.closePath();g.fill();g.fillStyle='#fde68a';g.fillRect(-2,-11,3,4);}
-     g.restore();
-    }
-   }
   if(hat&&outfit.hat!==0){g.fillStyle=hat.color;g.beginPath();g.roundRect(cx-17,headY-5,34,7,3);g.fill();g.beginPath();g.roundRect(cx-12,headY-16,24,13,5);g.fill();g.strokeStyle='#fff';g.lineWidth=1;g.stroke();}
  }
  g.restore();
