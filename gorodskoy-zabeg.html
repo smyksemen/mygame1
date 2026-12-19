@@ -9,7 +9,7 @@
 *{box-sizing:border-box}
 body{margin:0;padding:14px;background:#0b1223;color:#fff;font-family:system-ui,-apple-system,Arial,sans-serif}
 .game{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900}.top-right{display:flex;align-items:center;gap:8px}.top-hearts{font-size:20px;white-space:nowrap;background:#202d48;padding:8px 10px;border-radius:10px;letter-spacing:1px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900}.top-right{display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:8px;flex-shrink:0}.top-hearts{display:inline-flex;align-items:center;order:1;font-size:22px;line-height:1;white-space:nowrap;background:#202d48;padding:10px;border-radius:10px;letter-spacing:1px}.top-right #sound{order:2;white-space:nowrap}
 .stats,.controls,.actions{display:grid;gap:8px}
 .stats{grid-template-columns:repeat(4,1fr)}
 .stat{background:#202d48;text-align:center;padding:9px 4px;border-radius:10px;font-size:12px}
