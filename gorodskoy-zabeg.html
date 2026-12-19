@@ -69,7 +69,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 .picker-actions button{padding:11px 5px;font-size:13px}
 #itemAction{background:#16a34a}
 @keyframes wheelGrow{0%{transform:scale(.88)}35%{transform:scale(1.18)}100%{transform:scale(1.08)}}@keyframes wheelRotate{from{transform:rotate(0deg)}to{transform:rotate(1440deg)}}
-#wheelVisual{display:block;width:min(100%,330px);height:auto;margin:4px auto;overflow:visible;filter:drop-shadow(0 8px 10px #0008);transform-origin:50% 50%}#wheelVisual.spinning{animation:wheelGrow 4.8s ease-in-out forwards} #wheelRotor{transform-box:view-box;transform-origin:160px 145px}#wheelVisual.spinning #wheelRotor{animation:wheelSpin 4.8s cubic-bezier(.12,.65,.18,1) forwards}@keyframes wheelSpin{from{transform:rotate(0deg)}to{transform:rotate(1440deg)}}#skipWheel{display:none;margin:8px auto 0;background:#f59e0b;color:#172033;font-weight:900;padding:10px 22px;border:0;border-radius:12px}#wheelShop{overflow:hidden;min-height:260px}#wheelTab{min-height:46px;font-size:15px;white-space:normal} .shop-tabs button{min-height:42px;font-size:13px;padding:9px 5px}
+#wheelVisual{display:block;width:min(100%,330px);height:auto;margin:4px auto;overflow:visible;filter:drop-shadow(0 8px 10px #0008);transform-origin:50% 50%}#wheelVisual.spinning{animation:wheelGrow 4.8s ease-in-out forwards} #wheelRotor{transform-box:view-box;transform-origin:160px 145px} #wheelVisual.spinning #wheelRotor{animation:wheelSpin 5s cubic-bezier(.12,.65,.18,1) forwards}@keyframes wheelSpin{from{transform:rotate(0deg)}to{transform:rotate(1440deg)}}#skipWheel{display:none;margin:8px auto 0;background:#f59e0b;color:#172033;font-weight:900;padding:10px 22px;border:0;border-radius:12px}#wheelShop{overflow:hidden;min-height:260px}#wheelTab{min-height:46px;font-size:15px;white-space:normal} .shop-tabs button{min-height:42px;font-size:13px;padding:9px 5px}
 </style>
 </head>
 <body>
@@ -587,7 +587,7 @@ $('spinWheel').onclick=()=>{
  if(wheelBusy)return;
  if(coins<50){$('wheelResult').textContent='Не хватает 50 монет!';return;}
  coins-=50;const prizes=[{name:'Ничего',run:()=>{}},{name:'+100 монет',run:()=>coins+=100},{name:'+50 монет',run:()=>coins+=50},{name:'❤️ Дополнительное сердце',run:()=>{if(hearts<maxHearts)hearts++;else bonusHeart=true;}},{name:'🧲 Магнит ×1',run:()=>magnetInventory++},{name:'🛡️ Щит ×1',run:()=>shieldInventory++},{name:'⚡ Запасной заряд ×1',run:()=>lightningInventory++},{name:'🛣️ Дополнительная дорожка ×1',run:()=>extraLaneInventory++},{name:'+200 монет',run:()=>coins+=200}];
- wheelPrize=prizes[Math.floor(Math.random()*prizes.length)];wheelBusy=true;$('spinWheel').disabled=true;$('wheelResult').textContent='🎡 Колесо вращается...';$('skipWheel').style.display='inline-block';const visual=$('wheelVisual');visual.classList.remove('spinning');visual.style.transform='rotate(0deg)';void visual.offsetWidth;visual.classList.add('spinning');update();wheelTimer=setTimeout(finishWheel,4800);
+ wheelPrize=prizes[Math.floor(Math.random()*prizes.length)];wheelBusy=true;$('spinWheel').disabled=true;$('wheelResult').textContent='🎡 Колесо вращается...';$('skipWheel').style.display='inline-block';const visual=$('wheelVisual');visual.classList.remove('spinning');visual.style.transform='rotate(0deg)';void visual.offsetWidth;visual.classList.add('spinning');update();wheelTimer=setTimeout(finishWheel,5300);
 };
 $('skipWheel').onclick=finishWheel;
 $('useMagnet').onclick=()=>{if(!running||paused||magnetInventory<1)return;magnetInventory--;magnetTimer=600;saveShop();powerupSfx();update();};
