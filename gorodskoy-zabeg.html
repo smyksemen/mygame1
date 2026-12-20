@@ -651,15 +651,15 @@ function buyStoreItem(kind){
 document.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',()=>buyStoreItem(b.dataset.buy)));
 function shopTab(name){
  $('wardrobeSection').style.display=name==='wardrobe'?'block':'none';
- ['itemShop','portalShop','petsShop'].forEach(id=>$(id).classList.toggle('open',id===(name==='items'?'itemShop':name==='portals'?'portalShop':name==='pets'?'petsShop':'')));
+ ['itemShop','portalShop'].forEach(id=>$(id).classList.toggle('open',id===(name==='items'?'itemShop':name==='portals'?'portalShop':'')));
  $('wheelShop').style.display=name==='wheel'?'grid':'none';
- ['wardrobeTab','itemsTab','portalsTab','petsTab','wheelTab'].forEach((id,i)=>$(id).classList.toggle('active',['wardrobe','items','portals','pets','wheel'][i]===name));
+ ['wardrobeTab','itemsTab','portalsTab','wheelTab'].forEach((id,i)=>$(id).classList.toggle('active',['wardrobe','items','portals','wheel'][i]===name));
  if(name==='wardrobe')renderWardrobe();
  if(name==='portals')refreshWorldButtons();
  if(name==='pets')refreshPets();
  update();
 }
-$('wardrobeTab').onclick=()=>shopTab('wardrobe');$('itemsTab').onclick=()=>shopTab('items');$('portalsTab').onclick=()=>shopTab('portals');$('petsTab').onclick=()=>shopTab('pets');$('wheelTab').onclick=()=>shopTab('wheel');
+$('wardrobeTab').onclick=()=>shopTab('wardrobe');$('itemsTab').onclick=()=>shopTab('items');$('portalsTab').onclick=()=>shopTab('portals');$('wheelTab').onclick=()=>shopTab('wheel');
 function refreshPets(){
  document.querySelectorAll('[data-pet]').forEach(b=>{const id=b.dataset.pet,owned=ownedPets.includes(id);b.textContent=equippedPet===id?'НАДЕТ':owned?'НАДЕТЬ':'КУПИТЬ';b.style.background=equippedPet===id?'#475569':owned?'#2563eb':'#16a34a';});
 }
