@@ -388,10 +388,11 @@ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI
  // Боковые аудиомодули и антенна
  for(const side of [-1,1]){g.fillStyle=dark;g.beginPath();g.roundRect(cx+side*15-3,headY+9,7,13,3);g.fill();g.fillStyle=accent;g.beginPath();g.roundRect(cx+side*17-2,headY+12,3,7,1.5);g.fill();}
  line(cx,headY-2,cx,headY-8,3,dark);g.save();g.shadowColor=accent;g.shadowBlur=10;g.fillStyle=accent;g.beginPath();g.arc(cx,headY-10,4,0,Math.PI*2);g.fill();g.restore();
- // Чёрный экран-лицо с двумя голубыми глазами и цифровой улыбкой
+ // Милое экран-лицо: большие сияющие глазки, розовые щёчки и улыбка.
  g.fillStyle='#102b42';g.beginPath();g.roundRect(cx-13,headY+7,26,16,6);g.fill();
- g.save();g.shadowColor=accent;g.shadowBlur=9;g.fillStyle=accent;g.beginPath();g.ellipse(cx-6,headY+14,3.1,4,0,0,Math.PI*2);g.ellipse(cx+6,headY+14,3.1,4,0,0,Math.PI*2);g.fill();g.restore();
- g.strokeStyle=accent;g.lineWidth=1.7;g.beginPath();g.arc(cx,headY+20,5,.18,Math.PI-.18);g.stroke();
+ g.save();g.shadowColor=accent;g.shadowBlur=10;g.fillStyle=accent;g.beginPath();g.ellipse(cx-6,headY+13,3.7,4.5,0,0,Math.PI*2);g.ellipse(cx+6,headY+13,3.7,4.5,0,0,Math.PI*2);g.fill();g.restore();
+ g.fillStyle='rgba(255,125,174,.82)';g.beginPath();g.ellipse(cx-15,headY+20,4,2.5,0,0,Math.PI*2);g.ellipse(cx+15,headY+20,4,2.5,0,0,Math.PI*2);g.fill();
+ g.strokeStyle=accent;g.lineWidth=2;g.lineCap='round';g.beginPath();g.arc(cx,headY+19,5,.18,Math.PI-.18);g.stroke();
  if(fullFireSet){
   const f=phase*2.2,baseY=headY-7;
   g.save();g.globalAlpha=.96;
@@ -403,6 +404,8 @@ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI
   g.restore();
  }
  line(cx-9,headY+3,cx-4,headY+3,1,'rgba(255,255,255,.8)');line(cx+4,headY+3,cx+9,headY+3,1,'rgba(255,255,255,.8)');
+ // Маленькие цветные звёздочки на корпусе делают робота дружелюбнее.
+ g.save();g.font='bold 9px sans-serif';g.textAlign='center';g.fillStyle='#ffcf4a';g.fillText('✦',cx-13,bodyY+13);g.fillStyle='#ff8fc2';g.fillText('✦',cx+14,bodyY+30);g.restore();
  // Надетые предметы гардероба
  
  if(outfit){
