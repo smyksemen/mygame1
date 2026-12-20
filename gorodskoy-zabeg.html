@@ -53,6 +53,11 @@ canvas{display:block;width:100%;height:auto;touch-action:none;transform:rotateX(
 .skin-preview-canvas{display:block;width:100%;height:112px;margin:0 auto 4px;background:linear-gradient(180deg,#182945,#304766);border-radius:9px}
 .skin-card small{display:block;opacity:.8;margin:4px 0 8px}
 .skin-card button{width:100%;padding:10px 5px;font-size:13px}
+.costume-assortment{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}
+.costume-assortment-title{font-weight:900;font-size:17px;margin:8px 0 2px;color:#34466b}
+.costume-card{background:linear-gradient(145deg,#fff,#f1eaff);border:2px solid #d8c3ff;border-radius:14px;padding:9px;text-align:center;color:#34466b}
+.costume-card canvas{display:block;width:100%;height:116px;background:linear-gradient(180deg,#182945,#304766);border-radius:9px;margin-bottom:6px}
+.costume-card strong{display:block;font-size:14px}.costume-card small{display:block;margin:4px 0 7px}.costume-card button{width:100%;padding:9px 4px;font-size:12px}
 .wardrobe{display:grid;gap:12px}
 .wardrobe-preview{background:linear-gradient(180deg,#182945,#304766);border-radius:13px;padding:8px;text-align:center}
 #wardrobeRobot{display:block;width:100%;max-width:260px;height:300px;margin:0 auto;touch-action:manipulation}
@@ -169,6 +174,8 @@ button.primary{background:linear-gradient(135deg,#69dc8b,#24ae68)!important;box-
     <div id="wardrobeSection">
     <div class="wardrobe">
       <div class="wardrobe-preview"><canvas id="wardrobeRobot" width="260" height="300" aria-label="Нажми на часть робота, чтобы выбрать одежду"></canvas><div class="tap-hint">Нажимай на обувь, живот, штаны или голову робота</div></div>
+      <div class="costume-assortment-title">🎭 ГОТОВЫЕ КОСТЮМЫ — ВЫБИРАЙ</div>
+      <div class="costume-assortment" id="costumeAssortment"></div>
       <div class="wardrobe-categories">
         <button class="category active" data-category="shoes">👟 Обувь</button>
         <button class="category" data-category="top">🧥 Кофточка</button>
@@ -270,8 +277,20 @@ function animateWardrobePreview(){
  }
  requestAnimationFrame(animateWardrobePreview);
 }
+function renderCostumeAssortment(){
+ const host=$('costumeAssortment');
+ host.innerHTML=skins.map(s=>{const owned=ownedSkins.includes(s.id),active=equippedSkin===s.id;return '<div class="costume-card"><canvas width="150" height="116" data-costume-preview="'+s.id+'"></canvas><strong>'+s.icon+' '+s.name+'</strong><small>'+(s.price===0?'Бесплатно':'🪙 '+s.price+' монет')+'</small><button type="button" data-costume="'+s.id+'">'+(active?'✓ НАДЕТО':owned?'НАДЕТЬ':'КУПИТЬ · '+s.price+' 🪙')+'</button></div>';}).join('');
+ host.querySelectorAll('canvas[data-costume-preview]').forEach(cv=>{const s=skins.find(x=>x.id===cv.dataset.costumePreview),g=cv.getContext('2d');g.fillStyle='#182945';g.fillRect(0,0,150,116);drawRobot(g,75,8,.62,s,0,false);});
+}
+function chooseCostume(id){
+ const s=skins.find(x=>x.id===id);if(!s)return;
+ if(!ownedSkins.includes(id)){if(coins<s.price){$('itemStatus').textContent='Не хватает монет на этот костюм. Собирай монетки в забеге!';return;}coins-=s.price;ownedSkins.push(id);saveShop();}
+ equippedSkin=id;try{localStorage.setItem('city-run-owned-skins',JSON.stringify(ownedSkins));localStorage.setItem('city-run-equipped-skin',equippedSkin);}catch(e){}
+ renderWardrobe();draw();
+}
 function renderWardrobe(){
  $('wallet').textContent=coins;
+ renderCostumeAssortment();
  document.querySelectorAll('.category').forEach(b=>b.classList.toggle('active',b.dataset.category===wardrobeCategory));
  const item=wardrobeItem(),owned=wardrobeOwned[wardrobeCategory].includes(wardrobeIndex),active=wardrobeEquipped[wardrobeCategory]===wardrobeIndex;
  $('itemName').textContent=categoryNames[wardrobeCategory];$('itemRange').max=wardrobe[wardrobeCategory].length-1;$('itemRange').value=wardrobeIndex;
@@ -700,6 +719,7 @@ window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'
 draw();
 $('shopToggle').onclick=()=>{$('shopPanel').classList.toggle('open');if($('shopPanel').classList.contains('open'))renderWardrobe();};
 $('shopClose').onclick=()=>$('shopPanel').classList.remove('open');
+ $('costumeAssortment').addEventListener('click',e=>{const b=e.target.closest('[data-costume]');if(b)chooseCostume(b.dataset.costume);});
  $('chooseCostume').onclick=()=>{$('shopPanel').classList.add('open');shopTab('wardrobe');renderWardrobe();};
 document.querySelectorAll('.category').forEach(b=>b.addEventListener('click',()=>selectWardrobeCategory(b.dataset.category)));
 $('itemRange').addEventListener('input',e=>{wardrobeIndex=Number(e.target.value);renderWardrobe();});
