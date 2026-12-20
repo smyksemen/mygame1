@@ -70,6 +70,33 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 #itemAction{background:#16a34a}
 @keyframes wheelGrow{0%{transform:scale(.88)}35%{transform:scale(1.18)}100%{transform:scale(1.08)}}@keyframes wheelRotate{from{transform:rotate(0deg)}to{transform:rotate(1440deg)}}
 #wheelVisual{display:block;width:min(100%,330px);height:auto;margin:4px auto;overflow:visible;filter:drop-shadow(0 8px 10px #0008);transform-origin:50% 50%}#wheelVisual.spinning{animation:wheelGrow 4.8s ease-in-out forwards} #wheelRotor{transform-box:view-box;transform-origin:160px 145px} #wheelVisual.spinning #wheelRotor{animation:wheelSpin 5s cubic-bezier(.12,.65,.18,1) forwards}@keyframes wheelSpin{from{transform:rotate(0deg)}to{transform:rotate(1440deg)}}#skipWheel{display:none;margin:8px auto 0;background:#f59e0b;color:#172033;font-weight:900;padding:10px 22px;border:0;border-radius:12px}#wheelShop{overflow:hidden;min-height:260px}#wheelTab{min-height:46px;font-size:15px;white-space:normal} .shop-tabs button{min-height:42px;font-size:13px;padding:9px 5px}
+
+/* Quality polish: responsive layout, clearer hierarchy and tactile controls */
+:root{color-scheme:light;--ink:#172b46;--panel:#172642;--line:#ffffff26;--glow:#60a5fa}
+body{padding:clamp(8px,2.5vw,18px);background:radial-gradient(ellipse at 12% 0%,#fff 0%,transparent 34%),linear-gradient(155deg,#dff4ff 0%,#b8dcff 48%,#d9ccff 100%);background-attachment:fixed}
+.game{max-width:640px;gap:13px}
+.top{padding:10px 12px;border:1px solid #ffffffa8;border-radius:16px;background:linear-gradient(120deg,#ffffffd9,#eaf5ffbd);box-shadow:0 5px 18px #315b7a20;backdrop-filter:blur(8px)}
+.top>div:first-child{font-size:clamp(14px,3.8vw,19px);letter-spacing:.2px}
+.stats{gap:8px}
+.stat{border:1px solid #ffffff26;border-radius:15px;background:linear-gradient(145deg,#263d60,#14243e)!important;box-shadow:0 5px 14px #10213b30,inset 0 1px #ffffff20;padding:12px 5px;font-size:clamp(11px,3vw,14px)}
+.stat strong{font-size:clamp(22px,6vw,29px);font-variant-numeric:tabular-nums;letter-spacing:.3px}
+button{border:1px solid #ffffff20;background:linear-gradient(145deg,#344d72,#203653);box-shadow:0 3px 0 #101d31,0 6px 12px #10213b24;transition:transform .12s ease,filter .12s ease,box-shadow .12s ease}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #101d31;filter:brightness(1.12)}
+button:focus-visible,input:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
+button.primary{background:linear-gradient(135deg,#22c55e,#15803d)!important}
+#shopToggle{background:linear-gradient(135deg,#9b70ff,#6941c6)!important}
+.stage{border:2px solid #ffffffb8;border-radius:18px;box-shadow:0 10px 28px #234c7333,0 2px 5px #234c7322}
+canvas{image-rendering:auto}
+.speed-control{border:1px solid #ffffff35!important;box-shadow:0 5px 16px #10213b20}
+.speed-control input{cursor:pointer;accent-color:#22c55e}
+.shop-panel{box-shadow:0 10px 28px #10213b28;border-color:#54749c}
+.store-card,.skin-card,.item-picker{box-shadow:inset 0 1px #ffffff12,0 4px 12px #07142630}
+.store-card{border-color:#5a789b}
+.store-card button{background:linear-gradient(135deg,#3b5c83,#263d5d)}
+.power-actions button{box-shadow:0 2px 0 #10213b}
+.hint,.tap-hint{line-height:1.45}
+@media(max-width:390px){.top{align-items:flex-start}.top-right{gap:5px}.top-right #hearts{font-size:18px;padding:8px}.top-right #sound{font-size:12px;padding:10px 7px}.stat{padding:10px 3px}.controls button{font-size:14px;padding:12px 4px}.power-actions button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
