@@ -203,6 +203,7 @@ button.primary{background:linear-gradient(135deg,#69dc8b,#24ae68)!important;box-
       <h1 id="overlayTitle">ГОТОВ ИГРАТЬ?</h1>
       <p id="overlayDesc">Собирай монетки и избегай препятствий!</p>
       <div id="worldStatus" style="font-size:13px;margin:0 0 10px">Выбери портал в магазине!</div>
+      <button id="chooseCostume" style="padding:12px 24px;margin-bottom:9px;background:linear-gradient(135deg,#a78bfa,#7c3aed);color:white">👕 ВЫБРАТЬ КОСТЮМ</button>
       <button id="start" class="primary" style="padding:15px 34px">▶ ИГРАТЬ</button>
     </div>
   </div>
@@ -699,6 +700,7 @@ window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'
 draw();
 $('shopToggle').onclick=()=>{$('shopPanel').classList.toggle('open');if($('shopPanel').classList.contains('open'))renderWardrobe();};
 $('shopClose').onclick=()=>$('shopPanel').classList.remove('open');
+ $('chooseCostume').onclick=()=>{$('shopPanel').classList.add('open');shopTab('wardrobe');renderWardrobe();};
 document.querySelectorAll('.category').forEach(b=>b.addEventListener('click',()=>selectWardrobeCategory(b.dataset.category)));
 $('itemRange').addEventListener('input',e=>{wardrobeIndex=Number(e.target.value);renderWardrobe();});
 $('itemPrev').onclick=()=>changeWardrobeItem(-1);$('itemNext').onclick=()=>changeWardrobeItem(1);$('itemAction').onclick=activateWardrobeItem;
