@@ -500,7 +500,7 @@ function loop(){
  for(let i=items.length-1;i>=0;i--){
   const it=items[i];it.y+=(it.type==='car'?4.8:3.7)*speedMultiplier;if(it.type==='car'){it.phase=(it.phase||0)+.09;if(tick%85===0){const choices=[0,1,2].filter(l=>Math.abs(l-it.lane)>0.8);if(choices.length)it.targetLane=choices[Math.floor(Math.random()*choices.length)];}it.lane+=(it.targetLane-it.lane)*.025;}
   if(it.type==='coin'&&magnetTimer>0&&it.y>300&&it.y<610&&Math.abs(it.lane-x)<2.2){it.lane+=(x-it.lane)*.10;it.y+=(590-it.y)*.07;}
-  if(equippedPet==='dragon'&&it.type==='coin'&&it.y>300&&it.y<700&&Math.abs(it.lane-x)<2.1){it.lane+=(x-it.lane)*.16;it.y+=(590-it.y)*.12;if(Math.abs(it.lane-x)<.48&&Math.abs(it.y-590)<38){coins+=rainbowTimer>0?20:10;saveShop();score=Math.floor(score)+10;beep(850);items.splice(i,1);continue;}}
+  if(equippedPet==='dragon'&&it.type==='coin'&&it.y>430&&it.y<625&&Math.abs(it.lane-x)<1.25){coins+=rainbowTimer>0?20:10;saveShop();score=Math.floor(score)+10;beep(850);setTimeout(()=>beep(1200),80);items.splice(i,1);continue;}
   const hitY=it.type==='sign'?it.y+Math.sin(frame/8+it.lane)*11:it.y;
   if(!(rightLanePhase!=='none'&&(it.lane===closedLane||it.lane===closedLane2))&&Math.abs(hitY-590)<(it.type==='coin'&&magnetTimer>0?34:20)&&Math.abs(it.lane-x)<(it.type==='coin'&&magnetTimer>0?.55:.36)){
    if(it.type==='sign'){if(duck<=0){items.splice(i,1);if(shieldCharges>0){shieldCharges=0;shieldSfx();}else{hearts--;heartLostSfx();}update();if(hearts<=0){hearts=0;finish();return;}continue;}items.splice(i,1);continue;}
