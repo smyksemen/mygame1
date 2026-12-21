@@ -122,6 +122,9 @@ button.primary{background:linear-gradient(135deg,#69dc8b,#24ae68)!important;box-
 .overlay p{font-weight:800;color:#46618d}
 .shop-panel{background:linear-gradient(145deg,#fff0fa,#e7f6ff)!important;border:3px solid #ffb6d9; border-radius:22px;color:#34466b}
 .shop-head{color:#7846b8}
+ #itemStatus{display:none;margin:2px 0;padding:11px 14px;border:1.5px solid #f5c3dc;border-radius:16px;background:linear-gradient(135deg,#fff8fc,#f2f6ff);color:#79527f;font-size:13px;font-weight:800;text-align:center;box-shadow:0 3px 10px #d9b9d522}
+ #itemStatus.show{display:block;animation:softNoticeIn .25s ease-out}
+ @keyframes softNoticeIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 .shop-tabs button{background:linear-gradient(135deg,#8299f4,#6376d6)}
 .shop-tabs button.active{background:linear-gradient(135deg,#d58cff,#a65ce0);outline:3px solid #f5c5ff}
 .store-card,.skin-card,.item-picker,.wardrobe-preview{background:linear-gradient(145deg,#fff,#f2eaff)!important;border:2px solid #d8c3ff;border-radius:18px;color:#34466b}
@@ -167,6 +170,7 @@ button.primary{background:linear-gradient(135deg,#69dc8b,#24ae68)!important;box-
   <button id="shopToggle" style="background:#8b5cf6">🎭 МАГАЗИН КОСТЮМОВ</button>
 <section class="shop-panel open" id="shopPanel">
     <div class="shop-head"><strong>🛍️ МАГАЗИН</strong><strong>🪙 <span id="wallet">0</span></strong></div>
+    <div id="itemStatus" role="status" aria-live="polite"></div>
     <div class="shop-tabs"><button id="wardrobeTab" class="active">👕 ОДЕЖДА</button></div>
     <div class="lane-feature"><div class="lane-icon">🛣️</div><div class="lane-info"><strong>Новая дорожка — 60 секунд</strong><div style="font-size:12px;opacity:.85">Четвёртая полоса с монетами и препятствиями · 200 монет</div></div><button data-buy="lane">КУПИТЬ</button></div>
     <div id="wardrobeSection">
@@ -262,7 +266,7 @@ function renderCostumeAssortment(){
 }
 function chooseCostume(id){
  const s=skins.find(x=>x.id===id);if(!s)return;
- if(!ownedSkins.includes(id)){if(coins<s.price){$('itemStatus').textContent='Не хватает монет на этот костюм. Собирай монетки в забеге!';return;}coins-=s.price;ownedSkins.push(id);saveShop();}
+ if(!ownedSkins.includes(id)){if(coins<s.price){showShopNotice('🌸 Пока не хватает монеток на этот костюм. Собери ещё немного!');return;}coins-=s.price;ownedSkins.push(id);saveShop();}
  equippedSkin=id;try{localStorage.setItem('city-run-owned-skins',JSON.stringify(ownedSkins));localStorage.setItem('city-run-equipped-skin',equippedSkin);}catch(e){}
  renderWardrobe();draw();
 }
@@ -276,7 +280,7 @@ function changeWardrobeItem(delta){wardrobeIndex=Math.max(0,Math.min(wardrobe[wa
 function activateWardrobeItem(){
  const item=wardrobeItem(),owned=wardrobeOwned[wardrobeCategory].includes(wardrobeIndex);
  if(owned){wardrobeEquipped[wardrobeCategory]=wardrobeIndex;saveWardrobe();renderWardrobe();draw();return;}
- if(coins<item.price){$('itemStatus').textContent='Не хватает монет! Собирай монетки во время забега.';return;}
+ if(coins<item.price){showShopNotice('🌷 Пока не хватает монеток. Собери ещё немного — и сможешь купить!');return;}
  coins-=item.price;saveShop();wardrobeOwned[wardrobeCategory].push(wardrobeIndex);wardrobeEquipped[wardrobeCategory]=wardrobeIndex;saveWardrobe();renderWardrobe();draw();
 }
 
@@ -637,10 +641,11 @@ function pressStart(){
  if(paused){paused=false;running=true;$('overlay').style.display='none';$('pause').textContent='Ⅱ ПАУЗА';music();loop();}
  else start();
 }
-function buyStoreItem(kind){
+function showShopNotice(message){const el=$('itemStatus');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(el._hideTimer);el._hideTimer=setTimeout(()=>el.classList.remove('show'),3200);}
+ function buyStoreItem(kind){
  let price=kind==='life'?250:kind==='magnet'?80:kind==='shield'?100:kind==='lane'?200:160;
- if(kind==='life'&&bonusHeart){$('itemStatus').textContent='Дополнительное сердце уже куплено для следующего раунда!';return;}
- if(coins<price){alert('Не хватает монет!');return;}
+ if(kind==='life'&&bonusHeart){showShopNotice('💗 Дополнительное сердечко уже ждёт тебя в следующем раунде!');return;}
+ if(coins<price){showShopNotice('🌷 Пока не хватает монеток. Собери ещё немного — и покупка будет твоей!');return;}
  coins-=price;
  if(kind==='life'){bonusHeart=true;maxHearts=7;hearts=Math.min(maxHearts,hearts+1);}
  else if(kind==='magnet')magnetInventory++;
@@ -666,7 +671,7 @@ function refreshPets(){
 document.querySelectorAll('[data-pet]').forEach(b=>b.addEventListener('click',()=>{
  const id=b.dataset.pet,price=Number(b.dataset.price);
  if(ownedPets.includes(id)){equippedPet=equippedPet===id?'':id;saveShop();refreshPets();draw();return;}
- if(coins<price){$('itemStatus').textContent='Не хватает монет!';return;}
+ if(coins<price){showShopNotice('🌷 Пока не хватает монеток. Собери ещё немного — и сможешь купить!');return;}
  coins-=price;ownedPets.push(id);equippedPet=id;saveShop();refreshPets();update();draw();
 }));
 $('useMagnet').onclick=()=>{if(!running||paused||magnetInventory<1)return;magnetInventory--;magnetTimer=600;saveShop();powerupSfx();update();};
