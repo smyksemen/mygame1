@@ -173,22 +173,8 @@ button.primary{background:linear-gradient(135deg,#69dc8b,#24ae68)!important;box-
     <div class="lane-feature"><div class="lane-icon">🛣️</div><div class="lane-info"><strong>Новая дорожка — 60 секунд</strong><div style="font-size:12px;opacity:.85">Четвёртая полоса с монетами и препятствиями · 200 монет</div></div><button data-buy="lane">КУПИТЬ</button></div>
     <div id="wardrobeSection">
     <div class="wardrobe">
-      <div class="wardrobe-preview"><canvas id="wardrobeRobot" width="260" height="300" aria-label="Нажми на часть робота, чтобы выбрать одежду"></canvas><div class="tap-hint">Нажимай на обувь, живот, штаны или голову робота</div></div>
-      <div class="costume-assortment-title">🎭 ГОТОВЫЕ КОСТЮМЫ — ВЫБИРАЙ</div>
+      <div class="costume-assortment-title">🎭 ВЫБИРАЙ ПОЛНЫЙ КОСТЮМ</div>
       <div class="costume-assortment" id="costumeAssortment"></div>
-      <div class="wardrobe-categories">
-        <button class="category active" data-category="shoes">👟 Обувь</button>
-        <button class="category" data-category="top">🧥 Кофточка</button>
-        <button class="category" data-category="pants">👖 Штаны</button>
-        <button class="category" data-category="hat">🧢 Головные уборы</button>
-      </div>
-      <div class="item-picker">
-        <div class="picker-title"><strong id="itemName">Обувь</strong><span id="itemPrice">Бесплатно</span></div>
-        <input id="itemRange" type="range" min="0" max="3" step="1" value="0" aria-label="Выбрать предмет" />
-        <div class="item-choice"><span id="itemIcon">👟</span><strong id="itemLabel">Стандартные кроссовки</strong></div>
-        <div class="picker-actions"><button id="itemAction" class="primary">НАДЕТЬ</button><button id="itemPrev">◀</button><button id="itemNext">▶</button></div>
-        <div class="tap-hint" id="itemStatus">Выбери вещь и нажми «Купить» или «Надеть».</div>
-      </div>
     </div>
     </div>
     
@@ -286,14 +272,7 @@ function chooseCostume(id){
 function renderWardrobe(){
  $('wallet').textContent=coins;
  renderCostumeAssortment();
- document.querySelectorAll('.category').forEach(b=>b.classList.toggle('active',b.dataset.category===wardrobeCategory));
- const item=wardrobeItem(),owned=wardrobeOwned[wardrobeCategory].includes(wardrobeIndex),active=wardrobeEquipped[wardrobeCategory]===wardrobeIndex;
- $('itemName').textContent=categoryNames[wardrobeCategory];$('itemRange').max=wardrobe[wardrobeCategory].length-1;$('itemRange').value=wardrobeIndex;
- $('itemPrice').textContent=item.price===0?'Бесплатно':'🪙 '+item.price+' монет';$('itemIcon').textContent=item.icon;$('itemLabel').textContent=item.name;
- $('itemAction').textContent=active?'УЖЕ НАДЕТО':owned?'НАДЕТЬ':'КУПИТЬ · '+item.price+' 🪙';$('itemAction').disabled=active;
- $('itemAction').style.background=active?'#475569':owned?'#2563eb':'#16a34a';
- $('itemStatus').textContent=active?'Эта вещь уже надета.':owned?'Ты уже купил эту вещь — можешь надеть её бесплатно.':'Купи вещь за монеты, чтобы потом надевать её когда захочешь.';
- drawWardrobePreview();update();
+ update();
 }
 function selectWardrobeCategory(cat){if(!wardrobe[cat])return;wardrobeCategory=cat;wardrobeIndex=wardrobeEquipped[cat]||0;renderWardrobe();}
 function changeWardrobeItem(delta){wardrobeIndex=Math.max(0,Math.min(wardrobe[wardrobeCategory].length-1,wardrobeIndex+delta));renderWardrobe();}
@@ -718,12 +697,8 @@ $('shopToggle').onclick=()=>{$('shopPanel').classList.toggle('open');if($('shopP
 $('shopClose').onclick=()=>$('shopPanel').classList.remove('open');
  $('costumeAssortment').addEventListener('click',e=>{const b=e.target.closest('[data-costume]');if(b)chooseCostume(b.dataset.costume);});
  $('chooseCostume').onclick=()=>{$('shopPanel').classList.add('open');shopTab('wardrobe');renderWardrobe();};
-document.querySelectorAll('.category').forEach(b=>b.addEventListener('click',()=>selectWardrobeCategory(b.dataset.category)));
-$('itemRange').addEventListener('input',e=>{wardrobeIndex=Number(e.target.value);renderWardrobe();});
-$('itemPrev').onclick=()=>changeWardrobeItem(-1);$('itemNext').onclick=()=>changeWardrobeItem(1);$('itemAction').onclick=activateWardrobeItem;
-$('wardrobeRobot').addEventListener('pointerdown',e=>{const rect=e.currentTarget.getBoundingClientRect(),px=(e.clientX-rect.left)/rect.width*260,py=(e.clientY-rect.top)/rect.height*300;if(py<125)selectWardrobeCategory('hat');else if(py<190)selectWardrobeCategory('top');else if(py<240)selectWardrobeCategory('pants');else selectWardrobeCategory('shoes');});
 $('speedRange').addEventListener('input',e=>{selectedSpeed=Number(e.target.value);speedMultiplier=selectedSpeed;$('speedValue').textContent=selectedSpeed+'×';});
-renderWardrobe();update();requestAnimationFrame(animateWardrobePreview);
+renderWardrobe();update();
 })();
 </script>
 </body>
