@@ -335,6 +335,9 @@ function drawRobot(g,cx,top,scale,skin,phase,ducked,outfitOverride){
  const fullFireSet=!!(typeof wardrobeEquipped!=='undefined'&&wardrobeEquipped.shoes===1&&wardrobeEquipped.top===1&&wardrobeEquipped.pants===1&&wardrobeEquipped.hat===1);
  const fullFireLook=fullFireSet||skin.id==='fire',fullIceLook=skin.id==='ice';
  const accent=fullFireLook?'#ffb02e':skin.id==='fire'?'#ff9b45':skin.id==='gold'?'#ffd45a':skin.id==='ice'?'#7de7ff':skin.id==='crystal'?'#d8b4fe':skin.id==='cat'?'#fb8acb':skin.id==='dog'?'#d6a06b':skin.id==='ninja'?'#b7a1ff':'#50e5ff';
+ const isCrystal=skin.id==='crystal',isDog=skin.id==='dog';
+ const suitColor=fullFireLook?'#dc2626':fullIceLook?'#38bdf8':isCrystal?'#a78bfa':isDog?'#a66b3f':skin.color;
+ const suitShade=isCrystal?'#6d28d9':isDog?'#704323':suitColor;
  const metal=g.createLinearGradient(cx-24,top,cx+24,top+110);
  if(fullFireLook){metal.addColorStop(0,'#fff7ad');metal.addColorStop(.22,'#ffb02e');metal.addColorStop(.52,'#f97316');metal.addColorStop(.78,'#dc2626');metal.addColorStop(1,'#7f1d1d');}
  else if(fullIceLook){metal.addColorStop(0,'#ffffff');metal.addColorStop(.2,'#dffaff');metal.addColorStop(.48,'#7dd3fc');metal.addColorStop(.76,'#38bdf8');metal.addColorStop(1,'#075985');}
@@ -363,9 +366,9 @@ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI
   if(outfit){
    // Настоящие штанины: широкая форма, пояс, швы и манжеты повторяют движение ног.
    line(l.x,hipY-2,l.kx,l.ky,20,'#263b52');
-   line(l.x,hipY-2,l.kx,l.ky,16,fullFireLook?'#dc2626':fullIceLook?'#38bdf8':(pantsItem&&outfit.pants!==0?pantsItem.color:skin.color));
+   line(l.x,hipY-2,l.kx,l.ky,16,suitShade);
    line(l.kx,l.ky,l.fx,l.fy-5,18,'#263b52');
-   line(l.kx,l.ky,l.fx,l.fy-5,14,fullFireLook?'#dc2626':fullIceLook?'#38bdf8':(pantsItem&&outfit.pants!==0?pantsItem.color:skin.color));
+   line(l.kx,l.ky,l.fx,l.fy-5,14,suitColor);
    line(l.x+2,hipY-3,l.kx+2,l.ky,1.5,'rgba(255,255,255,.48)');
    line(l.kx+2,l.ky+2,l.fx+2,l.fy-7,1.3,'rgba(255,255,255,.42)');
    line(l.kx-7,l.ky+5,l.kx+7,l.ky+5,2,'rgba(20,35,55,.55)');
@@ -429,7 +432,7 @@ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI
    const shirtTop=bodyY-1,shirtBottom=bodyY+44;
    g.save();
    g.shadowColor='rgba(0,0,0,.28)';g.shadowBlur=3;g.shadowOffsetY=2;
-   g.fillStyle=fullFireLook?'#dc2626':fullIceLook?'#38bdf8':(topItem&&outfit.top!==0?topItem.color:skin.color);g.strokeStyle='rgba(20,35,55,.72)';g.lineWidth=1.8;g.lineJoin='round';
+   if(isCrystal){const cg=g.createLinearGradient(cx-28,shirtTop,cx+28,shirtBottom);cg.addColorStop(0,'#f5d0fe');cg.addColorStop(.32,'#c4b5fd');cg.addColorStop(.68,'#8b5cf6');cg.addColorStop(1,'#5b21b6');g.fillStyle=cg;}else{g.fillStyle=suitColor;}g.strokeStyle='rgba(20,35,55,.72)';g.lineWidth=1.8;g.lineJoin='round';
    g.beginPath();
    g.moveTo(cx-10,shirtTop+2);
    g.lineTo(cx-18,shirtTop+3);
@@ -463,7 +466,9 @@ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI
    g.restore();
   }
 
-  if(outfit){g.fillStyle=fullFireLook?'#dc2626':fullIceLook?'#38bdf8':(hat&&outfit.hat!==0?hat.color:skin.color);g.beginPath();g.roundRect(cx-17,headY-5,34,7,3);g.fill();g.beginPath();g.roundRect(cx-12,headY-16,24,13,5);g.fill();g.strokeStyle='#fff';g.lineWidth=1;g.stroke();}
+  if(outfit){if(isCrystal){const hg2=g.createLinearGradient(cx-16,headY-17,cx+16,headY+3);hg2.addColorStop(0,'#f5d0fe');hg2.addColorStop(.5,'#a78bfa');hg2.addColorStop(1,'#6d28d9');g.fillStyle=hg2;}else{g.fillStyle=suitColor;}g.beginPath();g.roundRect(cx-17,headY-5,34,7,3);g.fill();g.beginPath();g.roundRect(cx-12,headY-16,24,13,5);g.fill();g.strokeStyle='#fff';g.lineWidth=1;g.stroke();}
+   if(isCrystal){g.save();g.shadowColor='#c4b5fd';g.shadowBlur=9;g.fillStyle='#e9d5ff';g.beginPath();g.moveTo(cx-10,headY-12);g.lineTo(cx-7,headY-29);g.lineTo(cx-1,headY-14);g.lineTo(cx+4,headY-33);g.lineTo(cx+11,headY-12);g.closePath();g.fill();g.fillStyle='#fff';g.beginPath();g.moveTo(cx-2,bodyY+9);g.lineTo(cx+3,bodyY+2);g.lineTo(cx+8,bodyY+12);g.lineTo(cx+2,bodyY+20);g.closePath();g.fill();g.restore();}
+   if(isDog){g.save();g.fillStyle='#8b5a35';g.strokeStyle='#5b371f';g.lineWidth=2;g.beginPath();g.ellipse(cx-20,headY+4,8,16,-.3,0,Math.PI*2);g.ellipse(cx+20,headY+4,8,16,.3,0,Math.PI*2);g.fill();g.stroke();g.fillStyle='#c58b58';g.beginPath();g.ellipse(cx-20,headY+5,3,10,-.3,0,Math.PI*2);g.ellipse(cx+20,headY+5,3,10,.3,0,Math.PI*2);g.fill();g.fillStyle='#8b5a35';g.beginPath();g.roundRect(cx-14,headY-8,28,8,4);g.fill();g.fillStyle='#f3d2a8';g.beginPath();g.ellipse(cx,bodyY+19,8,6,0,0,Math.PI*2);g.fill();g.fillStyle='#704323';g.beginPath();g.arc(cx,bodyY+17,2.5,0,Math.PI*2);g.fill();g.restore();}
  }
  g.restore();
 }
