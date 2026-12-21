@@ -73,8 +73,6 @@ canvas{display:block;width:100%;height:auto;touch-action:none;transform:rotateX(
 .picker-actions{display:grid;grid-template-columns:1fr 48px 48px;gap:7px}
 .picker-actions button{padding:11px 5px;font-size:13px}
 #itemAction{background:#16a34a}
-@keyframes wheelGrow{0%{transform:scale(.88)}35%{transform:scale(1.18)}100%{transform:scale(1.08)}}@keyframes wheelRotate{from{transform:rotate(0deg)}to{transform:rotate(1440deg)}}
-#wheelVisual{display:block;width:min(100%,330px);height:auto;margin:4px auto;overflow:visible;filter:drop-shadow(0 8px 10px #0008);transform-origin:50% 50%}#wheelVisual.spinning{animation:wheelGrow 4.8s ease-in-out forwards} #wheelRotor{transform-box:view-box;transform-origin:160px 145px} #wheelVisual.spinning #wheelRotor{animation:wheelSpin 5s cubic-bezier(.12,.65,.18,1) forwards}@keyframes wheelSpin{from{transform:rotate(0deg)}to{transform:rotate(1440deg)}}#skipWheel{display:none;margin:8px auto 0;background:#f59e0b;color:#172033;font-weight:900;padding:10px 22px;border:0;border-radius:12px}#wheelShop{overflow:hidden;min-height:260px}#wheelTab{min-height:46px;font-size:15px;white-space:normal} .shop-tabs button{min-height:42px;font-size:13px;padding:9px 5px}
 
 /* Quality polish: responsive layout, clearer hierarchy and tactile controls */
 :root{color-scheme:light;--ink:#172b46;--panel:#172642;--line:#ffffff26;--glow:#60a5fa}
@@ -153,7 +151,6 @@ button.primary{background:linear-gradient(135deg,#69dc8b,#24ae68)!important;box-
 .speed-control #speedValue{background:#ffcf4a!important;color:#74451a!important;border:2px solid #fff}
 .hint{color:#4e5f83;font-weight:700}
 #itemAction{background:linear-gradient(135deg,#69dc8b,#24ae68)!important}
-#spinWheel{background:linear-gradient(135deg,#ffda65,#ff9c38)!important;color:#74451a}
 #shopClose{background:linear-gradient(135deg,#ff91bc,#e65d9c)!important}
 @media(max-width:390px){.top{border-radius:17px}.stats .stat{border-radius:15px}.stage{border-radius:18px}}
 #resetProgress{display:none!important;}
