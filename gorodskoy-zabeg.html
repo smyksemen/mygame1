@@ -172,7 +172,6 @@ button.primary{background:linear-gradient(135deg,#69dc8b,#24ae68)!important;box-
     <div class="shop-head"><strong>🛍️ МАГАЗИН</strong><strong>🪙 <span id="wallet">0</span></strong></div>
     <div id="itemStatus" role="status" aria-live="polite"></div>
     <div class="shop-tabs"><button id="wardrobeTab" class="active">👕 ОДЕЖДА</button></div>
-    <div class="lane-feature"><div class="lane-icon">🛣️</div><div class="lane-info"><strong>Новая дорожка — 60 секунд</strong><div style="font-size:12px;opacity:.85">Четвёртая полоса с монетами и препятствиями · 200 монет</div></div><button data-buy="lane">КУПИТЬ</button></div>
     <div id="wardrobeSection">
     <div class="wardrobe">
       <div class="costume-assortment-title">🎭 ВЫБИРАЙ ПОЛНЫЙ КОСТЮМ</div>
@@ -643,13 +642,13 @@ function pressStart(){
 }
 function showShopNotice(message){const el=$('itemStatus');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(el._hideTimer);el._hideTimer=setTimeout(()=>el.classList.remove('show'),3200);}
  function buyStoreItem(kind){
- let price=kind==='life'?250:kind==='magnet'?80:kind==='shield'?100:kind==='lane'?200:160;
+ let price=kind==='life'?250:kind==='magnet'?80:kind==='shield'?100:160;
  if(kind==='life'&&bonusHeart){showShopNotice('💗 Дополнительное сердечко уже ждёт тебя в следующем раунде!');return;}
  if(coins<price){showShopNotice('🌷 Пока не хватает монеток. Собери ещё немного — и покупка будет твоей!');return;}
  coins-=price;
  if(kind==='life'){bonusHeart=true;maxHearts=7;hearts=Math.min(maxHearts,hearts+1);}
  else if(kind==='magnet')magnetInventory++;
- else if(kind==='lane')extraLaneInventory++;
+ /* extra road is no longer sold in the shop */
  else if(kind==='lightning')lightningInventory++;
  else shieldInventory++;
  saveShop();update();$('wallet').textContent=coins;uiSfx();
