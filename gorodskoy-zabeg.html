@@ -169,6 +169,7 @@ button.primary{background:linear-gradient(135deg,#69dc8b,#24ae68)!important;box-
   <button id="shopToggle" style="background:#8b5cf6">🎭 МАГАЗИН КОСТЮМОВ</button>
 <section class="shop-panel open" id="shopPanel">
     <div class="shop-head"><strong>🛍️ МАГАЗИН</strong><strong>🪙 <span id="wallet">0</span></strong></div>
+    <button id="resetProgress" type="button" style="width:100%;margin:8px 0;background:#dc5672;color:white">🧹 СБРОСИТЬ МОНЕТЫ И РЕКОРД</button>
     <div class="shop-tabs" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:7px"><button id="wardrobeTab" class="active">👕 ОДЕЖДА</button><button id="wheelTab" style="background:#f59e0b;color:#172033;font-weight:900;grid-column:1/-1">🎡 КОЛЕСО УДАЧИ — НАЖМИ СЮДА</button></div>
     <div class="lane-feature"><div class="lane-icon">🛣️</div><div class="lane-info"><strong>Новая дорожка — 60 секунд</strong><div style="font-size:12px;opacity:.85">Четвёртая полоса с монетами и препятствиями · 200 монет</div></div><button data-buy="lane">КУПИТЬ</button></div>
     <div id="wardrobeSection">
@@ -695,6 +696,7 @@ startButton.addEventListener('click',pressStart);
 /* Portal world labels removed. */
 /* Portal shop controls removed. */
 $('reset').onclick=start;
+$('resetProgress').onclick=()=>{if(!confirm('Сбросить все монетки и рекорд до нуля?'))return;coins=0;best=0;score=0;try{localStorage.setItem('city-run-coins','0');localStorage.setItem('city-run-best','0');}catch(e){}saveShop();update();$('itemStatus')&&($('itemStatus').textContent='Монетки и рекорд сброшены!');$('overlayDesc').textContent='Монетки и рекорд сброшены до нуля!';};
 $('pause').onclick=()=>{if(!running)return;paused=!paused;$('pause').textContent=paused?'▶ ПРОДОЛЖИТЬ':'Ⅱ ПАУЗА';if(paused){uiSfx();held=0;stopMusic();$('overlayTitle').textContent='ПАУЗА';$('overlayDesc').textContent='Продолжай, когда будешь готов!';$('start').textContent='▶ ПРОДОЛЖИТЬ';$('overlay').style.display='flex'}else{uiSfx();$('overlay').style.display='none';music();loop()}};
 $('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'🔇 Звук ВЫКЛ':'🔊 Звук ВКЛ';if(muted)stopMusic();else if(running&&!paused){audio();music()}};
 window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' ','ArrowUp'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);if(e.key===' '||e.key==='ArrowUp')jumpNow()});
