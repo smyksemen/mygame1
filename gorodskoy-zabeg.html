@@ -708,6 +708,8 @@ $('shopClose').onclick=()=>$('shopPanel').classList.remove('open');
  $('chooseCostume').onclick=()=>{$('shopPanel').classList.add('open');shopTab('wardrobe');renderWardrobe();};
 $('speedRange').addEventListener('input',e=>{selectedSpeed=Number(e.target.value);speedMultiplier=selectedSpeed;$('speedValue').textContent=selectedSpeed+'×';});
 renderWardrobe();update();
+// Remove any obsolete reset-progress button left by an older shop layout.
+document.querySelectorAll('#resetProgress,button').forEach(el=>{if(el.id==='resetProgress'||/сбросить\s+(все\s+)?монет/i.test(el.textContent||''))el.remove();});
 })();
 </script>
 </body>
