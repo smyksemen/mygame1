@@ -170,7 +170,7 @@ button.primary{background:linear-gradient(135deg,#69dc8b,#24ae68)!important;box-
   <button id="shopToggle" style="background:#8b5cf6">🎭 МАГАЗИН КОСТЮМОВ</button>
 <section class="shop-panel open" id="shopPanel">
     <div class="shop-head"><strong>🛍️ МАГАЗИН</strong><strong>🪙 <span id="wallet">0</span></strong></div>
-    <div class="shop-tabs" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:7px"><button id="wardrobeTab" class="active">👕 ОДЕЖДА</button><button id="itemsTab">🧰 ПРЕДМЕТЫ</button><button id="portalsTab">🌀 ПОРТАЛЫ</button><button id="wheelTab" style="background:#f59e0b;color:#172033;font-weight:900;grid-column:1/-1">🎡 КОЛЕСО УДАЧИ — НАЖМИ СЮДА</button></div>
+    <div class="shop-tabs" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:7px"><button id="wardrobeTab" class="active">👕 ОДЕЖДА</button><button id="wheelTab" style="background:#f59e0b;color:#172033;font-weight:900;grid-column:1/-1">🎡 КОЛЕСО УДАЧИ — НАЖМИ СЮДА</button></div>
     <div class="lane-feature"><div class="lane-icon">🛣️</div><div class="lane-info"><strong>Новая дорожка — 60 секунд</strong><div style="font-size:12px;opacity:.85">Четвёртая полоса с монетами и препятствиями · 200 монет</div></div><button data-buy="lane">КУПИТЬ</button></div>
     <div id="wardrobeSection">
     <div class="wardrobe">
@@ -310,7 +310,7 @@ function activateWardrobeItem(){
  coins-=item.price;saveShop();wardrobeOwned[wardrobeCategory].push(wardrobeIndex);wardrobeEquipped[wardrobeCategory]=wardrobeIndex;saveWardrobe();renderWardrobe();draw();
 }
 
-try{currentWorld=localStorage.getItem('city-run-world')||'city';candyWorldUnlocked=localStorage.getItem('city-run-candy-unlocked')==='1';try{ownedPortals=JSON.parse(localStorage.getItem('city-run-portals')||'null')||['city'];}catch(e){ownedPortals=['city'];}if(candyWorldUnlocked&&!ownedPortals.includes('candy'))ownedPortals.push('candy');if(!ownedPortals.includes('city'))ownedPortals.unshift('city');if(!ownedPortals.includes(currentWorld))currentWorld='city';coins=Number(localStorage.getItem('city-run-coins')||0);bonusHeart=localStorage.getItem('city-run-bonus-heart')==='1';maxHearts=bonusHeart?7:6;magnetInventory=Math.max(0,Number(localStorage.getItem('city-run-magnets')||0));shieldInventory=Math.max(0,Number(localStorage.getItem('city-run-shields')||0));lightningInventory=Math.max(0,Number(localStorage.getItem('city-run-lightnings')||0));extraLaneInventory=Math.max(0,Number(localStorage.getItem('city-run-extra-lanes')||0));ownedSkins=JSON.parse(localStorage.getItem('city-run-owned-skins')||'["default"]');equippedSkin=localStorage.getItem('city-run-equipped-skin')||'default';try{ownedPets=JSON.parse(localStorage.getItem('city-run-pets')||'[]')||[];}catch(e){ownedPets=[];}if(!Array.isArray(ownedPets))ownedPets=[];equippedPet='';ownedPets=[];try{localStorage.removeItem('city-run-equipped-pet');localStorage.removeItem('city-run-pets');}catch(e){}if(!Array.isArray(ownedSkins))ownedSkins=['default'];if(!ownedSkins.includes('default'))ownedSkins.unshift('default');if(!skins.some(s=>s.id===equippedSkin)||!ownedSkins.includes(equippedSkin))equippedSkin='default';}catch(e){coins=0;ownedSkins=['default'];equippedSkin='default';}
+try{currentWorld='city';candyWorldUnlocked=false;ownedPortals=['city'];localStorage.setItem('city-run-world','city');localStorage.setItem('city-run-candy-unlocked','0');localStorage.setItem('city-run-portals','["city"]');coins=Number(localStorage.getItem('city-run-coins')||0);bonusHeart=localStorage.getItem('city-run-bonus-heart')==='1';maxHearts=bonusHeart?7:6;magnetInventory=Math.max(0,Number(localStorage.getItem('city-run-magnets')||0));shieldInventory=Math.max(0,Number(localStorage.getItem('city-run-shields')||0));lightningInventory=Math.max(0,Number(localStorage.getItem('city-run-lightnings')||0));extraLaneInventory=Math.max(0,Number(localStorage.getItem('city-run-extra-lanes')||0));ownedSkins=JSON.parse(localStorage.getItem('city-run-owned-skins')||'["default"]');equippedSkin=localStorage.getItem('city-run-equipped-skin')||'default';try{ownedPets=JSON.parse(localStorage.getItem('city-run-pets')||'[]')||[];}catch(e){ownedPets=[];}if(!Array.isArray(ownedPets))ownedPets=[];equippedPet='';ownedPets=[];try{localStorage.removeItem('city-run-equipped-pet');localStorage.removeItem('city-run-pets');}catch(e){}if(!Array.isArray(ownedSkins))ownedSkins=['default'];if(!ownedSkins.includes('default'))ownedSkins.unshift('default');if(!skins.some(s=>s.id===equippedSkin)||!ownedSkins.includes(equippedSkin))equippedSkin='default';}catch(e){coins=0;ownedSkins=['default'];equippedSkin='default';}
 function saveShop(){try{localStorage.setItem('city-run-world',currentWorld);localStorage.setItem('city-run-candy-unlocked',candyWorldUnlocked?'1':'0');localStorage.setItem('city-run-portals',JSON.stringify(ownedPortals));localStorage.setItem('city-run-coins',String(coins));localStorage.setItem('city-run-max-hearts','6');localStorage.setItem('city-run-bonus-heart',bonusHeart?'1':'0');localStorage.setItem('city-run-magnets',String(magnetInventory));localStorage.setItem('city-run-shields',String(shieldInventory));localStorage.setItem('city-run-lightnings',String(lightningInventory));localStorage.setItem('city-run-extra-lanes',String(extraLaneInventory));localStorage.setItem('city-run-owned-skins',JSON.stringify(ownedSkins));localStorage.setItem('city-run-equipped-skin',equippedSkin);localStorage.setItem('city-run-pets',JSON.stringify(ownedPets));localStorage.setItem('city-run-equipped-pet',equippedPet);}catch(e){}}
 
 function renderShop(){ $('wallet').textContent=coins; }
@@ -674,13 +674,13 @@ function shopTab(name){
  $('wardrobeSection').style.display=name==='wardrobe'?'block':'none';
  ['itemShop','portalShop'].forEach(id=>$(id).classList.toggle('open',id===(name==='items'?'itemShop':name==='portals'?'portalShop':'')));
  $('wheelShop').style.display=name==='wheel'?'grid':'none';
- ['wardrobeTab','itemsTab','portalsTab','wheelTab'].forEach((id,i)=>$(id).classList.toggle('active',['wardrobe','items','portals','wheel'][i]===name));
+ ['wardrobeTab','wheelTab'].forEach((id,i)=>$(id).classList.toggle('active',['wardrobe','wheel'][i]===name));
  if(name==='wardrobe')renderWardrobe();
  if(name==='portals')refreshWorldButtons();
  if(name==='pets')refreshPets();
  update();
 }
-$('wardrobeTab').onclick=()=>shopTab('wardrobe');$('itemsTab').onclick=()=>shopTab('items');$('portalsTab').onclick=()=>shopTab('portals');$('wheelTab').onclick=()=>shopTab('wheel');
+$('wardrobeTab').onclick=()=>shopTab('wardrobe');$('wheelTab').onclick=()=>shopTab('wheel');
 function refreshPets(){
  document.querySelectorAll('[data-pet]').forEach(b=>{const id=b.dataset.pet,owned=ownedPets.includes(id);b.textContent=equippedPet===id?'НАДЕТ':owned?'НАДЕТЬ':'КУПИТЬ';b.style.background=equippedPet===id?'#475569':owned?'#2563eb':'#16a34a';});
 }
@@ -708,10 +708,9 @@ $('throwElement').onclick=throwElement;
 const startButton=$('start');
 startButton.type='button';
 startButton.addEventListener('click',pressStart);
-const portalPrices={candy:500,real:650,jungle:800,ocean:950,paris:700,tokyo:750,newyork:850,dubai:900,rome:1000};
-const portalNames={city:'Обычный город',candy:'Конфетный мир',real:'Настоящий город',jungle:'Дикие джунгли',ocean:'Подводный мир',paris:'Париж',tokyo:'Токио',newyork:'Нью-Йорк',dubai:'Дубай',rome:'Рим'};
-function refreshWorldButtons(){const s=$('worldStatus');if(s)s.textContent='🌍 Выбран: '+(portalNames[currentWorld]||'Город')+'. Портал выбран — нажми «Старт»!';document.querySelectorAll('[data-portal]').forEach(b=>{const id=b.dataset.portal,own=ownedPortals.includes(id);b.textContent=id===currentWorld?'✓ ВЫБРАН':own?'ВЫБРАТЬ':'КУПИТЬ · '+portalPrices[id]+' 🪙';b.style.background=id===currentWorld?'#16834a':own?'#2563eb':'#16a34a';});}
-document.querySelectorAll('[data-portal]').forEach(b=>b.onclick=()=>{const id=b.dataset.portal;if(!ownedPortals.includes(id)){if(coins<portalPrices[id]){alert('Не хватает '+(portalPrices[id]-coins)+' монет!');return;}coins-=portalPrices[id];ownedPortals.push(id);if(id==='candy')candyWorldUnlocked=true;}currentWorld=id;saveShop();update();refreshWorldButtons();uiSfx();});refreshWorldButtons();
+/* Portal shop removed. */
+/* Portal world labels removed. */
+/* Portal shop controls removed. */
 $('reset').onclick=start;
 $('pause').onclick=()=>{if(!running)return;paused=!paused;$('pause').textContent=paused?'▶ ПРОДОЛЖИТЬ':'Ⅱ ПАУЗА';if(paused){uiSfx();held=0;stopMusic();$('overlayTitle').textContent='ПАУЗА';$('overlayDesc').textContent='Продолжай, когда будешь готов!';$('start').textContent='▶ ПРОДОЛЖИТЬ';$('overlay').style.display='flex'}else{uiSfx();$('overlay').style.display='none';music();loop()}};
 $('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'🔇 Звук ВЫКЛ':'🔊 Звук ВКЛ';if(muted)stopMusic();else if(running&&!paused){audio();music()}};
