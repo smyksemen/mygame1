@@ -96,7 +96,7 @@ canvas{image-rendering:auto}
 .speed-control input{cursor:pointer;accent-color:#22c55e}
 .shop-panel{box-shadow:0 10px 28px #10213b28;border-color:#54749c}
 /* Простая версия: только основной забег */
-.speed-control,.power-actions,#worldStatus{display:none!important}
+.power-actions,#worldStatus{display:none!important}
 .store-card,.skin-card,.item-picker{box-shadow:inset 0 1px #ffffff12,0 4px 12px #07142630}
 .store-card{border-color:#5a789b}
 .store-card button{background:linear-gradient(135deg,#3b5c83,#263d5d)}
@@ -202,7 +202,7 @@ button.primary{background:linear-gradient(135deg,#69dc8b,#24ae68)!important;box-
     </div>
     <button id="shopClose" style="background:#475569">ЗАКРЫТЬ</button>
   </section>
-  <div class="speed-control" style="background:#202d48;padding:10px 14px;border-radius:12px;text-align:center;color:#fff;font-weight:900">⚡ СКОРОСТЬ: <strong id="speedValue">1×</strong> · АВТО</div>
+  <div class="speed-control" style="background:#202d48;padding:10px 14px;border-radius:12px;text-align:center;color:#fff;font-weight:900">⚡ СКОРОСТЬ: <strong id="speedValue">1×</strong><div style="display:flex;align-items:center;gap:10px;margin-top:8px"><span>1</span><input id="speedRange" type="range" min="1" max="5" step="1" value="1" aria-label="Скорость игры от 1 до 5" style="flex:1;accent-color:#ffd34d"><span>5</span></div><div style="font-size:12px;margin-top:4px">Выбери скорость от 1 до 5</div></div>
   <div class="stage">
     <canvas id="game" width="600" height="700" aria-label="Игровое поле"></canvas>
     <div class="overlay" id="overlay">
@@ -226,7 +226,7 @@ button.primary{background:linear-gradient(135deg,#69dc8b,#24ae68)!important;box-
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
 let audioContext=null,muted=false,musicTimer=null;
 let maxHearts=6,bonusHeart=false,magnetInventory=0,shieldInventory=0,lightningInventory=0,extraLaneInventory=0,extraLaneTimer=0;
-let x=1,target=1,playerLane=1,jump=0,vy=0,duck=0,items=[],score=0,coins=0,best=0,hearts=6,frame=0,tick=0,running=false,paused=false,held=0,raf=0,speedMultiplier=1,nextSignScore=180,nextCoinBatchScore=200,nextObstacleBatchScore=50,coinSpawnQueue=0,obstacleSpawnQueue=0,obstacleSpawnTick=0;
+let x=1,target=1,playerLane=1,jump=0,vy=0,duck=0,items=[],score=0,coins=0,best=0,hearts=6,frame=0,tick=0,running=false,paused=false,held=0,raf=0,speedMultiplier=1,selectedSpeed=1,nextSignScore=180,nextCoinBatchScore=200,nextObstacleBatchScore=50,coinSpawnQueue=0,obstacleSpawnQueue=0,obstacleSpawnTick=0;
 let snowball=null,nextSnowballScore=Infinity;
 let elementCooldown=0,elementProjectile=null,nextRoadDisappearScore=100,roadGoneTimer=0,boss=null,bossShot=null,nextBossScore=500,bossMessageTimer=0,rainbowTimer=0;
 let currentWorld='city',candyWorldUnlocked=false,ownedPortals=['city'];
@@ -557,7 +557,7 @@ function draw(){
  drawRobot(ctx,px,py,1.12,skin,frame/5+jump*.08,duck>0);ctx.globalAlpha=1;
  
 }
-function update(){ $('score').textContent=Math.floor(score);$('coins').textContent=coins;$('best').textContent=best;$('wallet').textContent=coins;$('hearts').textContent='❤️'.repeat(hearts)+'🖤'.repeat(maxHearts-hearts);$('speedValue').textContent=Math.round(speedMultiplier)+'×';$('useMagnet').textContent='🧲 Магнит ×'+magnetInventory;$('useShield').textContent='🛡️ Щит ×'+shieldInventory;$('useLightning').textContent='⚡ Запас ×'+lightningInventory;$('useExtraLane').textContent='🛣️ Дорожка ×'+extraLaneInventory+ (extraLaneTimer>0?' · '+Math.ceil(extraLaneTimer/60)+'с':'');$('useExtraLane').disabled=!running||paused||extraLaneInventory<1||extraLaneTimer>0;$('useMagnet').disabled=!running||paused||magnetInventory<1;$('useShield').disabled=!running||paused||shieldInventory<1;$('useLightning').disabled=!running||paused||lightningInventory<1;const element=$('throwElement'),elementKind=activeElementSet();element.style.display=elementKind?'block':'none';element.textContent=({fire:'🔥 КИНУТЬ ОГОНЬ',ice:'❄️ КИНУТЬ ЛЁД',sparkle:'✨ КИНУТЬ БЛЁСТКИ',water:'💧 КИНУТЬ ВОДУ',stone:'🪨 КИНУТЬ КАМНИ'})[elementKind];element.disabled=!running||paused||!elementKind||elementCooldown>0;element.textContent+=(elementCooldown>0?' · '+Math.ceil(elementCooldown/60)+'с':''); }
+function update(){ $('speedRange').value=selectedSpeed;$('speedValue').textContent=selectedSpeed+'×';$('score').textContent=Math.floor(score);$('coins').textContent=coins;$('best').textContent=best;$('wallet').textContent=coins;$('hearts').textContent='❤️'.repeat(hearts)+'🖤'.repeat(maxHearts-hearts);$('speedValue').textContent=Math.round(speedMultiplier)+'×';$('useMagnet').textContent='🧲 Магнит ×'+magnetInventory;$('useShield').textContent='🛡️ Щит ×'+shieldInventory;$('useLightning').textContent='⚡ Запас ×'+lightningInventory;$('useExtraLane').textContent='🛣️ Дорожка ×'+extraLaneInventory+ (extraLaneTimer>0?' · '+Math.ceil(extraLaneTimer/60)+'с':'');$('useExtraLane').disabled=!running||paused||extraLaneInventory<1||extraLaneTimer>0;$('useMagnet').disabled=!running||paused||magnetInventory<1;$('useShield').disabled=!running||paused||shieldInventory<1;$('useLightning').disabled=!running||paused||lightningInventory<1;const element=$('throwElement'),elementKind=activeElementSet();element.style.display=elementKind?'block':'none';element.textContent=({fire:'🔥 КИНУТЬ ОГОНЬ',ice:'❄️ КИНУТЬ ЛЁД',sparkle:'✨ КИНУТЬ БЛЁСТКИ',water:'💧 КИНУТЬ ВОДУ',stone:'🪨 КИНУТЬ КАМНИ'})[elementKind];element.disabled=!running||paused||!elementKind||elementCooldown>0;element.textContent+=(elementCooldown>0?' · '+Math.ceil(elementCooldown/60)+'с':''); }
 function spawn(type){
  const closedSet=[closedLane,...(closedLane2>=0?[closedLane2]:[])];
  const openLanes=[0,1,2,...(extraLaneTimer>0?[3]:[])].filter(lane=>rightLanePhase!=='closed'||!closedSet.includes(lane));
@@ -579,7 +579,7 @@ function finish(){
 function loop(){
  if(!running||paused)return;
  if(falling){if(Math.abs(x-target)>.06){x+=(target-x)*.22;}else{fallY+=9;}frame+=speedMultiplier;draw();if(fallY>=190){falling=false;fallY=0;hearts--;heartLostSfx();if(hearts<=0){hearts=0;finish();return;}const safeLane=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);playerLane=safeLane??1;x=playerLane;target=playerLane;items=items.filter(it=>it.lane!==playerLane||it.y<470||it.y>650);update();}raf=requestAnimationFrame(loop);return;}
- speedMultiplier=Math.min(5,1+Math.floor(score/50));frame+=speedMultiplier;tick+=1;if(dragonCollectTimer>0)dragonCollectTimer--;if(elementCooldown>0)elementCooldown--;if(elementProjectile){elementProjectile.y-=12;if(boss&&Math.abs(elementProjectile.lane-(boss.fromLane+(boss.toLane-boss.fromLane)*Math.min(1,boss.moveTick/35)))<0.5&&elementProjectile.y<245&&elementProjectile.y>115){boss.hp--;elementProjectile=null;beep(880,.1,'triangle',.05);if(boss.hp<=0){boss=null;bossShot=null;coins+=100;saveShop();bossMessageTimer=180;powerupSfx();update();}}if(elementProjectile){for(let j=items.length-1;j>=0;j--){const targetItem=items[j];if(targetItem.type==='obstacle'&&targetItem.lane===elementProjectile.lane&&Math.abs(targetItem.y-elementProjectile.y)<28){items.splice(j,1);elementProjectile=null;powerupSfx();break;}}if(elementProjectile&&elementProjectile.y< -30)elementProjectile=null;}}if(extraLaneTimer>0){extraLaneTimer--;if(extraLaneTimer<=0){extraLaneTimer=0;if(playerLane===3){playerLane=2;x=2;target=2;}items=items.filter(it=>it.lane!==3);update();}}roadGoneTimer=0;nextRoadDisappearScore=Infinity;
+ speedMultiplier=selectedSpeed;frame+=speedMultiplier;tick+=1;if(dragonCollectTimer>0)dragonCollectTimer--;if(elementCooldown>0)elementCooldown--;if(elementProjectile){elementProjectile.y-=12;if(boss&&Math.abs(elementProjectile.lane-(boss.fromLane+(boss.toLane-boss.fromLane)*Math.min(1,boss.moveTick/35)))<0.5&&elementProjectile.y<245&&elementProjectile.y>115){boss.hp--;elementProjectile=null;beep(880,.1,'triangle',.05);if(boss.hp<=0){boss=null;bossShot=null;coins+=100;saveShop();bossMessageTimer=180;powerupSfx();update();}}if(elementProjectile){for(let j=items.length-1;j>=0;j--){const targetItem=items[j];if(targetItem.type==='obstacle'&&targetItem.lane===elementProjectile.lane&&Math.abs(targetItem.y-elementProjectile.y)<28){items.splice(j,1);elementProjectile=null;powerupSfx();break;}}if(elementProjectile&&elementProjectile.y< -30)elementProjectile=null;}}if(extraLaneTimer>0){extraLaneTimer--;if(extraLaneTimer<=0){extraLaneTimer=0;if(playerLane===3){playerLane=2;x=2;target=2;}items=items.filter(it=>it.lane!==3);update();}}roadGoneTimer=0;nextRoadDisappearScore=Infinity;
  if(bossMessageTimer>0)bossMessageTimer--;
  nextSnowballScore=Infinity;
  if(snowball){snowball.lane+=(playerLane-snowball.lane)*.012;snowball.y+=4.2*speedMultiplier;snowball.spin+=.16*speedMultiplier;if(snowball.y>500&&snowball.y<570&&Math.abs(snowball.lane-x)<.48&&jump<30){if(shieldCharges>0){shieldCharges=0;shieldSfx();}else{hearts--;heartLostSfx();update();if(hearts<=0){hearts=0;finish();return;}}snowball=null;}else if(snowball&&snowball.y>760)snowball=null;}
@@ -725,6 +725,7 @@ document.querySelectorAll('.category').forEach(b=>b.addEventListener('click',()=
 $('itemRange').addEventListener('input',e=>{wardrobeIndex=Number(e.target.value);renderWardrobe();});
 $('itemPrev').onclick=()=>changeWardrobeItem(-1);$('itemNext').onclick=()=>changeWardrobeItem(1);$('itemAction').onclick=activateWardrobeItem;
 $('wardrobeRobot').addEventListener('pointerdown',e=>{const rect=e.currentTarget.getBoundingClientRect(),px=(e.clientX-rect.left)/rect.width*260,py=(e.clientY-rect.top)/rect.height*300;if(py<125)selectWardrobeCategory('hat');else if(py<190)selectWardrobeCategory('top');else if(py<240)selectWardrobeCategory('pants');else selectWardrobeCategory('shoes');});
+$('speedRange').addEventListener('input',e=>{selectedSpeed=Number(e.target.value);speedMultiplier=selectedSpeed;$('speedValue').textContent=selectedSpeed+'×';});
 renderWardrobe();update();requestAnimationFrame(animateWardrobePreview);
 })();
 </script>
