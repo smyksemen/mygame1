@@ -156,6 +156,7 @@ button.primary{background:linear-gradient(135deg,#69dc8b,#24ae68)!important;box-
 #spinWheel{background:linear-gradient(135deg,#ffda65,#ff9c38)!important;color:#74451a}
 #shopClose{background:linear-gradient(135deg,#ff91bc,#e65d9c)!important}
 @media(max-width:390px){.top{border-radius:17px}.stats .stat{border-radius:15px}.stage{border-radius:18px}}
+  #itemsTab,#portalsTab,#itemShop,#portalShop{display:none!important}
 </style>
 </head>
 <body>
@@ -589,7 +590,7 @@ function loop(){
   if(bossShot){bossShot.y+=7;if(bossShot.y>=510&&bossShot.lane===playerLane&&jump<28&&!falling){if(shieldCharges>0){shieldCharges=0;shieldSfx();}else{hearts--;heartLostSfx();update();if(hearts<=0){hearts=0;finish();return;}}bossShot=null;}else if(bossShot.y>730)bossShot=null;}
   if(boss.timer<=0){boss=null;bossShot=null;petProjectile=null;nextBossScore+=500;alertSfx();}
  }
- if(score>=nextPowerupScore){spawnPowerup();nextPowerupScore=Infinity;}
+ nextPowerupScore=Infinity;
  
  nextHeartScore=Infinity;
  if(magnetTimer>0)magnetTimer--;if(rainbowTimer>0)rainbowTimer--;
@@ -597,7 +598,7 @@ function loop(){
  if(!boss&&rightLanePhase!=='none'){rightLaneTimer--;if(rightLaneTimer<=0){if(rightLanePhase==='warning'){rightLanePhase='solid';rightLaneTimer=45;alertSfx();}else if(rightLanePhase==='solid'){rightLanePhase='closed';rightLaneTimer=300;items=items.filter(it=>it.lane!==closedLane&&it.lane!==closedLane2);if(playerLane===closedLane||playerLane===closedLane2){const safeLane=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);playerLane=safeLane;x=safeLane;target=safeLane;}}else{rightLanePhase='none';rightLaneTimer=0;laneClosureCooldown=1800;}}}
  while(score>=nextCoinBatchScore){coinSpawnQueue+=125;nextCoinBatchScore+=100;}
  if(++obstacleSpawnTick>=55){obstacleSpawnTick=0;spawn('obstacle');}
- if(tick>0&&tick%600===0)spawn('portal');
+ /* Portal spawning removed. */
  if(tick>=42&&coinSpawnQueue>0){tick-=42;spawn('coin');coinSpawnQueue--;}
  nextSignScore=Infinity;
  if(held){let next=Math.max(0,Math.min(extraLaneTimer>0?3:2,target+held*.035));if(rightLanePhase==='closed'&&(Math.round(next)===closedLane||Math.round(next)===closedLane2))next=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);target=next;}
