@@ -170,7 +170,7 @@ button.primary{background:linear-gradient(135deg,#69dc8b,#24ae68)!important;box-
   <button id="shopToggle" style="background:#8b5cf6">🎭 МАГАЗИН КОСТЮМОВ</button>
 <section class="shop-panel open" id="shopPanel">
     <div class="shop-head"><strong>🛍️ МАГАЗИН</strong><strong>🪙 <span id="wallet">0</span></strong></div>
-    <div class="shop-tabs" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:7px"><button id="wardrobeTab" class="active">👕 ОДЕЖДА</button><button id="wheelTab" style="background:#f59e0b;color:#172033;font-weight:900;grid-column:1/-1">🎡 КОЛЕСО УДАЧИ — НАЖМИ СЮДА</button></div>
+    <div class="shop-tabs"><button id="wardrobeTab" class="active">👕 ОДЕЖДА</button></div>
     <div class="lane-feature"><div class="lane-icon">🛣️</div><div class="lane-info"><strong>Новая дорожка — 60 секунд</strong><div style="font-size:12px;opacity:.85">Четвёртая полоса с монетами и препятствиями · 200 монет</div></div><button data-buy="lane">КУПИТЬ</button></div>
     <div id="wardrobeSection">
     <div class="wardrobe">
@@ -179,7 +179,6 @@ button.primary{background:linear-gradient(135deg,#69dc8b,#24ae68)!important;box-
     </div>
     </div>
     
-    <div id="wheelShop" style="display:none;background:#243958;border-radius:12px;padding:18px;text-align:center;gap:10px"><strong style="font-size:22px">🎡 КОЛЕСО УДАЧИ</strong><svg id="wheelVisual" viewBox="0 0 320 270" role="img" aria-label="Колесо обозрения"><g stroke="#9ca3af" stroke-width="11" stroke-linecap="round" fill="none"><path d="M160 145 L105 258 M160 145 L215 258"/><path d="M105 258 H215" stroke-width="8"/></g><g id="wheelRotor"><circle cx="160" cy="145" r="103" fill="#1e293b" stroke="#fbbf24" stroke-width="9"/><circle cx="160" cy="145" r="12" fill="#f8fafc" stroke="#fbbf24" stroke-width="5"/><g stroke="#e2e8f0" stroke-width="5"><path d="M160 42V248 M57 145H263 M87 72L233 218 M233 72L87 218 M120 50L200 240 M250 105L70 185 M200 50L120 240 M70 105L250 185"/></g><g fill="#38bdf8" stroke="#fff" stroke-width="2"><circle cx="160" cy="42" r="12"/><circle cx="233" cy="72" r="12"/><circle cx="263" cy="145" r="12"/><circle cx="233" cy="218" r="12"/><circle cx="160" cy="248" r="12"/><circle cx="87" cy="218" r="12"/><circle cx="57" cy="145" r="12"/><circle cx="87" cy="72" r="12"/></g></g></svg><p style="margin:6px 0 12px">Заплати 50 монет и смотри, как колесо крутится! Можно пропустить ожидание.</p><button id="spinWheel" class="primary">КРУТИТЬ · 50 🪙</button><button id="skipWheel">ПРОПУСТИТЬ — ПОЛУЧИТЬ ПРИЗ</button><strong id="wheelResult">Удачи! 🍀</strong></div>
 
 
     <button id="shopClose" style="background:#475569">ЗАКРЫТЬ</button>
@@ -657,33 +656,22 @@ document.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',()
 function shopTab(name){
  $('wardrobeSection').style.display=name==='wardrobe'?'block':'none';
  ['itemShop','portalShop'].forEach(id=>$(id).classList.toggle('open',id===(name==='items'?'itemShop':name==='portals'?'portalShop':'')));
- $('wheelShop').style.display=name==='wheel'?'grid':'none';
- ['wardrobeTab','wheelTab'].forEach((id,i)=>$(id).classList.toggle('active',['wardrobe','wheel'][i]===name));
+  $('wardrobeTab').classList.toggle('active',name==='wardrobe');
  if(name==='wardrobe')renderWardrobe();
  if(name==='portals')refreshWorldButtons();
  if(name==='pets')refreshPets();
  update();
 }
-$('wardrobeTab').onclick=()=>shopTab('wardrobe');$('wheelTab').onclick=()=>shopTab('wheel');
+$('wardrobeTab').onclick=()=>shopTab('wardrobe');
 function refreshPets(){
  document.querySelectorAll('[data-pet]').forEach(b=>{const id=b.dataset.pet,owned=ownedPets.includes(id);b.textContent=equippedPet===id?'НАДЕТ':owned?'НАДЕТЬ':'КУПИТЬ';b.style.background=equippedPet===id?'#475569':owned?'#2563eb':'#16a34a';});
 }
 document.querySelectorAll('[data-pet]').forEach(b=>b.addEventListener('click',()=>{
  const id=b.dataset.pet,price=Number(b.dataset.price);
  if(ownedPets.includes(id)){equippedPet=equippedPet===id?'':id;saveShop();refreshPets();draw();return;}
- if(coins<price){$('wheelResult').textContent='Не хватает монет!';return;}
+ if(coins<price){$('itemStatus').textContent='Не хватает монет!';return;}
  coins-=price;ownedPets.push(id);equippedPet=id;saveShop();refreshPets();update();draw();
 }));
-let wheelBusy=false,wheelTimer=null;
-function finishWheel(){if(!wheelBusy)return;wheelBusy=false;clearTimeout(wheelTimer);const visual=$('wheelVisual');visual.classList.remove('spinning');visual.style.transform='';$('spinWheel').disabled=false;$('skipWheel').style.display='none';const prize=wheelPrize;prize.run();saveShop();update();$('wheelResult').textContent=prize.name==='Ничего'?'😅 Увы, ничего не выиграли!':'🎉 Выпало: '+prize.name+'!';}
-let wheelPrize=null;
-$('spinWheel').onclick=()=>{
- if(wheelBusy)return;
- if(coins<50){$('wheelResult').textContent='Не хватает 50 монет!';return;}
- coins-=50;const prizes=[{name:'Ничего',run:()=>{}},{name:'+100 монет',run:()=>coins+=100},{name:'+50 монет',run:()=>coins+=50},{name:'❤️ Дополнительное сердце',run:()=>{if(hearts<maxHearts)hearts++;else bonusHeart=true;}},{name:'🧲 Магнит ×1',run:()=>magnetInventory++},{name:'🛡️ Щит ×1',run:()=>shieldInventory++},{name:'⚡ Запасной заряд ×1',run:()=>lightningInventory++},{name:'🛣️ Дополнительная дорожка ×1',run:()=>extraLaneInventory++},{name:'+200 монет',run:()=>coins+=200}];
- wheelPrize=prizes[Math.floor(Math.random()*prizes.length)];wheelBusy=true;$('spinWheel').disabled=true;$('wheelResult').textContent='🎡 Колесо вращается...';$('skipWheel').style.display='inline-block';const visual=$('wheelVisual');visual.classList.remove('spinning');visual.style.transform='rotate(0deg)';void visual.offsetWidth;visual.classList.add('spinning');update();wheelTimer=setTimeout(finishWheel,5300);
-};
-$('skipWheel').onclick=finishWheel;
 $('useMagnet').onclick=()=>{if(!running||paused||magnetInventory<1)return;magnetInventory--;magnetTimer=600;saveShop();powerupSfx();update();};
 $('useShield').onclick=()=>{if(!running||paused||shieldInventory<1)return;shieldInventory--;shieldCharges=1;saveShop();shieldSfx();update();};
 $('useExtraLane').onclick=()=>{if(!running||paused||extraLaneInventory<1||extraLaneTimer>0)return;extraLaneInventory--;extraLaneTimer=3600;saveShop();powerupSfx();update();};
