@@ -508,11 +508,11 @@ function draw(){
  for(const it of items){
   const px=193+it.lane*106,py=it.type==='sign'?it.y+Math.sin(frame/8+it.lane)*11:it.y;
   if(it.type==='sign'){
-   ctx.strokeStyle='#c9d7e8';ctx.lineWidth=3;
-   ctx.beginPath();ctx.moveTo(px-17,py-22);ctx.lineTo(px-17,py-14);ctx.moveTo(px+17,py-22);ctx.lineTo(px+17,py-14);ctx.stroke();
-   ctx.fillStyle='#202a3b';ctx.fillRect(px-31,py-16,62,42);
-   ctx.strokeStyle='#f7e6a1';ctx.lineWidth=3;ctx.strokeRect(px-31,py-16,62,42);
-   ctx.fillStyle='#fff';ctx.font='bold 31px sans-serif';ctx.textAlign='center';ctx.fillText(candy?'🍭':'↓',px,py+15);
+   ctx.save();ctx.shadowColor='#7c65c9';ctx.shadowBlur=16;
+   const block=ctx.createLinearGradient(px-34,py-28,px+34,py+25);block.addColorStop(0,'#c9b5ff');block.addColorStop(1,'#8b72df');
+   ctx.fillStyle=block;ctx.fillRect(px-32,py-25,64,50);ctx.shadowBlur=0;
+   ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.strokeRect(px-32,py-25,64,50);
+   ctx.fillStyle='#fff';ctx.font='bold 37px sans-serif';ctx.textAlign='center';ctx.fillText('↓',px,py+13);ctx.restore();
   }else if(it.type==='heart'){
    ctx.save();ctx.shadowBlur=18;ctx.shadowColor='#fb4f83';ctx.fillStyle='#fb4f83';ctx.beginPath();ctx.arc(px,py,20,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#fff';ctx.font='bold 27px sans-serif';ctx.textAlign='center';ctx.fillText('❤',px,py+9);ctx.restore();
   }else if(it.type==='portal'){
@@ -583,7 +583,7 @@ function loop(){
  if(++obstacleSpawnTick>=55){obstacleSpawnTick=0;spawn('obstacle');}
  /* Portal spawning removed. */
  if(tick>=42&&coinSpawnQueue>0){tick-=42;spawn('coin');coinSpawnQueue--;}
- nextSignScore=Infinity;
+ if(score>=nextSignScore){spawn('sign');nextSignScore+=260;}
  if(held){let next=Math.max(0,Math.min(extraLaneTimer>0?3:2,target+held*.035));if(rightLanePhase==='closed'&&(Math.round(next)===closedLane||Math.round(next)===closedLane2))next=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);target=next;}
  if(rightLanePhase==='closed'&&(playerLane===closedLane||playerLane===closedLane2)){const safeLane=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);playerLane=safeLane;target=safeLane;}
  x+=(target-x)*.52;
@@ -611,7 +611,7 @@ function loop(){
  ctx.save();ctx.font='bold 17px system-ui';ctx.textAlign='left';if(magnetTimer>0){ctx.fillStyle='#5ee7ff';ctx.fillText('🧲 МАГНИТ '+Math.ceil(magnetTimer/60)+'с',155,32);}if(shieldCharges>0){ctx.fillStyle='#7df0b1';ctx.fillText('🛡️ ЩИТ',155,magnetTimer>0?57:32);}if(rainbowTimer>0){ctx.fillStyle='#f0abfc';ctx.fillText('🌈 УСКОРЕНИЕ '+Math.ceil(rainbowTimer/60)+'с',155,magnetTimer>0?82:shieldCharges>0?57:32);}ctx.restore();update();raf=requestAnimationFrame(loop);
 }
 function start(){
- cancelAnimationFrame(raf);audio();hearts=maxHearts;x=1;target=1;playerLane=1;extraLaneTimer=0;jump=0;vy=0;duck=0;falling=false;fallY=0;magnetTimer=0;shieldCharges=0;elementCooldown=0;elementProjectile=null;bossShot=null;rainbowTimer=0;nextPowerupScore=Infinity;nextHeartScore=Infinity;items=[];snowball=null;nextSnowballScore=Infinity;score=0;nextRoadDisappearScore=Infinity;roadGoneTimer=0;boss=null;nextBossScore=Infinity;bossMessageTimer=0;frame=0;tick=0;nextSignScore=Infinity;nextCoinBatchScore=200;coinSpawnQueue=12;obstacleSpawnTick=0;dragonCollectTimer=0;spawn('obstacle');nextMilestone=100;nextLaneClosure=Infinity;rightLanePhase='none';rightLaneTimer=0;closedLane=2;closedLane2=-1;lastClosedLane=-1;laneClosureCooldown=0;running=true;paused=false;held=0;
+ cancelAnimationFrame(raf);audio();hearts=maxHearts;x=1;target=1;playerLane=1;extraLaneTimer=0;jump=0;vy=0;duck=0;falling=false;fallY=0;magnetTimer=0;shieldCharges=0;elementCooldown=0;elementProjectile=null;bossShot=null;rainbowTimer=0;nextPowerupScore=Infinity;nextHeartScore=Infinity;items=[];snowball=null;nextSnowballScore=Infinity;score=0;nextRoadDisappearScore=Infinity;roadGoneTimer=0;boss=null;nextBossScore=Infinity;bossMessageTimer=0;frame=0;tick=0;nextSignScore=180;nextCoinBatchScore=200;coinSpawnQueue=12;obstacleSpawnTick=0;dragonCollectTimer=0;spawn('obstacle');nextMilestone=100;nextLaneClosure=Infinity;rightLanePhase='none';rightLaneTimer=0;closedLane=2;closedLane2=-1;lastClosedLane=-1;laneClosureCooldown=0;running=true;paused=false;held=0;
  $('overlay').style.display='none';$('pause').textContent='Ⅱ ПАУЗА';startSfx();music();draw();update();loop();
 }
 function move(d){
