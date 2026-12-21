@@ -207,7 +207,7 @@ button.primary{background:linear-gradient(135deg,#69dc8b,#24ae68)!important;box-
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
 let audioContext=null,muted=false,musicTimer=null;
 let maxHearts=6,bonusHeart=false,magnetInventory=0,shieldInventory=0,lightningInventory=0,extraLaneInventory=0,extraLaneTimer=0;
-let x=1,target=1,playerLane=1,jump=0,vy=0,duck=0,items=[],score=0,coins=0,best=0,hearts=6,frame=0,tick=0,running=false,paused=false,held=0,raf=0,speedMultiplier=1,selectedSpeed=1,nextSignScore=10,nextCoinBatchScore=200,nextObstacleBatchScore=50,coinSpawnQueue=0,obstacleSpawnQueue=0,obstacleSpawnTick=0;
+let x=1,target=1,playerLane=1,jump=0,vy=0,duck=0,items=[],score=0,coins=0,best=0,hearts=6,frame=0,tick=0,running=false,paused=false,held=0,raf=0,speedMultiplier=1,selectedSpeed=1,nextSignScore=10,nextCoinBatchScore=200,nextObstacleBatchScore=50,coinSpawnQueue=0,obstacleSpawnQueue=0,obstacleSpawnTick=0,rowSpawnTick=0;
 let snowball=null,nextSnowballScore=Infinity;
 let elementCooldown=0,elementProjectile=null,nextRoadDisappearScore=100,roadGoneTimer=0,boss=null,bossShot=null,nextBossScore=500,bossMessageTimer=0,rainbowTimer=0;
 let currentWorld='city',candyWorldUnlocked=false,ownedPortals=['city'];
@@ -581,6 +581,7 @@ function loop(){
  if(!boss&&rightLanePhase!=='none'){rightLaneTimer--;if(rightLaneTimer<=0){if(rightLanePhase==='warning'){rightLanePhase='solid';rightLaneTimer=45;alertSfx();}else if(rightLanePhase==='solid'){rightLanePhase='closed';rightLaneTimer=300;items=items.filter(it=>it.lane!==closedLane&&it.lane!==closedLane2);if(playerLane===closedLane||playerLane===closedLane2){const safeLane=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);playerLane=safeLane;x=safeLane;target=safeLane;}}else{rightLanePhase='none';rightLaneTimer=0;laneClosureCooldown=1800;}}}
  while(score>=nextCoinBatchScore){coinSpawnQueue+=125;nextCoinBatchScore+=100;}
  if(++obstacleSpawnTick>=55){obstacleSpawnTick=0;spawn('obstacle');}
+  if(++rowSpawnTick>=360){rowSpawnTick=0;spawnRow();}
  /* Portal spawning removed. */
  if(tick>=42&&coinSpawnQueue>0){tick-=42;spawn('coin');coinSpawnQueue--;}
  if(score>=nextSignScore){spawn('sign');nextSignScore+=70;}
