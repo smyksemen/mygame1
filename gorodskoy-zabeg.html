@@ -183,7 +183,7 @@ button.primary{background:linear-gradient(135deg,#69dc8b,#24ae68)!important;box-
 
     <button id="shopClose" style="background:#475569">ЗАКРЫТЬ</button>
   </section>
-  <div class="speed-control" style="background:#202d48;padding:10px 14px;border-radius:12px;text-align:center;color:#fff;font-weight:900">⚡ СКОРОСТЬ: <strong id="speedValue">1×</strong><div style="display:flex;align-items:center;gap:10px;margin-top:8px"><span>1</span><input id="speedRange" type="range" min="1" max="5" step="0.5" value="1" aria-label="Скорость игры от 1 до 5" style="flex:1;accent-color:#ffd34d"><span>5</span></div><div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:7px"><button id="autoSpeedButton" type="button" style="padding:7px 14px;background:#16a34a;color:#fff;border-radius:9px;font-weight:900">АВТО: ВЫКЛ</button></div><div id="speedHint" style="font-size:12px;margin-top:4px">Выбери скорость вручную или включи авто</div></div>
+  <div class="speed-control" style="background:#202d48;padding:10px 14px;border-radius:12px;text-align:center;color:#fff;font-weight:900">⚡ СКОРОСТЬ: <strong id="speedValue">1×</strong><div style="display:flex;align-items:center;gap:10px;margin-top:8px"><span>1</span><input id="speedRange" type="range" min="1" max="5" step="0.5" value="1" aria-label="Скорость игры от 1 до 5" style="flex:1;accent-color:#ffd34d"><span>5</span></div><div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:7px"><button id="autoSpeedButton" type="button" aria-pressed="false" style="padding:10px 18px;min-height:42px;background:#16a34a;color:#fff;border-radius:9px;font-weight:900;touch-action:manipulation;position:relative;z-index:5">АВТО: ВЫКЛ</button></div><div id="speedHint" style="font-size:12px;margin-top:4px">Выбери скорость вручную или включи авто</div></div>
   <div class="stage">
     <canvas id="game" width="600" height="700" aria-label="Игровое поле"></canvas>
     <div class="overlay" id="overlay">
@@ -699,7 +699,7 @@ $('shopClose').onclick=()=>$('shopPanel').classList.remove('open');
  $('costumeAssortment').addEventListener('click',e=>{const b=e.target.closest('[data-costume]');if(b)chooseCostume(b.dataset.costume);});
  $('chooseCostume').onclick=()=>{$('shopPanel').classList.add('open');shopTab('wardrobe');renderWardrobe();};
 $('speedRange').addEventListener('input',e=>{if(autoSpeedMode)return;selectedSpeed=Number(e.target.value);speedMultiplier=selectedSpeed;update();});
-$('autoSpeedButton').addEventListener('click',()=>{autoSpeedMode=!autoSpeedMode;autoSpeed=2;autoSpeedTick=0;speedMultiplier=autoSpeedMode?autoSpeed:selectedSpeed;update();});
+$('autoSpeedButton').onclick=(e)=>{e.preventDefault();e.stopPropagation();autoSpeedMode=!autoSpeedMode;if(autoSpeedMode){autoSpeed=2;autoSpeedTick=0;speedMultiplier=2;}else{speedMultiplier=selectedSpeed;}update();$('speedValue').textContent=Number(speedMultiplier.toFixed(1))+'×';};
 renderWardrobe();update();
 // Remove any obsolete reset-progress button left by an older shop layout.
 document.querySelectorAll('#resetProgress,button').forEach(el=>{if(el.id==='resetProgress'||/сбросить\s+(все\s+)?монет/i.test(el.textContent||''))el.remove();});
