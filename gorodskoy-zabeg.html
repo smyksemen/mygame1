@@ -292,7 +292,7 @@ function renderShop(){ $('wallet').textContent=coins; }
 
 let rightLanePhase='none',rightLaneTimer=0,closedLane=2,closedLane2=-1,lastClosedLane=-1,laneClosureCooldown=0,lastLaneSfxTime=0,nextMilestone=150,nextLaneClosure=100,falling=false,fallY=0,magnetTimer=0,shieldCharges=0,nextPowerupScore=120,nextHeartScore=300;
 function saveProgress(){try{savedRun={countryTourIndex,world:currentWorld};localStorage.setItem('city-run-progress-v1',JSON.stringify(savedRun));}catch(e){}}
-try{best=Number(localStorage.getItem('city-run-best')||0);if(localStorage.getItem('city-run-reset-v1')!=='done'){coins=0;best=0;localStorage.setItem('city-run-coins','0');localStorage.setItem('city-run-best','0');localStorage.setItem('city-run-reset-v1','done');}}catch(e){coins=0;best=0;}
+best=0;try{if(localStorage.getItem('city-run-reset-v1')!=='done'){coins=0;localStorage.setItem('city-run-coins','0');localStorage.setItem('city-run-reset-v1','done');}}catch(e){coins=0;}
 $('best').textContent=best;
 function audio(){try{if(!audioContext)audioContext=new(window.AudioContext||window.webkitAudioContext)();if(audioContext.state==='suspended')audioContext.resume()}catch(e){}}
 function beep(f,d=.13,type='sine',vol=.05){if(muted||!audioContext)return;try{const o=audioContext.createOscillator(),g=audioContext.createGain();o.type=type;o.frequency.value=f;g.gain.value=vol;o.connect(g);g.connect(audioContext.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+d);o.stop(audioContext.currentTime+d)}catch(e){}}
@@ -595,7 +595,7 @@ function spawnRow(){
 }
 function finish(){
  running=false;held=0;stopMusic();saveProgress();beep(110,.4,'sawtooth',.1);setTimeout(()=>beep(220,.35),300);
- best=Math.max(best,Math.floor(score));try{localStorage.setItem('city-run-best',best)}catch(e){}bonusHeart=false;maxHearts=6;hearts=Math.min(hearts,6);saveShop();update();
+ best=0;bonusHeart=false;maxHearts=6;hearts=Math.min(hearts,6);saveShop();update();
  $('overlayTitle').textContent='ИГРА ОКОНЧЕНА';$('overlayDesc').textContent='Очки: '+Math.floor(score);
  $('start').textContent='↻ ЕЩЁ РАЗ';$('overlay').style.display='flex';
 }
