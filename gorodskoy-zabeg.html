@@ -493,14 +493,44 @@ function draw(){
  // Ночное небо и луна
  ctx.fillStyle=ocean?'#e0fbff':jungle?'#fff1a8':'#e8f2ff';ctx.beginPath();ctx.arc(535,62,25,0,Math.PI*2);ctx.fill();ctx.fillStyle=palette.sky;ctx.beginPath();ctx.arc(546,52,23,0,Math.PI*2);ctx.fill();
  for(let s=0;s<34;s++){const sx=(s*97+31)%600,sy=(s*53+17)%260;ctx.globalAlpha=.35+.45*Math.sin(frame/35+s);ctx.fillStyle=jungle?'#e4f5a5':ocean?'#d9fbff':'#d9eaff';ctx.fillRect(sx,sy,2,2); }ctx.globalAlpha=1;
+ // Каждая тема получает собственный силуэт окружения, а не одинаковые коробки-здания.
  for(const side of [0,460]){
   ctx.fillStyle=palette.side;ctx.fillRect(side,0,140,700);
-  for(let y=-100+(frame*1.1%115);y<720;y+=115){
-   ctx.fillStyle=palette.building;ctx.fillRect(side+13,y,112,88);
-   for(let a=0;a<3;a++)for(let b=0;b<2;b++){
-    const glow=.65+.35*Math.sin(frame/100+y/140+a+b);
-    ctx.fillStyle=jungle?(glow>.82?'#fef08a':'#bbf7d0'):ocean?(glow>.82?'#cffafe':'#67e8f9'):(glow>.82?'#ffe28a':'#20b8d0');ctx.globalAlpha=.6+glow*.4;
-    ctx.fillRect(side+23+a*32,y+15+b*35,13,18);ctx.globalAlpha=1;
+  for(let y=-150+(frame*1.1%150);y<760;y+=150){
+   const x0=side+12;
+   if(jungle){
+    ctx.fillStyle='#795438';ctx.fillRect(x0+42,y+42,13,100);
+    ctx.fillStyle='#237a48';ctx.beginPath();ctx.arc(x0+48,y+35,39,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#48a85d';ctx.beginPath();ctx.arc(x0+25,y+52,24,0,Math.PI*2);ctx.arc(x0+70,y+52,25,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#facc15';ctx.beginPath();ctx.arc(x0+95,y+112,8,0,Math.PI*2);ctx.fill();
+   }else if(ocean){
+    ctx.fillStyle='#0e7490';ctx.beginPath();ctx.moveTo(side,y+70);for(let k=0;k<=140;k+=10)ctx.lineTo(side+k,y+65+Math.sin(k/17+y/30)*12);ctx.lineTo(side+140,y+150);ctx.lineTo(side,y+150);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='#a5f3fc';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(side+8,y+88);ctx.quadraticCurveTo(side+40,y+72,side+72,y+88);ctx.quadraticCurveTo(side+105,y+103,side+135,y+85);ctx.stroke();
+    ctx.fillStyle='#8b5a2b';ctx.fillRect(x0+96,y+25,7,95);ctx.fillStyle='#22a06b';ctx.beginPath();ctx.ellipse(x0+83,y+25,28,9,-.5,0,Math.PI*2);ctx.ellipse(x0+118,y+22,27,9,.5,0,Math.PI*2);ctx.fill();
+   }else if(paris){
+    ctx.fillStyle='#64748b';ctx.fillRect(x0+15,y+55,34,95);ctx.fillRect(x0+86,y+72,38,78);
+    ctx.fillStyle='#cbd5e1';ctx.beginPath();ctx.moveTo(x0+55,y+145);ctx.lineTo(x0+70,y+22);ctx.lineTo(x0+85,y+145);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='#475569';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x0+62,y+83);ctx.lineTo(x0+78,y+83);ctx.moveTo(x0+59,y+112);ctx.lineTo(x0+81,y+112);ctx.stroke();
+   }else if(tokyo){
+    ctx.fillStyle='#6b3f82';ctx.fillRect(x0+35,y+55,72,95);ctx.fillStyle='#f9a8d4';
+    for(let tier=0;tier<3;tier++){const yy=y+45+tier*29,w=90-tier*20;ctx.beginPath();ctx.moveTo(x0+70-w/2,yy+13);ctx.lineTo(x0+70,yy);ctx.lineTo(x0+70+w/2,yy+13);ctx.lineTo(x0+70+w/2-8,yy+17);ctx.lineTo(x0+70-w/2+8,yy+17);ctx.closePath();ctx.fill();}
+    ctx.fillStyle='#fef3c7';ctx.fillRect(x0+64,y+78,12,24);
+   }else if(newyork){
+    ctx.fillStyle='#64748b';ctx.fillRect(x0+5,y+50,35,100);ctx.fillRect(x0+47,y+15,42,135);ctx.fillRect(x0+96,y+65,34,85);
+    ctx.fillStyle='#facc15';for(let wx=0;wx<3;wx++)for(let wy=0;wy<5;wy++)ctx.fillRect(x0+13+wx*10,y+62+wy*16,5,8);
+    ctx.fillStyle='#bfdbfe';for(let wx=0;wx<3;wx++)for(let wy=0;wy<6;wy++)ctx.fillRect(x0+55+wx*11,y+28+wy*17,6,9);
+   }else if(dubai){
+    ctx.fillStyle='#d6a56f';ctx.fillRect(x0+12,y+90,32,60);ctx.fillRect(x0+93,y+72,34,78);
+    ctx.fillStyle='#f8e2b7';ctx.beginPath();ctx.moveTo(x0+48,y+150);ctx.lineTo(x0+73,y+5);ctx.lineTo(x0+83,y+150);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#fff0c2';ctx.fillRect(x0+68,y+38,10,112);ctx.fillRect(x0+52,y+92,30,5);
+   }else if(rome){
+    ctx.fillStyle='#b98b68';ctx.fillRect(x0+12,y+55,116,95);
+    ctx.fillStyle='#f3dfc5';for(let col=0;col<4;col++){ctx.fillRect(x0+22+col*27,y+65,12,85);ctx.beginPath();ctx.arc(x0+28+col*27,y+65,8,Math.PI,0);ctx.fill();}
+    ctx.fillStyle='#9a7054';ctx.fillRect(x0+8,y+52,124,10);
+   }else{
+    ctx.fillStyle=palette.building;ctx.fillRect(x0+12,y+35,112,115);
+    ctx.fillStyle='#ffe28a';for(let a=0;a<3;a++)for(let b=0;b<4;b++)ctx.fillRect(x0+23+a*32,y+48+b*23,13,12);
+    ctx.fillStyle='#f0c27b';ctx.beginPath();ctx.moveTo(x0+8,y+37);ctx.lineTo(x0+68,y+4);ctx.lineTo(x0+128,y+37);ctx.closePath();ctx.fill();
    }
   }
  }
