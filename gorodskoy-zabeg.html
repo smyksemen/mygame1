@@ -553,11 +553,11 @@ function spawn(type){
  const openLanes=[0,1,2,...(extraLaneTimer>0?[3]:[])].filter(lane=>rightLanePhase!=='closed'||!closedSet.includes(lane));
  if(!openLanes.length)return;
  const lane=openLanes[Math.floor(Math.random()*openLanes.length)];
- items.push({lane,y:-35,type,kind:type==='obstacle'?([0,1,1,2,3,4,5,6,7][obstacleColorIndex++%8]):0});
+ items.push({lane,y:-35,type,kind:type==='obstacle'?([0,2,3,4,5,6,7][obstacleColorIndex++%8]):0});
 }
 function spawnPowerup(){const roll=Math.random();const type=roll<.35?'magnet':roll<.58?'shield':roll<.80?'rainbow':'teleport';spawn(type);}
 function spawnRow(){
- for(let lane=0;lane<(extraLaneTimer>0?4:3);lane++)if(rightLanePhase!=='closed'||(lane!==closedLane&&lane!==closedLane2))items.push({lane,y:-35,type:'obstacle',kind:[0,1,1,2,3,4,5,6,7][obstacleColorIndex++%8],row:true});
+ for(let lane=0;lane<(extraLaneTimer>0?4:3);lane++)if(rightLanePhase!=='closed'||(lane!==closedLane&&lane!==closedLane2))items.push({lane,y:-35,type:'obstacle',kind:[0,2,3,4,5,6,7][obstacleColorIndex++%8],row:true});
 }
 function finish(){
  running=false;held=0;stopMusic();beep(110,.4,'sawtooth',.1);setTimeout(()=>beep(220,.35),300);
