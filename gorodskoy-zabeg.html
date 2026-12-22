@@ -611,7 +611,7 @@ function loop(){
  }
  if(duck>0)duck=Math.max(0,duck-1);
  if(jump>0){jump+=vy;vy-=.8;if(jump<=0){jump=0;vy=0;}}
- score+=.035*speedMultiplier;draw();
+ score+=.035*speedMultiplier;while(score>=nextMilestone){const cityOrder=['city','real','jungle','ocean','paris','tokyo','newyork','dubai','rome','candy'];const cityIndex=cityOrder.indexOf(currentWorld);currentWorld=cityOrder[(cityIndex+1+cityOrder.length)%cityOrder.length];nextMilestone+=100;milestoneSfx();}draw();
  ctx.save();ctx.font='bold 17px system-ui';ctx.textAlign='left';if(magnetTimer>0){ctx.fillStyle='#5ee7ff';ctx.fillText('🧲 МАГНИТ '+Math.ceil(magnetTimer/60)+'с',155,32);}if(shieldCharges>0){ctx.fillStyle='#7df0b1';ctx.fillText('🛡️ ЩИТ',155,magnetTimer>0?57:32);}if(rainbowTimer>0){ctx.fillStyle='#f0abfc';ctx.fillText('🌈 УСКОРЕНИЕ '+Math.ceil(rainbowTimer/60)+'с',155,magnetTimer>0?82:shieldCharges>0?57:32);}ctx.restore();update();raf=requestAnimationFrame(loop);
 }
 function start(){
