@@ -205,6 +205,7 @@ button.primary{background:linear-gradient(135deg,#69dc8b,#24ae68)!important;box-
 <script>
 (()=>{ 
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
+ const originalFillText=ctx.fillText.bind(ctx),originalStrokeText=ctx.strokeText.bind(ctx);ctx.fillText=(value,...args)=>{if(String(value)==='undefined')return;return originalFillText(value,...args);};ctx.strokeText=(value,...args)=>{if(String(value)==='undefined')return;return originalStrokeText(value,...args);};
 let audioContext=null,muted=false,musicTimer=null;
 let maxHearts=6,bonusHeart=false,magnetInventory=0,shieldInventory=0,lightningInventory=0,extraLaneInventory=0,extraLaneTimer=0;
 let x=1,target=1,playerLane=1,jump=0,vy=0,duck=0,items=[],score=0,coins=0,best=0,hearts=6,frame=0,tick=0,running=false,paused=false,held=0,raf=0,speedMultiplier=1,selectedSpeed=1,autoSpeedMode=false,autoSpeed=2,autoSpeedTick=0,nextCoinBatchScore=200,nextObstacleBatchScore=50,coinSpawnQueue=0,obstacleSpawnQueue=0,obstacleSpawnTick=0,rowSpawnTick=0,obstacleColorIndex=0;
