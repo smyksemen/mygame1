@@ -193,6 +193,7 @@ button.primary{background:linear-gradient(135deg,#69dc8b,#24ae68)!important;box-
       <div id="worldStatus" style="font-size:13px;margin:0 0 10px">Выбери портал в магазине!</div>
       <button id="chooseCostume" style="padding:12px 24px;margin-bottom:9px;background:linear-gradient(135deg,#a78bfa,#7c3aed);color:white">🎭 ПОСМОТРЕТЬ ВСЕ КОСТЮМЫ</button>
       <button id="start" class="primary" style="padding:15px 34px">▶ ИГРАТЬ</button>
+      <button id="tutorialStartOpen" type="button" style="padding:12px 24px;margin-top:9px;background:linear-gradient(135deg,#4f8ee8,#8056c9);color:white">📘 ОБУЧЕНИЕ</button>
     </div>
   </div>
   <div class="actions">
@@ -743,6 +744,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 $('pause').onclick=()=>{if(!running)return;paused=!paused;$('pause').textContent=paused?'▶ ПРОДОЛЖИТЬ':'Ⅱ ПАУЗА';if(paused){uiSfx();held=0;stopMusic();saveProgress();$('overlayTitle').textContent='ПАУЗА';$('overlayDesc').textContent='Продолжай, когда будешь готов!';$('start').textContent='▶ ПРОДОЛЖИТЬ';$('overlay').style.display='flex'}else{uiSfx();$('overlay').style.display='none';music();loop()}};
 $('tutorialOpen').onclick=()=>$('tutorialPanel').style.display='flex';
+$('tutorialStartOpen').onclick=()=>$('tutorialPanel').style.display='flex';
 $('tutorialClose').onclick=()=>$('tutorialPanel').style.display='none';
 $('tutorialPanel').onclick=e=>{if(e.target===$('tutorialPanel'))$('tutorialPanel').style.display='none';};
 $('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'🔇 Звук ВЫКЛ':'🔊 Звук ВКЛ';if(muted)stopMusic();else if(running&&!paused){audio();music()}};
