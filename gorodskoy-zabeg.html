@@ -329,7 +329,7 @@ function heartLostSfx(){
  else play();
 }
 function stopMusic(){if(musicTimer)clearInterval(musicTimer);musicTimer=null}
-function music(){stopMusic();if(!audioContext||muted)return;const notes=[262,330,392,330,294,349];let i=0;musicTimer=setInterval(()=>{if(running&&!paused)beep(notes[i++%notes.length],.2,'sine',.012)},600)}
+function music(){stopMusic();if(!audioContext||muted)return;const melody=[392,440,523,440,392,330,349,392,440,523,587,523,440,392,349,330],bass=[131,147,165,147];let i=0;musicTimer=setInterval(()=>{if(running&&!paused&&!muted){const step=i%16;beep(melody[step],.24,'triangle',.022);if(step%4===0){beep(bass[Math.floor(step/4)],.42,'sine',.026);beep(melody[step]*1.5,.18,'sine',.009);}if(step%2===0)beep(95,.07,'sine',.009);i++;}},300)}
 function drawRobot(g,cx,top,scale,skin,phase,ducked,outfitOverride){
  const line=(x1,y1,x2,y2,w,color)=>{g.strokeStyle=color;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();};
  const stride=Math.sin(phase),liftA=Math.max(0,Math.cos(phase))*6,liftB=Math.max(0,-Math.cos(phase))*6;
