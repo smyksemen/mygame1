@@ -1,0 +1,18 @@
+{
+  "name": "Суперзабег",
+  "short_name": "Суперзабег",
+  "start_url": "./gorodskoy-zabeg.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff2b8",
+  "theme_color": "#8b5cf6",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
