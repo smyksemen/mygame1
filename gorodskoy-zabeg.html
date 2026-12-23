@@ -632,7 +632,7 @@ function loop(){
   if(it.type==='coin'&&magnetTimer>0&&it.y>300&&it.y<610&&Math.abs(it.lane-x)<2.2){it.lane+=(x-it.lane)*.10;it.y+=(590-it.y)*.07;}
   if(false&&equippedPet==='dragon'&&dragonCollectTimer>0&&it.type==='coin'&&it.y>430&&it.y<625&&Math.abs(it.lane-x)<1.25){coins+=10;saveShop();score=Math.floor(score)+10;beep(850);setTimeout(()=>beep(1200),80);items.splice(i,1);continue;}
   if(!(rightLanePhase!=='none'&&(it.lane===closedLane||it.lane===closedLane2))&&Math.abs(it.y-590)<(it.type==='coin'&&magnetTimer>0?34:20)&&Math.abs(it.lane-x)<(it.type==='coin'&&magnetTimer>0?.55:.36)){
-   if(it.type==='coin'){if(tutorialStep===3){tutorialStep=4;$('firstLesson').style.display='none';}coins+=1;saveShop();score=Math.floor(score)+10;beep(850);setTimeout(()=>beep(1200),80);items.splice(i,1);continue;}
+   if(it.type==='coin'){coins+=1;saveShop();score=Math.floor(score)+10;beep(850);setTimeout(()=>beep(1200),80);items.splice(i,1);continue;}
    if(it.type==='portal'){const worlds=['city','jungle','ocean','paris','tokyo','newyork','dubai','rome'].filter(w=>w!==currentWorld);currentWorld=worlds[Math.floor(Math.random()*worlds.length)];beep(740,.18,'sine',.06);items.splice(i,1);draw();continue;}
    if(it.type==='heart'){hearts=Math.min(maxHearts,hearts+1);powerupSfx();items.splice(i,1);update();continue;}
    if(it.type==='magnet'){magnetTimer=420;powerupSfx();items.splice(i,1);continue;}
