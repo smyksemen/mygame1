@@ -186,7 +186,6 @@ button.primary{background:linear-gradient(135deg,#69dc8b,#24ae68)!important;box-
   <div class="speed-control" style="background:#202d48;padding:10px 14px;border-radius:12px;text-align:center;color:#fff;font-weight:900">⚡ СКОРОСТЬ: <strong id="speedValue">1×</strong><div style="display:flex;align-items:center;gap:10px;margin-top:8px"><span>1</span><input id="speedRange" type="range" min="1" max="5" step="0.5" value="1" aria-label="Скорость игры от 1 до 5" style="flex:1;accent-color:#ffd34d"><span>5</span></div><div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:7px"><button id="autoSpeedButton" type="button" aria-pressed="false" style="padding:10px 18px;min-height:42px;background:#16a34a;color:#fff;border-radius:9px;font-weight:900;touch-action:manipulation;position:relative;z-index:5">АВТО: ВЫКЛ</button></div><div id="speedHint" style="font-size:12px;margin-top:4px">Выбери скорость вручную или включи авто</div></div>
   <div class="stage">
     <canvas id="game" width="600" height="700" aria-label="Игровое поле"></canvas>
-    <div id="firstLesson" style="display:none;position:absolute;z-index:8;left:50%;top:13%;transform:translateX(-50%);width:88%;text-align:center;pointer-events:none;color:#fff;font:bold 19px system-ui;text-shadow:0 3px 5px #10213d,0 0 10px #10213d"><div style="background:#17243ddd;border:3px solid #fff;border-radius:24px;padding:8px 24px;font-size:76px;line-height:1.1">⬅️</div></div>
     <div class="overlay" id="overlay">
       <div style="font-size:54px">🏃</div>
       <h1 id="overlayTitle">ГОТОВ ИГРАТЬ?</h1>
@@ -194,7 +193,6 @@ button.primary{background:linear-gradient(135deg,#69dc8b,#24ae68)!important;box-
       <div id="worldStatus" style="font-size:13px;margin:0 0 10px">Выбери портал в магазине!</div>
       <button id="chooseCostume" style="padding:12px 24px;margin-bottom:9px;background:linear-gradient(135deg,#a78bfa,#7c3aed);color:white">🎭 ПОСМОТРЕТЬ ВСЕ КОСТЮМЫ</button>
       <button id="start" class="primary" style="padding:15px 34px">▶ ИГРАТЬ</button>
-      <button id="tutorialStartOpen" type="button" style="padding:12px 24px;margin-top:9px;background:linear-gradient(135deg,#4f8ee8,#8056c9);color:white">📘 ОБУЧЕНИЕ</button>
     </div>
   </div>
   <div class="actions">
@@ -203,21 +201,6 @@ button.primary{background:linear-gradient(135deg,#69dc8b,#24ae68)!important;box-
   </div>
   <div class="power-actions"><button id="useMagnet">🧲 Магнит ×0</button><button id="useShield">🛡️ Щит ×0</button><button id="useExtraLane">🛣️ Дорожка ×0</button><button id="useLightning">⚡ Запасной заряд ×0</button><button id="throwElement">🔥 КИНУТЬ ОГОНЬ</button></div>
   <div class="hint">Влево/вправо — двигаться · вверх — прыгнуть · вниз — пригнуться.</div>
-  <button id="tutorialOpen" type="button" style="background:linear-gradient(135deg,#4f8ee8,#8056c9);margin-top:9px">📘 ОБУЧЕНИЕ</button>
-  <div id="tutorialPanel" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle" style="display:none;position:fixed;inset:0;z-index:1000;background:#17243dcc;align-items:center;justify-content:center;padding:16px">
-    <div style="width:min(100%,440px);max-height:90vh;overflow:auto;background:linear-gradient(145deg,#fff8d9,#e8f4ff);color:#33456b;border:3px solid white;border-radius:22px;padding:20px;box-shadow:0 12px 40px #0005">
-      <h2 id="tutorialTitle" style="margin:0 0 12px;color:#8056c9;text-align:center">📘 КАК ИГРАТЬ</h2>
-      <p>👈👉 <b>Двигайся:</b> проведи пальцем влево или вправо по игровому полю.</p>
-      <p>⬆️ <b>Прыжок:</b> проведи пальцем вверх, чтобы перепрыгнуть препятствие.</p>
-      <p>⬇️ <b>Пригнуться:</b> проведи пальцем вниз, чтобы проскользнуть под препятствием.</p>
-      <p>🪙 <b>Собирай монеты:</b> они дают монеты для магазина.</p>
-      <p>🚧 <b>Избегай препятствий:</b> у тебя есть 6 сердец. Береги их!</p>
-      <p>⚡ <b>Скорость:</b> настрой её ползунком или включи автоматический режим.</p>
-      <p>🧲🛡️ <b>Бонусы:</b> покупай предметы в магазине и используй кнопки во время забега.</p>
-      <p>🏆 <b>Рекорд:</b> лучший результат сохраняется автоматически.</p>
-      <button id="tutorialClose" type="button" style="width:100%;margin-top:8px;background:linear-gradient(135deg,#8b5cf6,#4f8ee8)">ПОНЯТНО! ИГРАТЬ ▶</button>
-    </div>
-  </div>
 </main>
 <script>
 (()=>{ 
@@ -568,7 +551,6 @@ function draw(){
  if(elementProjectile){const ex=193+elementProjectile.lane*106,ey=elementProjectile.y;ctx.save();ctx.font='bold 34px sans-serif';ctx.textAlign='center';ctx.shadowBlur=20;ctx.shadowColor=({fire:'#fb923c',ice:'#7dd3fc',sparkle:'#e879f9',water:'#0ea5e9',stone:'#a8a29e'})[elementProjectile.kind]||'#fb923c';ctx.fillText(({fire:'🔥',ice:'❄️',sparkle:'✨',water:'💧',stone:'🪨'})[elementProjectile.kind]||'🔥',ex,ey);ctx.restore();}
  if(snowball){const sx=193+snowball.lane*106,sy=snowball.y;ctx.save();ctx.translate(sx,sy);ctx.rotate(snowball.spin);ctx.shadowColor='#7dd3fc';ctx.shadowBlur=25;const grad=ctx.createRadialGradient(-15,-18,5,0,0,54);grad.addColorStop(0,'#ffffff');grad.addColorStop(.62,'#e0f2fe');grad.addColorStop(1,'#7dd3fc');ctx.fillStyle=grad;ctx.beginPath();ctx.arc(0,0,48,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#93c5fd';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,34,.4,2.8);ctx.stroke();ctx.beginPath();ctx.arc(0,0,22,3.3,5.8);ctx.stroke();ctx.restore();ctx.save();ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#1e3a5f';ctx.strokeText('❄️ СНЕЖОК!',sx,sy-57);ctx.fillStyle='#fff';ctx.fillText('❄️ СНЕЖОК!',sx,sy-57);ctx.restore();}
  for(const it of items){
-  if(tutorialStep>0&&tutorialStep<3&&it.type==='obstacle'&&it.y>=430&&it.y<570){$('firstLesson').style.display='block';$('firstLesson').innerHTML='<div style="background:#17243ddd;border:3px solid #fff;border-radius:24px;padding:8px 24px;font-size:76px;line-height:1.1">'+(tutorialStep===1?'⬆️':'➡️')+'</div>';}
   const px=193+it.lane*106,py=it.y;
   if(it.type==='heart'){
    ctx.save();ctx.shadowBlur=18;ctx.shadowColor='#fb4f83';ctx.fillStyle='#fb4f83';ctx.beginPath();ctx.arc(px,py,20,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#fff';ctx.font='bold 27px sans-serif';ctx.textAlign='center';ctx.fillText('❤',px,py+9);ctx.restore();
@@ -646,7 +628,7 @@ function loop(){
  if(rightLanePhase==='closed'&&(playerLane===closedLane||playerLane===closedLane2)){const safeLane=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);playerLane=safeLane;target=safeLane;}
  x+=(target-x)*.52;
  for(let i=items.length-1;i>=0;i--){
-  const it=items[i];if(tutorialStep===3&&it.type==='coin'&&it.y>=430&&it.y<570){$('firstLesson').style.display='block';$('firstLesson').innerHTML='<div style="background:#17243ddd;border:3px solid #fff;border-radius:24px;padding:8px 24px;font-size:76px;line-height:1.1">🪙</div>';}const lessonSlow=(tutorialFirstMove&&it.type==='obstacle'||tutorialStep===1&&it.type==='obstacle'||tutorialStep===2&&it.type==='obstacle'||tutorialStep===3&&it.type==='coin')&&it.y>=430&&it.y<570;it.y+=3.7*speedMultiplier*(lessonSlow?.22:1);
+  const it=items[i];it.y+=3.7*speedMultiplier;
   if(it.type==='coin'&&magnetTimer>0&&it.y>300&&it.y<610&&Math.abs(it.lane-x)<2.2){it.lane+=(x-it.lane)*.10;it.y+=(590-it.y)*.07;}
   if(false&&equippedPet==='dragon'&&dragonCollectTimer>0&&it.type==='coin'&&it.y>430&&it.y<625&&Math.abs(it.lane-x)<1.25){coins+=10;saveShop();score=Math.floor(score)+10;beep(850);setTimeout(()=>beep(1200),80);items.splice(i,1);continue;}
   if(!(rightLanePhase!=='none'&&(it.lane===closedLane||it.lane===closedLane2))&&Math.abs(it.y-590)<(it.type==='coin'&&magnetTimer>0?34:20)&&Math.abs(it.lane-x)<(it.type==='coin'&&magnetTimer>0?.55:.36)){
@@ -667,12 +649,11 @@ function loop(){
  ctx.save();ctx.font='bold 17px system-ui';ctx.textAlign='left';if(magnetTimer>0){ctx.fillStyle='#5ee7ff';ctx.fillText('🧲 МАГНИТ '+Math.ceil(magnetTimer/60)+'с',155,32);}if(shieldCharges>0){ctx.fillStyle='#7df0b1';ctx.fillText('🛡️ ЩИТ',155,magnetTimer>0?57:32);}if(rainbowTimer>0){ctx.fillStyle='#f0abfc';ctx.fillText('🌈 УСКОРЕНИЕ '+Math.ceil(rainbowTimer/60)+'с',155,magnetTimer>0?82:shieldCharges>0?57:32);}ctx.restore();update();raf=requestAnimationFrame(loop);
 }
 function start(){
- cancelAnimationFrame(raf);if(autoSpeedMode){autoSpeed=2;autoSpeedTick=0;speedMultiplier=2;}else{speedMultiplier=selectedSpeed;}audio();hearts=maxHearts;x=1;target=1;playerLane=1;extraLaneTimer=0;jump=0;vy=0;duck=0;falling=false;fallY=0;magnetTimer=0;shieldCharges=0;elementCooldown=0;elementProjectile=null;bossShot=null;rainbowTimer=0;nextPowerupScore=Infinity;nextHeartScore=Infinity;items=[];snowball=null;nextSnowballScore=Infinity;score=0;if(savedRun){countryTourIndex=Math.max(-1,Math.min(countryTour.length-1,savedRun.countryTourIndex));currentWorld=savedRun.world||'city';nextMilestone=150;}else{countryTourIndex=-1;currentWorld='city';nextMilestone=150;}nextRoadDisappearScore=Infinity;roadGoneTimer=0;boss=null;nextBossScore=Infinity;bossMessageTimer=0;frame=0;tick=0;cityBannerTimer=0;cityBannerName='';nextSignScore=10;nextCoinBatchScore=250;coinSpawnQueue=3;obstacleSpawnTick=0;dragonCollectTimer=0;items=[{lane:1,y:-35,type:'obstacle',kind:0}];tutorialFirstMove=true;tutorialStep=0;$('firstLesson').style.display='none';$('firstLesson').innerHTML='<div style="background:#17243ddd;border:3px solid #fff;border-radius:24px;padding:8px 24px;font-size:76px;line-height:1.1">⬅️</div>';nextLaneClosure=Infinity;rightLanePhase='none';rightLaneTimer=0;closedLane=2;closedLane2=-1;lastClosedLane=-1;laneClosureCooldown=0;running=true;paused=false;held=0;
+ cancelAnimationFrame(raf);if(autoSpeedMode){autoSpeed=2;autoSpeedTick=0;speedMultiplier=2;}else{speedMultiplier=selectedSpeed;}audio();hearts=maxHearts;x=1;target=1;playerLane=1;extraLaneTimer=0;jump=0;vy=0;duck=0;falling=false;fallY=0;magnetTimer=0;shieldCharges=0;elementCooldown=0;elementProjectile=null;bossShot=null;rainbowTimer=0;nextPowerupScore=Infinity;nextHeartScore=Infinity;items=[];snowball=null;nextSnowballScore=Infinity;score=0;if(savedRun){countryTourIndex=Math.max(-1,Math.min(countryTour.length-1,savedRun.countryTourIndex));currentWorld=savedRun.world||'city';nextMilestone=150;}else{countryTourIndex=-1;currentWorld='city';nextMilestone=150;}nextRoadDisappearScore=Infinity;roadGoneTimer=0;boss=null;nextBossScore=Infinity;bossMessageTimer=0;frame=0;tick=0;cityBannerTimer=0;cityBannerName='';nextSignScore=10;nextCoinBatchScore=250;coinSpawnQueue=3;obstacleSpawnTick=0;dragonCollectTimer=0;items=[];nextLaneClosure=Infinity;rightLanePhase='none';rightLaneTimer=0;closedLane=2;closedLane2=-1;lastClosedLane=-1;laneClosureCooldown=0;running=true;paused=false;held=0;
  $('overlay').style.display='none';$('pause').textContent='Ⅱ ПАУЗА';startSfx();music();draw();update();loop();
 }
 function move(d){
  if(!running||paused||falling)return;
- if(tutorialFirstMove&&d<0){tutorialFirstMove=false;tutorialStep=1;$('firstLesson').style.display='none';}else if(tutorialStep===2&&d>0){tutorialStep=3;$('firstLesson').style.display='none';}
  const nextLane=Math.max(0,Math.min(extraLaneTimer>0?3:2,playerLane+d));
  if(nextLane===playerLane)return;
  if(rightLanePhase==='closed'&&(nextLane===closedLane||nextLane===closedLane2)){
@@ -683,9 +664,8 @@ function move(d){
 }
 function tryActivateDragon(clientX,clientY){if(equippedPet!=='dragon'||dragonCollectTimer>0)return false;const rect=canvas.getBoundingClientRect(),cx=(clientX-rect.left)*canvas.width/rect.width,cy=(clientY-rect.top)*canvas.height/rect.height,px=193+x*106,py=535-jump+fallY+(duck>0?22:0),petX=px+(x>1.5?-62:62)+Math.sin(frame/9)*9,petY=py-48+Math.sin(frame/7)*9;if(Math.hypot(cx-petX,cy-petY)>48)return false;dragonCollectTimer=1800;beep(880,.12,'triangle',.06);draw();return true;}
  function duckNow(){if(!running||paused)return;duck=42;beep(260,.07,'triangle',.02)}
-function jumpNow(){if(!running||paused||jump>0)return;if(tutorialStep===1){tutorialStep=2;$('firstLesson').style.display='none';}jump=1;vy=12}
+function jumpNow(){if(!running||paused||jump>0)return;jump=1;vy=12}
 function throwElement(){const kind=activeElementSet();if(!running||paused||elementCooldown>0||!kind)return;elementProjectile={lane:playerLane,y:520,kind};elementCooldown=300;beep(kind==='ice'?740:420,.12,'sawtooth',.045);update();}
-let tutorialFirstMove=false,tutorialStep=0;
 let touchStartX=0,touchStartY=0,touchMoved=false;
 canvas.addEventListener('pointerdown',e=>{if(!running||paused)return;e.preventDefault();touchStartX=e.clientX;touchStartY=e.clientY;touchMoved=false;try{canvas.setPointerCapture(e.pointerId)}catch(_){}});
 canvas.addEventListener('pointermove',e=>{if(!running||paused||!e.buttons||touchMoved)return;e.preventDefault();const swipeDx=e.clientX-touchStartX;if(Math.abs(swipeDx)<28)return;touchMoved=true;});
@@ -747,10 +727,6 @@ window.addEventListener('pagehide',saveProgress);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveProgress();});
 
 $('pause').onclick=()=>{if(!running)return;paused=!paused;$('pause').textContent=paused?'▶ ПРОДОЛЖИТЬ':'Ⅱ ПАУЗА';if(paused){uiSfx();held=0;stopMusic();saveProgress();$('overlayTitle').textContent='ПАУЗА';$('overlayDesc').textContent='Продолжай, когда будешь готов!';$('start').textContent='▶ ПРОДОЛЖИТЬ';$('overlay').style.display='flex'}else{uiSfx();$('overlay').style.display='none';music();loop()}};
-$('tutorialOpen').onclick=()=>$('tutorialPanel').style.display='flex';
-$('tutorialStartOpen').onclick=()=>$('tutorialPanel').style.display='flex';
-$('tutorialClose').onclick=()=>$('tutorialPanel').style.display='none';
-$('tutorialPanel').onclick=e=>{if(e.target===$('tutorialPanel'))$('tutorialPanel').style.display='none';};
 $('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'🔇 Звук ВЫКЛ':'🔊 Звук ВКЛ';if(muted)stopMusic();else if(running&&!paused){audio();music()}};
 window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' ','ArrowUp'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);if(e.key===' '||e.key==='ArrowUp')jumpNow()});
 window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')release()});
