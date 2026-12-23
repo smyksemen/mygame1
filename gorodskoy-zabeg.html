@@ -364,7 +364,7 @@ function drawRobot(g,cx,top,scale,skin,phase,ducked,outfitOverride){
 g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI*2);g.fill();
  const shoe=outfit&&typeof wardrobe!=='undefined'?wardrobe.shoes[outfit.shoes]:null;
  const topItem=outfit&&typeof wardrobe!=='undefined'?wardrobe.top[outfit.top]:null;
- const shoeMatchColor=suitColor;
+ const shoeMatchColor=fullFireSet?'#dc2626':(topItem&&outfit.top!==0?topItem.color:suitColor);
  const pantsItem=outfit&&typeof wardrobe!=='undefined'?wardrobe.pants[outfit.pants]:null;
  const customShoes=shoe&&outfit.shoes!==0;
  // Роботические ноги с шарнирами
