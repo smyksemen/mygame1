@@ -385,7 +385,7 @@ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI
   g.save();g.translate(l.fx,l.fy);g.rotate(stride*(l===legs[1]?.1:-.1));
   if(customShoes){
    g.fillStyle=dark;g.beginPath();g.roundRect(-15,-7,30,13,5);g.fill();
-   g.fillStyle=shoe.color;g.beginPath();g.roundRect(-13,-9,26,10,4);g.fill();
+   g.fillStyle=suitColor;g.beginPath();g.roundRect(-13,-9,26,10,4);g.fill();
    g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke();
    if(shoe.name.includes('Огненные')){g.fillStyle='#fb923c';g.beginPath();g.moveTo(-8,-8);g.quadraticCurveTo(-13,-17,-5,-19);g.quadraticCurveTo(-3,-12,1,-16);g.quadraticCurveTo(7,-11,5,-8);g.closePath();g.fill();g.fillStyle='#fde68a';g.fillRect(-2,-11,3,4);}
   }else{
