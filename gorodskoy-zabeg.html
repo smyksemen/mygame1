@@ -201,6 +201,21 @@ button.primary{background:linear-gradient(135deg,#69dc8b,#24ae68)!important;box-
   </div>
   <div class="power-actions"><button id="useMagnet">🧲 Магнит ×0</button><button id="useShield">🛡️ Щит ×0</button><button id="useExtraLane">🛣️ Дорожка ×0</button><button id="useLightning">⚡ Запасной заряд ×0</button><button id="throwElement">🔥 КИНУТЬ ОГОНЬ</button></div>
   <div class="hint">Влево/вправо — двигаться · вверх — прыгнуть · вниз — пригнуться.</div>
+  <button id="tutorialOpen" type="button" style="background:linear-gradient(135deg,#4f8ee8,#8056c9);margin-top:9px">📘 ОБУЧЕНИЕ</button>
+  <div id="tutorialPanel" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle" style="display:none;position:fixed;inset:0;z-index:1000;background:#17243dcc;align-items:center;justify-content:center;padding:16px">
+    <div style="width:min(100%,440px);max-height:90vh;overflow:auto;background:linear-gradient(145deg,#fff8d9,#e8f4ff);color:#33456b;border:3px solid white;border-radius:22px;padding:20px;box-shadow:0 12px 40px #0005">
+      <h2 id="tutorialTitle" style="margin:0 0 12px;color:#8056c9;text-align:center">📘 КАК ИГРАТЬ</h2>
+      <p>👈👉 <b>Двигайся:</b> проведи пальцем влево или вправо по игровому полю.</p>
+      <p>⬆️ <b>Прыжок:</b> проведи пальцем вверх, чтобы перепрыгнуть препятствие.</p>
+      <p>⬇️ <b>Пригнуться:</b> проведи пальцем вниз, чтобы проскользнуть под препятствием.</p>
+      <p>🪙 <b>Собирай монеты:</b> они дают монеты для магазина.</p>
+      <p>🚧 <b>Избегай препятствий:</b> у тебя есть 6 сердец. Береги их!</p>
+      <p>⚡ <b>Скорость:</b> настрой её ползунком или включи автоматический режим.</p>
+      <p>🧲🛡️ <b>Бонусы:</b> покупай предметы в магазине и используй кнопки во время забега.</p>
+      <p>🏆 <b>Рекорд:</b> лучший результат сохраняется автоматически.</p>
+      <button id="tutorialClose" type="button" style="width:100%;margin-top:8px;background:linear-gradient(135deg,#8b5cf6,#4f8ee8)">ПОНЯТНО! ИГРАТЬ ▶</button>
+    </div>
+  </div>
 </main>
 <script>
 (()=>{ 
@@ -727,6 +742,9 @@ window.addEventListener('pagehide',saveProgress);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveProgress();});
 
 $('pause').onclick=()=>{if(!running)return;paused=!paused;$('pause').textContent=paused?'▶ ПРОДОЛЖИТЬ':'Ⅱ ПАУЗА';if(paused){uiSfx();held=0;stopMusic();saveProgress();$('overlayTitle').textContent='ПАУЗА';$('overlayDesc').textContent='Продолжай, когда будешь готов!';$('start').textContent='▶ ПРОДОЛЖИТЬ';$('overlay').style.display='flex'}else{uiSfx();$('overlay').style.display='none';music();loop()}};
+$('tutorialOpen').onclick=()=>$('tutorialPanel').style.display='flex';
+$('tutorialClose').onclick=()=>$('tutorialPanel').style.display='none';
+$('tutorialPanel').onclick=e=>{if(e.target===$('tutorialPanel'))$('tutorialPanel').style.display='none';};
 $('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'🔇 Звук ВЫКЛ':'🔊 Звук ВКЛ';if(muted)stopMusic();else if(running&&!paused){audio();music()}};
 window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' ','ArrowUp'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);if(e.key===' '||e.key==='ArrowUp')jumpNow()});
 window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')release()});
