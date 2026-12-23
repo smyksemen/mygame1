@@ -594,6 +594,7 @@ function spawnRow(){
  for(let lane=0;lane<(extraLaneTimer>0?4:3);lane++)if(rightLanePhase!=='closed'||(lane!==closedLane&&lane!==closedLane2))items.push({lane,y:-35,type:'obstacle',kind:[0,2,3,4,5,6,7][obstacleColorIndex++%8],row:true});
 }
 function finish(){
+ const finalScore=Math.floor(score);if(finalScore>best)best=finalScore;try{localStorage.setItem('city-run-best',String(best));}catch(e){};$('best').textContent=best;
  running=false;held=0;stopMusic();saveProgress();beep(110,.4,'sawtooth',.1);setTimeout(()=>beep(220,.35),300);
  bonusHeart=false;maxHearts=6;hearts=Math.min(hearts,6);saveShop();update();
  $('overlayTitle').textContent='ИГРА ОКОНЧЕНА';$('overlayDesc').textContent='Очки: '+Math.floor(score);
