@@ -668,8 +668,10 @@ function loop(){
  nextLaneClosure=Infinity;
  if(!boss&&rightLanePhase!=='none'){rightLaneTimer--;if(rightLaneTimer<=0){if(rightLanePhase==='warning'){rightLanePhase='solid';rightLaneTimer=45;alertSfx();}else if(rightLanePhase==='solid'){rightLanePhase='closed';rightLaneTimer=300;items=items.filter(it=>it.lane!==closedLane&&it.lane!==closedLane2);if(playerLane===closedLane||playerLane===closedLane2){const safeLane=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);playerLane=safeLane;x=safeLane;target=safeLane;}}else{rightLanePhase='none';rightLaneTimer=0;laneClosureCooldown=1800;}}}
 
- if(++obstacleSpawnTick>=55){obstacleSpawnTick=0;spawn('obstacle');}
-  if(++rowSpawnTick>=360){rowSpawnTick=0;spawnRow();}
+ const obstacleLevel=Math.floor(score/100);
+ const obstacleInterval=Math.max(25,55-obstacleLevel*5);
+ if(++obstacleSpawnTick>=obstacleInterval){obstacleSpawnTick=0;spawn('obstacle');}
+ if(++rowSpawnTick>=Math.max(240,360-obstacleLevel*15)){rowSpawnTick=0;spawnRow();}
  /* Portal spawning removed. */
  if(++coinSpawnTick>=90&&!items.some(item=>item.type==='coin')){coinSpawnTick=0;spawnCoinPattern();}
  if(held){let next=Math.max(0,Math.min(extraLaneTimer>0?3:2,target+held*.035));if(rightLanePhase==='closed'&&(Math.round(next)===closedLane||Math.round(next)===closedLane2))next=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);target=next;}
