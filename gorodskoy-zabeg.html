@@ -633,8 +633,7 @@ function spawn(type){
 function spawnCoinPattern(){
  const open=[0,1,2].filter(lane=>rightLanePhase!=='closed'||(lane!==closedLane&&lane!==closedLane2));
  if(!open.length)return;
- const pattern=coinPatternIndex++%2;
- const lane=pattern===0?(open.includes(0)?0:open[0]):(open.includes(2)?2:open[open.length-1]);
+ const lane=open[Math.floor(Math.random()*open.length)];
  items.push({lane,y:-35,type:'coin'});
 }
 function spawnPowerup(){const roll=Math.random();const type=roll<.35?'magnet':roll<.58?'shield':roll<.80?'rainbow':'teleport';spawn(type);}
