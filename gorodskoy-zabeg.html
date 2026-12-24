@@ -19,7 +19,8 @@ body{margin:0;padding:14px;background:linear-gradient(180deg,#dff4ff 0%,#b8e3ff 
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900}
 .top-right{display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:8px;flex-shrink:0}
 .top-right #hearts{display:inline-flex;align-items:center;order:1;font-size:22px;line-height:1;white-space:nowrap;background:#202d48;padding:10px;border-radius:10px;letter-spacing:1px;margin:0}
-.top-right #sound{order:2;white-space:nowrap;margin:0}
+.top-right #shopToggle{order:2;white-space:nowrap;margin:0;padding:10px 9px;font-size:13px;background:linear-gradient(110deg,#7137ba,#174d9d)!important;border:1px solid #d18bff;box-shadow:0 0 12px #a855f755}
+.top-right #sound{order:3;white-space:nowrap;margin:0}
 .stats,.controls,.actions{display:grid;gap:8px}
 .stats{grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:10px}
 .stat{background:#202d48!important;color:#ffffff!important;text-align:center;padding:14px 6px;border-radius:12px;font-size:14px;min-width:0;width:100%;box-shadow:0 2px 8px #10213b55}.stats .stat,.stats .stat strong{color:#ffffff!important;opacity:1!important;text-shadow:0 1px 2px #0008}
@@ -200,13 +201,12 @@ canvas{filter:drop-shadow(0 0 8px #00d9ff55)!important;transform:none!important}
 </head>
 <body>
 <main class="game">
-  <div class="top"><div>🚀 СУПЕРЗАБЕГ</div><div class="top-right"><strong id="hearts">❤️❤️❤️</strong><button id="sound" class="primary">🔊 Звук ВКЛ</button></div></div>
+  <div class="top"><div>🚀 СУПЕРЗАБЕГ</div><div class="top-right"><strong id="hearts">❤️❤️❤️</strong><button id="shopToggle" class="shop-near-lives">🎭 КОСТЮМЫ</button><button id="sound" class="primary">🔊 Звук ВКЛ</button></div></div>
   <div class="stats">
     <div class="stat">ОЧКИ<strong id="score">0</strong></div>
     <div class="stat">МОНЕТЫ<strong id="coins">0</strong></div>
     <div class="stat">РЕКОРД<strong id="best">0</strong></div>
   </div>
-  <button id="shopToggle" style="background:#8b5cf6">🎭 МАГАЗИН КОСТЮМОВ</button>
 <section class="shop-panel open" id="shopPanel">
     <div class="shop-head"><strong>🛍️ МАГАЗИН</strong><strong>🪙 <span id="wallet">0</span></strong></div>
     <div id="itemStatus" role="status" aria-live="polite"></div>
