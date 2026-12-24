@@ -672,7 +672,7 @@ function loop(){
  if(++obstacleSpawnTick>=55){obstacleSpawnTick=0;spawn('obstacle');}
   if(++rowSpawnTick>=360){rowSpawnTick=0;spawnRow();}
  /* Portal spawning removed. */
- if(++coinSpawnTick>=90){coinSpawnTick=0;spawnCoinPattern();}
+ if(++coinSpawnTick>=90&&!items.some(item=>item.type==='coin')){coinSpawnTick=0;spawnCoinPattern();}
  if(held){let next=Math.max(0,Math.min(extraLaneTimer>0?3:2,target+held*.035));if(rightLanePhase==='closed'&&(Math.round(next)===closedLane||Math.round(next)===closedLane2))next=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);target=next;}
  if(rightLanePhase==='closed'&&(playerLane===closedLane||playerLane===closedLane2)){const safeLane=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);playerLane=safeLane;target=safeLane;}
  x+=(target-x)*.52;
