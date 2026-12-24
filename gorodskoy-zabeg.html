@@ -166,6 +166,14 @@ button.primary{background:linear-gradient(135deg,#69dc8b,#24ae68)!important;box-
 @media(max-width:390px){.top{border-radius:17px}.stats .stat{border-radius:15px}.stage{border-radius:18px}}
 #resetProgress{display:none!important;}
 
+/* Геометрия интерфейса не меняется при переключении темы */
+body.bright-mode .game{max-width:640px!important;gap:13px!important}
+body.bright-mode .top{padding:10px 12px!important;border-width:3px!important;border-radius:22px!important}
+body.bright-mode .top-right #hearts{border-width:2px!important}
+body.bright-mode .stats .stat{border-width:3px!important;padding:12px 5px!important;border-radius:19px!important}
+body.bright-mode button{border-width:2px!important;border-radius:18px!important}
+body.bright-mode .stage{border-width:4px!important;border-radius:24px!important}
+body.bright-mode canvas{width:100%!important;height:auto!important;transform:rotateX(10deg) scaleY(1.035)!important;transform-origin:50% 100%!important}
 /* NEON ARCADE REMASTER — включается кнопкой */
 body.bright-mode{background:radial-gradient(ellipse at 50% 0%,#173b68 0%,#090d24 48%,#050713 100%) fixed!important;color:#eafaff!important}
 body.bright-mode .game{max-width:640px;gap:13px}
