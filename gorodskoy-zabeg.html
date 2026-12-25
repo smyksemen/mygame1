@@ -386,10 +386,12 @@ function finishCostumeAdStep(){
  showShopNotice('🎉 Костюм открыт! Он добавлен в твою коллекцию.');
 }
 function beginCostumeAds(id,count){
- costumeAdTarget=id;costumeAdRemaining=count-1;costumeAdSeconds=5;
- $('costumeAdModal').style.display='grid';$('costumeAdText').textContent='Демо-реклама 1 из '+count;
+ if(costumeAdTimer)clearInterval(costumeAdTimer);
+ costumeAdTarget=id;costumeAdRemaining=0;costumeAdSeconds=5;
+ $('costumeAdModal').style.display='grid';
+ $('costumeAdText').textContent='Короткая демо-реклама · 5 секунд';
  $('costumeAdTimer').textContent='5';
- costumeAdTimer=setInterval(()=>{costumeAdSeconds--;$('costumeAdTimer').textContent=costumeAdSeconds;if(costumeAdSeconds<=0){clearInterval(costumeAdTimer);finishCostumeAdStep();}},1000);
+ costumeAdTimer=setInterval(()=>{costumeAdSeconds--;$('costumeAdTimer').textContent=costumeAdSeconds;if(costumeAdSeconds<=0){clearInterval(costumeAdTimer);costumeAdTimer=null;finishCostumeAdStep();}},1000);
 }
 function equipCostume(id){
  equippedSkin=id;try{localStorage.setItem('city-run-owned-skins',JSON.stringify(ownedSkins));localStorage.setItem('city-run-equipped-skin',equippedSkin);}catch(e){}
