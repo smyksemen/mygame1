@@ -272,7 +272,7 @@ const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('
 let brightMode=false;try{brightMode=localStorage.getItem('city-run-bright-mode')==='1'}catch(e){}document.body.classList.toggle('bright-mode',brightMode);const brightnessButton=$('brightnessToggle');if(brightnessButton){brightnessButton.setAttribute('aria-pressed',String(brightMode));brightnessButton.textContent=brightMode?'🌙 ЯРКО':'🌤 НЕЯРКО';}
  const originalFillText=ctx.fillText.bind(ctx),originalStrokeText=ctx.strokeText.bind(ctx);ctx.fillText=(value,...args)=>{if(String(value)==='undefined')return;return originalFillText(value,...args);};ctx.strokeText=(value,...args)=>{if(String(value)==='undefined')return;return originalStrokeText(value,...args);};
 let audioContext=null,muted=false,musicTimer=null;
-let maxHearts=3,bonusHeart=false,magnetInventory=0,shieldInventory=0,lightningInventory=0,extraLaneInventory=0,extraLaneTimer=0;
+let reviveGrace=0;let maxHearts=3,bonusHeart=false,magnetInventory=0,shieldInventory=0,lightningInventory=0,extraLaneInventory=0,extraLaneTimer=0;
 let rainbowBoxCount=0;
 let x=1,target=1,playerLane=1,jump=0,vy=0,duck=0,items=[],score=0,coins=0,best=0,hearts=3,frame=0,tick=0,running=false,paused=false,held=0,raf=0,speedMultiplier=1,selectedSpeed=1,autoSpeedMode=false,autoSpeed=2,autoSpeedTick=0,nextCoinBatchScore=200,nextObstacleBatchScore=50,coinSpawnQueue=0,coinSpawnTick=0,coinPatternIndex=0,obstacleSpawnQueue=0,obstacleSpawnTick=0,rowSpawnTick=0,obstacleColorIndex=0;
 let snowball=null,nextSnowballScore=Infinity;
@@ -725,7 +725,7 @@ function loop(){
  nextBossScore=Infinity;
  if(boss){boss.timer--;boss.moveTick++;boss.attackTick++;petShotCooldown=0;petProjectile=null;if(petProjectile){petProjectile.y-=12;const bossLaneNow=boss.fromLane+(boss.toLane-boss.fromLane)*Math.min(1,boss.moveTick/150);if(petProjectile.y<245&&petProjectile.y>115&&Math.abs(petProjectile.lane-bossLaneNow)<0.55){boss.hp--;petProjectile=null;beep(660,.1,'triangle',.04);if(boss.hp<=0){boss=null;bossShot=null;petProjectile=null;coins+=100;saveShop();bossMessageTimer=180;powerupSfx();update();}}else if(petProjectile.y< -30)petProjectile=null;}if(boss.moveTick>=150){boss.fromLane=boss.toLane;const lanes=[0,1,2].filter(l=>l!==boss.toLane);boss.toLane=lanes[Math.floor(Math.random()*lanes.length)];boss.lane=boss.toLane;boss.moveTick=0;}
   if(boss.attackTick>=150){boss.attackTick=0;const effect=Math.floor(Math.random()*3);if(effect===0){extraLaneTimer=Math.max(extraLaneTimer,480);}else{bossShot={lane:playerLane,y:205};}alertSfx();}
-  if(bossShot){bossShot.y+=7;if(bossShot.y>=510&&bossShot.lane===playerLane&&jump<28&&!falling){if(shieldCharges>0){shieldCharges--;shieldSfx();}else{loseCoinOnHit();hearts--;heartLostSfx();update();if(hearts<=0){hearts=0;finish();return;}}bossShot=null;}else if(bossShot.y>730)bossShot=null;}
+  if(bossShot){bossShot.y+=7;if(bossShot.y>=510&&bossShot.lane===playerLane&&jump<28&&!falling){if(reviveGrace>0){bossShot=null;}else if(shieldCharges>0){shieldCharges--;shieldSfx();}else{loseCoinOnHit();hearts--;heartLostSfx();update();if(hearts<=0){hearts=0;finish();return;}}bossShot=null;}else if(bossShot.y>730)bossShot=null;}
   if(boss.timer<=0){boss=null;bossShot=null;petProjectile=null;nextBossScore+=500;alertSfx();}
  }
  nextPowerupScore=Infinity;
@@ -768,7 +768,7 @@ function loop(){
    if(it.type==='rainbow'){rainbowTimer=600;powerupSfx();items.splice(i,1);continue;}
    if(it.type==='teleport'){const safe=[0,1,2].filter(l=>l!==Math.round(playerLane)&&!items.some(o=>o!==it&&(o.type==='obstacle'||o.type==='sign')&&Math.round(o.lane)===l&&o.y>480&&o.y<680));const destination=safe.length?safe[Math.floor(Math.random()*safe.length)]:Math.max(0,Math.min(2,Math.round(playerLane)===1?0:1));playerLane=destination;x=destination;target=destination;beep(980,.16,'sine',.05);items.splice(i,1);continue;}
    
-    if(it.type==='obstacle'||it.type==='sign'){if(jump<30&&!collisionHandledThisFrame){collisionHandledThisFrame=true;items.splice(i,1);if(shieldCharges>0){shieldCharges--;shieldSfx();showShopNotice('🛡️ Щит защитил! Осталось зарядов: '+shieldCharges+'.');}else{loseCoinOnHit();hearts--;heartLostSfx();}update();if(hearts<=0){hearts=0;finish();return;}continue;}}
+    if(it.type==='obstacle'||it.type==='sign'){if(jump<30&&!collisionHandledThisFrame){collisionHandledThisFrame=true;items.splice(i,1);if(reviveGrace>0){continue;}if(shieldCharges>0){shieldCharges--;shieldSfx();showShopNotice('🛡️ Щит защитил! Осталось зарядов: '+shieldCharges+'.');}else{loseCoinOnHit();hearts--;heartLostSfx();}update();if(hearts<=0){hearts=0;finish();return;}continue;}}
   }
   if(it.y>730){items.splice(i,1);if(it.type==='obstacle'){score+=5;passSfx();}}
  }
@@ -851,7 +851,7 @@ function reviveAfterAd(){
   seconds--;
   if(seconds>0){$('adCountdown').textContent='Демо-реклама · '+seconds+' сек.';setTimeout(tickAd,1000);return;}
   $('adStatus').style.display='none';$('overlay').style.display='none';
-  hearts=3;maxHearts=3;running=true;paused=false;held=0;falling=false;fallY=0;
+  hearts=3;maxHearts=3;reviveGrace=180;bossShot=null;items=items.filter(it=>!(it.type==='obstacle'||it.type==='sign')||it.lane!==Math.round(playerLane)||it.y<430||it.y>730);running=true;paused=false;held=0;falling=false;fallY=0;
   // Продолжаем текущий забег без сброса очков, дорожки, мира и препятствий.
   $('pause').textContent='Ⅱ ПАУЗА';update();draw();music();loop();
  };
