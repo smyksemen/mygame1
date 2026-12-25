@@ -851,7 +851,7 @@ function reviveAfterAd(){
   seconds--;
   if(seconds>0){$('adCountdown').textContent='Демо-реклама · '+seconds+' сек.';setTimeout(tickAd,1000);return;}
   $('adStatus').style.display='none';$('overlay').style.display='none';
-  hearts=1;running=true;paused=false;held=0;falling=false;fallY=0;
+  hearts=3;maxHearts=3;running=true;paused=false;held=0;falling=false;fallY=0;
   // Продолжаем текущий забег без сброса очков, дорожки, мира и препятствий.
   $('pause').textContent='Ⅱ ПАУЗА';update();draw();music();loop();
  };
