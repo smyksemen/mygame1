@@ -370,7 +370,7 @@ function renderCostumeAssortment(){
  host.innerHTML=skins.map(s=>{
   const owned=ownedSkins.includes(s.id),active=equippedSkin===s.id;
   const priceText=s.ads?(s.ads+' 📺 '+(s.tier||'')+' · демо-реклама'):(s.price===0?'Бесплатно':'🪙 '+s.price+' монет');
-  const buttonText=active?'✓ НАДЕТО':owned?'НАДЕТЬ':s.ads?('📺 '+s.ads+' РЕКЛАМА'):('КУПИТЬ · '+s.price+' 🪙');
+  const buttonText=s.ads?('📺 '+s.ads+' РЕКЛАМА'):active?'✓ НАДЕТО':owned?'НАДЕТЬ':('КУПИТЬ · '+s.price+' 🪙');
   return '<div class="costume-card"><canvas width="150" height="116" data-costume-preview="'+s.id+'"></canvas><strong>'+s.icon+' '+s.name+'</strong><small>'+priceText+'</small><button type="button" data-costume="'+s.id+'">'+buttonText+'</button></div>';
  }).join('');
  host.querySelectorAll('canvas[data-costume-preview]').forEach(cv=>{const s=skins.find(x=>x.id===cv.dataset.costumePreview),g=cv.getContext('2d');g.fillStyle='#182945';g.fillRect(0,0,150,116);drawRobot(g,75,8,.62,s,0,false);});
@@ -378,7 +378,7 @@ function renderCostumeAssortment(){
 let costumeAdTimer=null,costumeAdSeconds=5,costumeAdRemaining=0,costumeAdTarget='';
 function finishCostumeAdStep(){
  const id=costumeAdTarget;costumeAdTarget='';
- if(id&&!ownedSkins.includes(id)){ownedSkins.push(id);saveShop();equipCostume(id);}
+ if(id){if(!ownedSkins.includes(id))ownedSkins.push(id);saveShop();equipCostume(id);}
  $('costumeAdModal').style.display='none';
  $('costumeAdProgress').style.width='100%';
  renderCostumeAssortment();
@@ -408,8 +408,8 @@ function equipCostume(id){
 }
 function chooseCostume(id){
  const s=skins.find(x=>x.id===id);if(!s)return;
- if(ownedSkins.includes(id)){equipCostume(id);return;}
  if(s.ads){beginCostumeAds(id,s.ads);return;}
+ if(ownedSkins.includes(id)){equipCostume(id);return;}
  if(coins<s.price){showShopNotice('🌸 Пока не хватает монеток. Собери ещё немного!');return;}
  coins-=s.price;ownedSkins.push(id);saveShop();equipCostume(id);
 }
