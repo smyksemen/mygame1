@@ -714,6 +714,7 @@ function loop(){
     items.splice(b,1);update();
    }
   }
+  let collisionHandledThisFrame=false;
   for(let i=items.length-1;i>=0;i--){
   const it=items[i];it.y+=3.7*speedMultiplier;
   if(it.type==='coin'&&magnetTimer>0&&it.y>300&&it.y<610&&Math.abs(it.lane-x)<2.2){it.lane+=(x-it.lane)*.10;it.y+=(590-it.y)*.07;}
@@ -728,7 +729,7 @@ function loop(){
    if(it.type==='rainbow'){rainbowTimer=600;powerupSfx();items.splice(i,1);continue;}
    if(it.type==='teleport'){const safe=[0,1,2].filter(l=>l!==Math.round(playerLane)&&!items.some(o=>o!==it&&(o.type==='obstacle'||o.type==='sign')&&Math.round(o.lane)===l&&o.y>480&&o.y<680));const destination=safe.length?safe[Math.floor(Math.random()*safe.length)]:Math.max(0,Math.min(2,Math.round(playerLane)===1?0:1));playerLane=destination;x=destination;target=destination;beep(980,.16,'sine',.05);items.splice(i,1);continue;}
    
-    if(it.type==='obstacle'||it.type==='sign'){if(jump<30){items.splice(i,1);if(shieldCharges>0){shieldCharges=0;shieldSfx();showShopNotice('🛡️ Щит защитил от столкновения!');}else{loseCoinOnHit();hearts--;heartLostSfx();}update();if(hearts<=0){hearts=0;finish();return;}continue;}}
+    if(it.type==='obstacle'||it.type==='sign'){if(jump<30&&!collisionHandledThisFrame){collisionHandledThisFrame=true;items.splice(i,1);if(shieldCharges>0){shieldCharges=0;shieldSfx();showShopNotice('🛡️ Щит защитил от столкновения!');}else{loseCoinOnHit();hearts--;heartLostSfx();}update();if(hearts<=0){hearts=0;finish();return;}continue;}}
   }
   if(it.y>730){items.splice(i,1);if(it.type==='obstacle'){score+=5;passSfx();}}
  }
