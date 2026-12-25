@@ -259,6 +259,8 @@ body.bright-mode #itemStatus{background:#132747!important;color:#dffaff!importan
       <div id="worldStatus" style="font-size:13px;margin:0 0 10px">Выбери портал в магазине!</div>
       <button id="chooseCostume" style="padding:12px 24px;margin-bottom:9px;background:linear-gradient(135deg,#a78bfa,#7c3aed);color:white">🎭 ПОСМОТРЕТЬ ВСЕ КОСТЮМЫ</button>
       <button id="start" class="primary" style="padding:15px 34px">▶ ИГРАТЬ</button>
+      <button id="reviveAd" type="button" style="display:none;padding:13px 22px;margin-top:9px;background:linear-gradient(135deg,#16a6d8,#2563eb);color:#fff;border:2px solid #9be7ff;border-radius:12px;font-weight:900">📺 СМОТРЕТЬ РЕКЛАМУ И ВОЗРОДИТЬСЯ</button>
+      <div id="adStatus" style="display:none;margin-top:10px;padding:12px;border-radius:12px;background:linear-gradient(135deg,#172554,#312e81);color:#fff;font-weight:800">📺 ДЕМО-РЕКЛАМА<br><span id="adCountdown">Подготовка...</span></div>
     </div>
   </div>
   <div class="power-actions"><button id="useMagnet">🧲 Магнит ×0</button><button id="useShield">🛡️ Щит ×0</button><button id="useExtraLane">🛣️ Дорожка ×0</button><button id="useLightning">⚡ Запасной заряд ×0</button><button id="throwElement">🔥 КИНУТЬ ОГОНЬ</button></div>
@@ -710,7 +712,7 @@ function finish(){
  running=false;held=0;stopMusic();saveProgress();beep(110,.4,'sawtooth',.1);setTimeout(()=>beep(220,.35),300);
  bonusHeart=false;maxHearts=3;hearts=Math.min(hearts,3);saveShop();update();
  $('overlayTitle').textContent='ИГРА ОКОНЧЕНА';$('overlayDesc').textContent='Очки: '+Math.floor(score);
- $('start').textContent='↻ ЕЩЁ РАЗ';$('overlay').style.display='flex';
+ $('start').textContent='↻ ЕЩЁ РАЗ';$('start').style.display='block';$('reviveAd').style.display='block';$('adStatus').style.display='none';$('overlay').style.display='flex';
 }
 function loop(){
  if(!running||paused)return;
@@ -777,7 +779,7 @@ function loop(){
 }
 function start(){
  cancelAnimationFrame(raf);if(autoSpeedMode){autoSpeed=2;autoSpeedTick=0;speedMultiplier=2;}else{speedMultiplier=selectedSpeed;}audio();hearts=maxHearts;x=1;target=1;playerLane=1;extraLaneTimer=0;jump=0;vy=0;duck=0;falling=false;fallY=0;magnetTimer=0;shieldCharges=equippedSkin==='rainbow'?1:0;elementCooldown=0;elementProjectile=null;bossShot=null;rainbowTimer=0;nextPowerupScore=Infinity;nextHeartScore=Infinity;items=[];snowball=null;nextSnowballScore=Infinity;score=0;if(savedRun){countryTourIndex=Math.max(-1,Math.min(countryTour.length-1,savedRun.countryTourIndex));currentWorld=savedRun.world||'city';nextMilestone=150;}else{countryTourIndex=-1;currentWorld='city';nextMilestone=150;}nextRoadDisappearScore=Infinity;roadGoneTimer=0;boss=null;nextBossScore=Infinity;bossMessageTimer=0;frame=0;tick=0;cityBannerTimer=0;cityBannerName='';nextSignScore=10;nextCoinBatchScore=50;coinSpawnQueue=0;coinSpawnTick=0;coinPatternIndex=0;obstacleSpawnTick=0;dragonCollectTimer=0;items=[];nextLaneClosure=Infinity;rightLanePhase='none';rightLaneTimer=0;closedLane=2;closedLane2=-1;lastClosedLane=-1;laneClosureCooldown=0;running=true;paused=false;held=0;
- $('overlay').style.display='none';$('pause').textContent='Ⅱ ПАУЗА';startSfx();music();draw();update();loop();
+ $('overlay').style.display='none';$('reviveAd').style.display='none';$('adStatus').style.display='none';$('start').style.display='block';$('pause').textContent='Ⅱ ПАУЗА';startSfx();music();draw();update();loop();
 }
 function move(d){
  if(!running||paused||falling)return;
@@ -839,6 +841,23 @@ document.querySelectorAll('[data-pet]').forEach(b=>b.addEventListener('click',()
  coins-=price;ownedPets.push(id);equippedPet=id;saveShop();refreshPets();update();draw();
 }));
 
+function reviveAfterAd(){
+ if(running)return;
+ let seconds=5;
+ $('start').style.display='none';$('reviveAd').style.display='none';
+ $('adStatus').style.display='block';$('overlayTitle').textContent='ВОЗРОЖДЕНИЕ';$('overlayDesc').textContent='Смотрим короткую демо-рекламу...';
+ $('adCountdown').textContent='Демо-реклама · '+seconds+' сек.';
+ const tickAd=()=>{
+  seconds--;
+  if(seconds>0){$('adCountdown').textContent='Демо-реклама · '+seconds+' сек.';setTimeout(tickAd,1000);return;}
+  $('adStatus').style.display='none';$('overlay').style.display='none';
+  hearts=1;running=true;paused=false;held=0;falling=false;fallY=0;
+  // Продолжаем текущий забег без сброса очков, дорожки, мира и препятствий.
+  $('pause').textContent='Ⅱ ПАУЗА';update();draw();music();loop();
+ };
+ setTimeout(tickAd,1000);
+}
+$('reviveAd').onclick=reviveAfterAd;
 $('useMagnet').onclick=()=>{if(!running||paused||magnetInventory<1)return;magnetInventory--;magnetTimer=600;saveShop();powerupSfx();update();};
 $('useShield').onclick=()=>{if(!running||paused||shieldInventory<1)return;shieldInventory--;shieldCharges=Math.min(3,shieldCharges+1);saveShop();shieldSfx();update();};
 $('useExtraLane').onclick=()=>{if(!running||paused||extraLaneInventory<1||extraLaneTimer>0)return;extraLaneInventory--;extraLaneTimer=3600;saveShop();powerupSfx();update();};
