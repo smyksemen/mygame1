@@ -247,6 +247,8 @@ body.bright-mode #itemStatus{background:#132747!important;color:#dffaff!importan
     
 
 
+    <button id="shopClose" style="background:#475569">ЗАКРЫТЬ</button>
+  </section>
     <div id="costumeAdModal" role="dialog" aria-modal="true" aria-live="polite" style="display:none;position:fixed;inset:0;z-index:2147483000;place-items:center;padding:18px;background:#10152dcc;backdrop-filter:blur(5px)">
       <div style="width:min(100%,360px);display:grid;gap:13px;background:linear-gradient(145deg,#172554,#312e81);color:#fff;border:3px solid #c4b5fd;border-radius:22px;padding:22px 18px;text-align:center;box-shadow:0 18px 55px #0009">
         <strong style="font-size:22px">📺 РЕКЛАМА — 5 СЕКУНД</strong>
@@ -257,8 +259,6 @@ body.bright-mode #itemStatus{background:#132747!important;color:#dffaff!importan
         <button id="costumeAdSkip" type="button" style="background:#64748b">ОТМЕНА</button>
       </div>
     </div>
-    <button id="shopClose" style="background:#475569">ЗАКРЫТЬ</button>
-  </section>
   <div class="speed-control" style="background:#202d48;padding:10px 14px;border-radius:12px;text-align:center;color:#fff;font-weight:900">⚡ СКОРОСТЬ: <strong id="speedValue">1×</strong><div style="display:flex;align-items:center;gap:10px;margin-top:8px"><span>1</span><input id="speedRange" type="range" min="1" max="5" step="0.5" value="1" aria-label="Скорость игры от 1 до 5" style="flex:1;accent-color:#ffd34d"><span>5</span></div><div class="auto-speed-row"><button id="pause" class="side-game-button pause-side" aria-label="Пауза">Ⅱ<span>ПАУЗА</span></button><button id="autoSpeedButton" type="button" aria-pressed="false" style="padding:10px 18px;min-height:42px;background:#16a34a;color:#fff;border-radius:9px;font-weight:900;touch-action:manipulation;position:relative;z-index:5">АВТО: ВЫКЛ</button><button id="reset" class="side-game-button reset-side" aria-label="Начать заново">↻<span>ЗАНОВО</span></button></div><div id="speedHint" style="font-size:12px;margin-top:4px">Выбери скорость вручную или включи авто</div></div>
   <div class="stage">
     <canvas id="game" width="600" height="700" aria-label="Игровое поле"></canvas>
