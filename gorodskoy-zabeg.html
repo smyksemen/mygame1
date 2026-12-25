@@ -288,8 +288,10 @@ let currentWorld='city',candyWorldUnlocked=false,ownedPortals=['city'];let cityB
 let ownedPets=[],equippedPet='',dragonCollectTimer=0,petShotCooldown=0,petProjectile=null; // питомцы отключены
 function activeElementSet(){const w=wardrobeEquipped;const sets=[['fire',1,1,1,1],['ice',4,2,2,2],['sparkle',5,6,6,6],['water',6,7,7,7],['stone',7,8,8,8]];const found=sets.find(s=>w.shoes===s[1]&&w.top===s[2]&&w.pants===s[3]&&w.hat===s[4]);return found?found[0]:null;}
 const skins=[
-{id:'fire',name:'Огненный',price:0,color:'#f97316',head:'#fed7aa',icon:'🔥'},
+{id:'fire',name:'Огненный',price:0,color:'#f97316',head:'#fed7aa',icon:'🔥',ads:1,tier:'Стихийный'},
 {id:'ice',name:'Ледяной',price:0,color:'#38bdf8',head:'#e0f2fe',icon:'❄️',ads:1,tier:'Красивый'},
+{id:'water',name:'Водный',price:0,color:'#0ea5e9',head:'#bae6fd',icon:'💧',ads:1,tier:'Стихийный'},
+{id:'stone',name:'Каменный',price:0,color:'#78716c',head:'#d6d3d1',icon:'🪨',ads:1,tier:'Стихийный'},
 {id:'crystal',name:'Кристалловый',price:0,color:'#a78bfa',head:'#ede9fe',icon:'💎',ads:2,tier:'Мощный'},
 {id:'cat',name:'Кошачий',price:0,color:'#f472b6',head:'#fce7f3',icon:'🐱',ads:1,tier:'Красивый'},
 {id:'dog',name:'Собачий',price:0,color:'#b77945',head:'#f5d0a9',icon:'🐶'},
@@ -468,15 +470,17 @@ function drawRobot(g,cx,top,scale,skin,phase,ducked,outfitOverride){
  const headY=top+(ducked?20:7),bodyY=top+(ducked?49:39),hipY=top+(ducked?77:78);
  const outfit=outfitOverride||(typeof wardrobeEquipped!=='undefined'?wardrobeEquipped:null);
  const fullFireSet=!!(typeof wardrobeEquipped!=='undefined'&&wardrobeEquipped.shoes===1&&wardrobeEquipped.top===1&&wardrobeEquipped.pants===1&&wardrobeEquipped.hat===1);
- const fullFireLook=fullFireSet||lookId==='fire',fullIceLook=lookId==='ice';
- const accent=fullFireLook?'#ffb02e':lookId==='fire'?'#ff9b45':lookId==='gold'?'#ffd45a':lookId==='ice'?'#7de7ff':lookId==='crystal'?'#d8b4fe':lookId==='cat'?'#fb8acb':lookId==='dog'?'#d6a06b':lookId==='ninja'?'#b7a1ff':'#50e5ff';
+ const fullFireLook=fullFireSet||lookId==='fire',fullIceLook=lookId==='ice',fullWaterLook=lookId==='water',fullStoneLook=lookId==='stone';
+ const accent=fullFireLook?'#ffb02e':fullWaterLook?'#38bdf8':fullStoneLook?'#d6d3d1':lookId==='fire'?'#ff9b45':lookId==='gold'?'#ffd45a':lookId==='ice'?'#7de7ff':lookId==='crystal'?'#d8b4fe':lookId==='cat'?'#fb8acb':lookId==='dog'?'#d6a06b':lookId==='ninja'?'#b7a1ff':'#50e5ff';
  const isCrystal=lookId==='crystal',isDog=lookId==='dog';
- const suitColor=fullFireLook?'#dc2626':fullIceLook?'#38bdf8':isCrystal?'#a78bfa':isDog?'#a66b3f':skin.color;
+ const suitColor=fullFireLook?'#dc2626':fullIceLook?'#38bdf8':fullWaterLook?'#0284c7':fullStoneLook?'#78716c':isCrystal?'#a78bfa':isDog?'#a66b3f':skin.color;
  const suitShade=isCrystal?'#6d28d9':isDog?'#704323':suitColor;
  const metal=g.createLinearGradient(cx-24,top,cx+24,top+110);
  if(lookId==='gold'){metal.addColorStop(0,'#fffde7');metal.addColorStop(.18,'#fff1a8');metal.addColorStop(.38,'#facc15');metal.addColorStop(.58,'#eab308');metal.addColorStop(.78,'#a16207');metal.addColorStop(1,'#713f12');}
  else if(fullFireLook){metal.addColorStop(0,'#fff7ad');metal.addColorStop(.22,'#ffb02e');metal.addColorStop(.52,'#f97316');metal.addColorStop(.78,'#dc2626');metal.addColorStop(1,'#7f1d1d');}
  else if(fullIceLook){metal.addColorStop(0,'#ffffff');metal.addColorStop(.2,'#dffaff');metal.addColorStop(.48,'#7dd3fc');metal.addColorStop(.76,'#38bdf8');metal.addColorStop(1,'#075985');}
+ else if(fullWaterLook){metal.addColorStop(0,'#e0f7ff');metal.addColorStop(.2,'#7dd3fc');metal.addColorStop(.48,'#0ea5e9');metal.addColorStop(.76,'#0369a1');metal.addColorStop(1,'#082f49');}
+ else if(fullStoneLook){metal.addColorStop(0,'#f5f5f4');metal.addColorStop(.2,'#d6d3d1');metal.addColorStop(.48,'#a8a29e');metal.addColorStop(.76,'#78716c');metal.addColorStop(1,'#292524');}
  else if(isCrystal){metal.addColorStop(0,'#fff7ff');metal.addColorStop(.25,'#e9d5ff');metal.addColorStop(.55,'#a78bfa');metal.addColorStop(.8,'#7c3aed');metal.addColorStop(1,'#4c1d95');}
  else if(isDog){metal.addColorStop(0,'#f6dfbd');metal.addColorStop(.28,'#d6a06b');metal.addColorStop(.6,'#a66b3f');metal.addColorStop(.82,'#704323');metal.addColorStop(1,'#4a2b1b');}
  else{metal.addColorStop(0,'#ffffff');metal.addColorStop(.35,'#b9d0df');metal.addColorStop(.72,'#68859d');metal.addColorStop(1,'#edfaff');}
