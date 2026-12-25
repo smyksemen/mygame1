@@ -554,6 +554,22 @@ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI
   }
   g.restore();
  }
+ // Надетый энергетический щит: плоская круглая сфера вокруг робота.
+ if(typeof shieldCharges!=='undefined'&&shieldCharges>0){
+  const pulse=1+Math.sin(phase*2.4)*.035;
+  g.save();
+  g.translate(cx,top+66);
+  g.scale(pulse,1);
+  g.shadowColor='#55eaff';g.shadowBlur=22;
+  g.fillStyle='rgba(74,220,255,.16)';
+  g.strokeStyle='rgba(150,245,255,.95)';g.lineWidth=3;
+  g.beginPath();g.ellipse(0,0,47,61,0,0,Math.PI*2);g.fill();g.stroke();
+  g.shadowBlur=0;g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=1.5;
+  g.beginPath();g.ellipse(0,0,40,54,0,-.9,1.7);g.stroke();
+  g.fillStyle='#fff';g.globalAlpha=.9;
+  for(let k=0;k<4;k++){const a=phase*.7+k*Math.PI/2, sx=Math.cos(a)*43, sy=Math.sin(a)*56;g.beginPath();g.arc(sx,sy,2.4,0,Math.PI*2);g.fill();}
+  g.restore();
+ }
  g.restore();
 }
 function draw(){
