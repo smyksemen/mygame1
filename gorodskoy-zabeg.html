@@ -375,7 +375,7 @@ function renderCostumeAssortment(){
  }).join('');
  host.querySelectorAll('canvas[data-costume-preview]').forEach(cv=>{const s=skins.find(x=>x.id===cv.dataset.costumePreview),g=cv.getContext('2d');g.fillStyle='#182945';g.fillRect(0,0,150,116);drawRobot(g,75,8,.62,s,0,false);});
 }
-let costumeAdTimer=null,costumeAdSeconds=5,costumeAdRemaining=0,costumeAdTarget='';
+let costumeAdTimer=null,costumeAdSeconds=5,costumeAdRemaining=0,costumeAdTarget='',costumeAdTotal=1;
 function finishCostumeAdStep(){
  const id=costumeAdTarget;costumeAdTarget='';
  if(id){if(!ownedSkins.includes(id))ownedSkins.push(id);saveShop();equipCostume(id);}
@@ -386,20 +386,43 @@ function finishCostumeAdStep(){
 }
 function beginCostumeAds(id,count){
  if(costumeAdTimer){clearInterval(costumeAdTimer);costumeAdTimer=null;}
- costumeAdTarget=id;costumeAdRemaining=0;costumeAdSeconds=5;
+ costumeAdTarget=id;costumeAdTotal=Math.max(1,Math.floor(Number(count)||1));costumeAdRemaining=0;costumeAdSeconds=5;
  $('costumeAdModal').style.display='grid';
- $('costumeAdText').textContent='Демо-реклама идёт — подожди 5 секунд';
+ $('costumeAdText').textContent='Реклама 1 из '+costumeAdTotal+' — подожди 5 секунд';
  $('costumeAdTimer').textContent='5';
  $('costumeAdProgress').style.width='0%';
  costumeAdTimer=setInterval(()=>{
   costumeAdSeconds=Math.max(0,costumeAdSeconds-1);
   $('costumeAdTimer').textContent=String(costumeAdSeconds);
-  $('costumeAdProgress').style.width=((5-costumeAdSeconds)*20)+'%';
+  const completed=costumeAdRemaining*5+(5-costumeAdSeconds);
+  $('costumeAdProgress').style.width=(completed/(costumeAdTotal*5)*100)+'%';
   if(costumeAdSeconds===0){
-   clearInterval(costumeAdTimer);costumeAdTimer=null;
-   $('costumeAdText').textContent='Готово! Открываем костюм…';
-   setTimeout(finishCostumeAdStep,250);
+   clearInterval(costumeAdTimer);costumeAdTimer=null;costumeAdRemaining++;
+   if(costumeAdRemaining<costumeAdTotal){
+    $('costumeAdText').textContent='Первая реклама закончилась! Реклама '+(costumeAdRemaining+1)+' из '+costumeAdTotal+' — ещё 5 секунд';
+    $('costumeAdTimer').textContent='5';
+    setTimeout(()=>{
+     if(!costumeAdTarget)return;
+     $('costumeAdText').textContent='Реклама '+(costumeAdRemaining+1)+' из '+costumeAdTotal+' — подожди 5 секунд';
+     costumeAdTimer=setInterval(()=>{
+      costumeAdSeconds=Math.max(0,costumeAdSeconds-1);
+      $('costumeAdTimer').textContent=String(costumeAdSeconds);
+      const done=costumeAdRemaining*5+(5-costumeAdSeconds);
+      $('costumeAdProgress').style.width=(done/(costumeAdTotal*5)*100)+'%';
+      if(costumeAdSeconds===0){clearInterval(costumeAdTimer);costumeAdTimer=null;costumeAdRemaining++;if(costumeAdRemaining<costumeAdTotal){$('costumeAdText').textContent='Реклама '+(costumeAdRemaining+1)+' из '+costumeAdTotal+' — ещё 5 секунд';$('costumeAdTimer').textContent='5';setTimeout(()=>{if(!costumeAdTarget)return;beginCostumeAdsContinue();},250);}else{ $('costumeAdText').textContent='Готово! Открываем костюм…';setTimeout(finishCostumeAdStep,250);}}
+     },1000);
+    },250);
+   }else{$('costumeAdText').textContent='Готово! Открываем костюм…';setTimeout(finishCostumeAdStep,250);}
   }
+ },1000);
+}
+function beginCostumeAdsContinue(){
+ $('costumeAdText').textContent='Реклама '+(costumeAdRemaining+1)+' из '+costumeAdTotal+' — подожди 5 секунд';
+ $('costumeAdTimer').textContent='5';costumeAdSeconds=5;
+ costumeAdTimer=setInterval(()=>{
+  costumeAdSeconds=Math.max(0,costumeAdSeconds-1);$('costumeAdTimer').textContent=String(costumeAdSeconds);
+  const done=costumeAdRemaining*5+(5-costumeAdSeconds);$('costumeAdProgress').style.width=(done/(costumeAdTotal*5)*100)+'%';
+  if(costumeAdSeconds===0){clearInterval(costumeAdTimer);costumeAdTimer=null;costumeAdRemaining++;if(costumeAdRemaining<costumeAdTotal){$('costumeAdText').textContent='Реклама '+(costumeAdRemaining+1)+' из '+costumeAdTotal+' — ещё 5 секунд';$('costumeAdTimer').textContent='5';setTimeout(beginCostumeAdsContinue,250);}else{$('costumeAdText').textContent='Готово! Открываем костюм…';setTimeout(finishCostumeAdStep,250);}}
  },1000);
 }
 function equipCostume(id){
