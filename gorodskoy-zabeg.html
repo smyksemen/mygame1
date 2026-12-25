@@ -706,13 +706,21 @@ function loop(){
  if(held){let next=Math.max(0,Math.min(extraLaneTimer>0?3:2,target+held*.035));if(rightLanePhase==='closed'&&(Math.round(next)===closedLane||Math.round(next)===closedLane2))next=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);target=next;}
  if(rightLanePhase==='closed'&&(playerLane===closedLane||playerLane===closedLane2)){const safeLane=[0,1,2].find(l=>l!==closedLane&&l!==closedLane2);playerLane=safeLane;target=safeLane;}
  x+=(target-x)*.52;
- for(let i=items.length-1;i>=0;i--){
+ // Сначала подбираем радужные кубики, чтобы щит включился до обработки препятствий в этом же кадре.
+  for(let b=items.length-1;b>=0;b--){
+   const box=items[b];
+   if(box.type==='box'&&Math.abs(box.y-590)<38&&Math.abs(box.lane-x)<0.6){
+    shieldCharges=1;powerupSfx();showShopNotice('🛡️ +1 щит! Он защитит от одного столкновения.');
+    items.splice(b,1);update();
+   }
+  }
+  for(let i=items.length-1;i>=0;i--){
   const it=items[i];it.y+=3.7*speedMultiplier;
   if(it.type==='coin'&&magnetTimer>0&&it.y>300&&it.y<610&&Math.abs(it.lane-x)<2.2){it.lane+=(x-it.lane)*.10;it.y+=(590-it.y)*.07;}
   if(false&&equippedPet==='dragon'&&dragonCollectTimer>0&&it.type==='coin'&&it.y>430&&it.y<625&&Math.abs(it.lane-x)<1.25){coins+=10;saveShop();beep(850);setTimeout(()=>beep(1200),80);items.splice(i,1);continue;}
   if(!(rightLanePhase!=='none'&&(it.lane===closedLane||it.lane===closedLane2))&&Math.abs(it.y-590)<(it.type==='coin'&&magnetTimer>0?34:20)&&Math.abs(it.lane-x)<(it.type==='coin'&&magnetTimer>0?.55:.36)){
    if(it.type==='coin'){coins+=1;saveShop();beep(900,.09,'sine',.035);items.splice(i,1);continue;}
-   if(it.type==='box'){shieldCharges=1;powerupSfx();showShopNotice('🛡️ +1 щит! Он защитит от одного столкновения.');items.splice(i,1);update();continue;}
+   if(it.type==='box'){items.splice(i,1);continue;}
    if(it.type==='portal'){items.splice(i,1);continue;}
    if(it.type==='heart'){hearts=Math.min(maxHearts,hearts+1);powerupSfx();items.splice(i,1);update();continue;}
    if(it.type==='magnet'){magnetTimer=420;powerupSfx();items.splice(i,1);continue;}
