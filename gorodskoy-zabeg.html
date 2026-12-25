@@ -259,7 +259,7 @@ body.bright-mode #itemStatus{background:#132747!important;color:#dffaff!importan
       <div id="worldStatus" style="font-size:13px;margin:0 0 10px">Выбери портал в магазине!</div>
       <button id="chooseCostume" style="padding:12px 24px;margin-bottom:9px;background:linear-gradient(135deg,#a78bfa,#7c3aed);color:white">🎭 ПОСМОТРЕТЬ ВСЕ КОСТЮМЫ</button>
       <button id="start" class="primary" style="padding:15px 34px">▶ ИГРАТЬ</button>
-      <button id="reviveAd" type="button" style="display:none;padding:13px 22px;margin-top:9px;background:linear-gradient(135deg,#16a6d8,#2563eb);color:#fff;border:2px solid #9be7ff;border-radius:12px;font-weight:900">📺 СМОТРЕТЬ РЕКЛАМУ И ВОЗРОДИТЬСЯ</button>
+      <button id="reviveAd" type="button" style="display:none!important;flex:0 0 auto;width:min(92%,390px);min-height:58px;padding:14px 12px;margin:12px auto 4px;background:linear-gradient(135deg,#00b8e8,#2457e8);color:#fff;border:3px solid #fff;border-radius:16px;font-size:16px;line-height:1.25;font-weight:1000;box-shadow:0 5px 0 #1740a5,0 0 18px #00b8e899">📺 РЕКЛАМА → ВОЗРОДИТЬСЯ</button>
       <div id="adStatus" style="display:none;margin-top:10px;padding:12px;border-radius:12px;background:linear-gradient(135deg,#172554,#312e81);color:#fff;font-weight:800">📺 ДЕМО-РЕКЛАМА<br><span id="adCountdown">Подготовка...</span></div>
     </div>
   </div>
@@ -712,7 +712,7 @@ function finish(){
  running=false;held=0;stopMusic();saveProgress();beep(110,.4,'sawtooth',.1);setTimeout(()=>beep(220,.35),300);
  bonusHeart=false;maxHearts=3;hearts=Math.min(hearts,3);saveShop();update();
  $('overlayTitle').textContent='ИГРА ОКОНЧЕНА';$('overlayDesc').textContent='Очки: '+Math.floor(score);
- $('start').textContent='↻ ЕЩЁ РАЗ';$('start').style.display='block';$('reviveAd').style.display='block';$('adStatus').style.display='none';$('overlay').style.display='flex';
+ $('start').textContent='↻ ЕЩЁ РАЗ';$('start').style.display='block';$('chooseCostume').style.display='none';$('reviveAd').style.setProperty('display','block','important');$('adStatus').style.display='none';$('overlay').style.display='flex';
 }
 function loop(){
  if(!running||paused)return;
@@ -779,7 +779,7 @@ function loop(){
 }
 function start(){
  cancelAnimationFrame(raf);if(autoSpeedMode){autoSpeed=2;autoSpeedTick=0;speedMultiplier=2;}else{speedMultiplier=selectedSpeed;}audio();hearts=maxHearts;x=1;target=1;playerLane=1;extraLaneTimer=0;jump=0;vy=0;duck=0;falling=false;fallY=0;magnetTimer=0;shieldCharges=equippedSkin==='rainbow'?1:0;elementCooldown=0;elementProjectile=null;bossShot=null;rainbowTimer=0;nextPowerupScore=Infinity;nextHeartScore=Infinity;items=[];snowball=null;nextSnowballScore=Infinity;score=0;if(savedRun){countryTourIndex=Math.max(-1,Math.min(countryTour.length-1,savedRun.countryTourIndex));currentWorld=savedRun.world||'city';nextMilestone=150;}else{countryTourIndex=-1;currentWorld='city';nextMilestone=150;}nextRoadDisappearScore=Infinity;roadGoneTimer=0;boss=null;nextBossScore=Infinity;bossMessageTimer=0;frame=0;tick=0;cityBannerTimer=0;cityBannerName='';nextSignScore=10;nextCoinBatchScore=50;coinSpawnQueue=0;coinSpawnTick=0;coinPatternIndex=0;obstacleSpawnTick=0;dragonCollectTimer=0;items=[];nextLaneClosure=Infinity;rightLanePhase='none';rightLaneTimer=0;closedLane=2;closedLane2=-1;lastClosedLane=-1;laneClosureCooldown=0;running=true;paused=false;held=0;
- $('overlay').style.display='none';$('reviveAd').style.display='none';$('adStatus').style.display='none';$('start').style.display='block';$('pause').textContent='Ⅱ ПАУЗА';startSfx();music();draw();update();loop();
+ $('overlay').style.display='none';$('reviveAd').style.setProperty('display','none','important');$('chooseCostume').style.display='';$('adStatus').style.display='none';$('start').style.display='block';$('pause').textContent='Ⅱ ПАУЗА';startSfx();music();draw();update();loop();
 }
 function move(d){
  if(!running||paused||falling)return;
