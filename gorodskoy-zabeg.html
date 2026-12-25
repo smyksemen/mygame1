@@ -664,21 +664,24 @@ function draw(){
  ctx.globalAlpha=falling?Math.max(0,1-fallY/190):1;
  const skin=skins.find(s=>s.id===equippedSkin)||skins[0];
  ctx.save();ctx.shadowColor=skin.id==='ice'?'#4deaff':skin.id==='fire'?'#ff642e':skin.id==='gold'?'#ffd84a':'#65eaff';ctx.shadowBlur=24;drawRobot(ctx,px,py,1.12,skin,frame/5+jump*.08,duck>0);ctx.restore();ctx.globalAlpha=1;
- // Щит рисуется поверх всего персонажа непосредственно в игровом кадре.
+ // Каждый заряд щита виден отдельным светящимся контуром вокруг персонажа.
  if(shieldCharges>0){
-  const pulse=1+Math.sin(frame*.12)*.035;
+  const pulse=1+Math.sin(frame*.12)*.025;
   ctx.save();ctx.translate(px,py+63);ctx.scale(pulse,1);
-  ctx.globalAlpha=.32;ctx.fillStyle='#38d9ff';ctx.beginPath();ctx.ellipse(0,0,51,66,0,0,Math.PI*2);ctx.fill();
-  ctx.globalAlpha=1;ctx.shadowColor='#42eaff';ctx.shadowBlur=25;ctx.strokeStyle='#8ff5ff';ctx.lineWidth=4;
-  ctx.beginPath();ctx.ellipse(0,0,51,66,0,0,Math.PI*2);ctx.stroke();
+  for(let layer=shieldCharges-1;layer>=0;layer--){
+   const rx=51+layer*9,ry=66+layer*9;
+   ctx.globalAlpha=layer===0?.22:.10;ctx.fillStyle='#38d9ff';ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);ctx.fill();
+   ctx.globalAlpha=1;ctx.shadowColor='#42eaff';ctx.shadowBlur=22;ctx.strokeStyle=layer===0?'#8ff5ff':'#48c9ff';ctx.lineWidth=layer===0?4:3;
+   ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);ctx.stroke();
+  }
   ctx.shadowBlur=0;ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2;
   ctx.beginPath();ctx.ellipse(0,0,44,59,0,-1.1,1.5);ctx.stroke();
-  ctx.fillStyle='#fff';for(let k=0;k<4;k++){const a=frame*.035+k*Math.PI/2;ctx.beginPath();ctx.arc(Math.cos(a)*48,Math.sin(a)*63,2.8,0,Math.PI*2);ctx.fill();}
+  ctx.fillStyle='#fff';for(let k=0;k<4;k++){const a=frame*.035+k*Math.PI/2;ctx.beginPath();ctx.arc(Math.cos(a)*(48+(shieldCharges-1)*9),Math.sin(a)*(63+(shieldCharges-1)*9),2.8,0,Math.PI*2);ctx.fill();}
   ctx.restore();
  }
  if(cityBannerTimer>0){ctx.save();ctx.fillStyle='rgba(8,18,35,.82)';ctx.fillRect(105,82,390,82);ctx.textAlign='center';ctx.fillStyle='#ffffff';ctx.font='bold 22px system-ui';ctx.fillText('НОВЫЙ МИР!',300,112);ctx.font='bold 27px system-ui';ctx.fillStyle='#fde68a';ctx.fillText(cityBannerName,300,146);ctx.restore();}
 }
-function update(){if(Math.floor(score)>best){best=Math.floor(score);try{localStorage.setItem('city-run-best',String(best));}catch(e){}} $('speedRange').value=autoSpeedMode?speedMultiplier:selectedSpeed;$('speedRange').disabled=autoSpeedMode;$('autoSpeedButton').textContent=autoSpeedMode?'АВТО: ВКЛ':'АВТО: ВЫКЛ';$('autoSpeedButton').style.background=autoSpeedMode?'#dc7c19':'#16a34a';$('speedHint').textContent=autoSpeedMode?'Авто: +0,5× каждые 15 секунд · столкновение −1×':'Ручной режим: выбери скорость от 1 до 5';$('speedValue').textContent=Number(speedMultiplier.toFixed(1))+'×';$('score').textContent=Math.floor(score);$('coins').textContent=coins;$('best').textContent=best;$('wallet').textContent=coins;$('boxCountTop').textContent='🛡️ '+(shieldCharges>0?1:0);$('hearts').textContent='❤️'.repeat(hearts)+'🖤'.repeat(maxHearts-hearts);$('speedValue').textContent=Number(speedMultiplier.toFixed(1))+'×';$('useMagnet').textContent='🧲 Магнит ×'+magnetInventory;$('useShield').textContent='🛡️ Щит ×'+shieldInventory;$('useLightning').textContent='⚡ Запас ×'+lightningInventory;$('useExtraLane').textContent='🛣️ Дорожка ×'+extraLaneInventory+ (extraLaneTimer>0?' · '+Math.ceil(extraLaneTimer/60)+'с':'');$('useExtraLane').disabled=!running||paused||extraLaneInventory<1||extraLaneTimer>0;$('useMagnet').disabled=!running||paused||magnetInventory<1;$('useShield').disabled=!running||paused||shieldInventory<1;$('useLightning').disabled=!running||paused||lightningInventory<1;const element=$('throwElement'),elementKind=activeElementSet();element.style.display=elementKind?'block':'none';element.textContent=({fire:'🔥 КИНУТЬ ОГОНЬ',ice:'❄️ КИНУТЬ ЛЁД',sparkle:'✨ КИНУТЬ БЛЁСТКИ',water:'💧 КИНУТЬ ВОДУ',stone:'🪨 КИНУТЬ КАМНИ'})[elementKind];element.disabled=!running||paused||!elementKind||elementCooldown>0;element.textContent+=(elementCooldown>0?' · '+Math.ceil(elementCooldown/60)+'с':''); }
+function update(){if(Math.floor(score)>best){best=Math.floor(score);try{localStorage.setItem('city-run-best',String(best));}catch(e){}} $('speedRange').value=autoSpeedMode?speedMultiplier:selectedSpeed;$('speedRange').disabled=autoSpeedMode;$('autoSpeedButton').textContent=autoSpeedMode?'АВТО: ВКЛ':'АВТО: ВЫКЛ';$('autoSpeedButton').style.background=autoSpeedMode?'#dc7c19':'#16a34a';$('speedHint').textContent=autoSpeedMode?'Авто: +0,5× каждые 15 секунд · столкновение −1×':'Ручной режим: выбери скорость от 1 до 5';$('speedValue').textContent=Number(speedMultiplier.toFixed(1))+'×';$('score').textContent=Math.floor(score);$('coins').textContent=coins;$('best').textContent=best;$('wallet').textContent=coins;$('boxCountTop').textContent='🛡️ '+shieldCharges;$('hearts').textContent='❤️'.repeat(hearts)+'🖤'.repeat(maxHearts-hearts);$('speedValue').textContent=Number(speedMultiplier.toFixed(1))+'×';$('useMagnet').textContent='🧲 Магнит ×'+magnetInventory;$('useShield').textContent='🛡️ Щит ×'+shieldInventory;$('useLightning').textContent='⚡ Запас ×'+lightningInventory;$('useExtraLane').textContent='🛣️ Дорожка ×'+extraLaneInventory+ (extraLaneTimer>0?' · '+Math.ceil(extraLaneTimer/60)+'с':'');$('useExtraLane').disabled=!running||paused||extraLaneInventory<1||extraLaneTimer>0;$('useMagnet').disabled=!running||paused||magnetInventory<1;$('useShield').disabled=!running||paused||shieldInventory<1;$('useLightning').disabled=!running||paused||lightningInventory<1;const element=$('throwElement'),elementKind=activeElementSet();element.style.display=elementKind?'block':'none';element.textContent=({fire:'🔥 КИНУТЬ ОГОНЬ',ice:'❄️ КИНУТЬ ЛЁД',sparkle:'✨ КИНУТЬ БЛЁСТКИ',water:'💧 КИНУТЬ ВОДУ',stone:'🪨 КИНУТЬ КАМНИ'})[elementKind];element.disabled=!running||paused||!elementKind||elementCooldown>0;element.textContent+=(elementCooldown>0?' · '+Math.ceil(elementCooldown/60)+'с':''); }
 function spawn(type){
  const closedSet=[closedLane,...(closedLane2>=0?[closedLane2]:[])];
  const openLanes=[0,1,2,...(extraLaneTimer>0?[3]:[])].filter(lane=>rightLanePhase!=='closed'||!closedSet.includes(lane));
@@ -718,7 +721,7 @@ function loop(){
  nextBossScore=Infinity;
  if(boss){boss.timer--;boss.moveTick++;boss.attackTick++;petShotCooldown=0;petProjectile=null;if(petProjectile){petProjectile.y-=12;const bossLaneNow=boss.fromLane+(boss.toLane-boss.fromLane)*Math.min(1,boss.moveTick/150);if(petProjectile.y<245&&petProjectile.y>115&&Math.abs(petProjectile.lane-bossLaneNow)<0.55){boss.hp--;petProjectile=null;beep(660,.1,'triangle',.04);if(boss.hp<=0){boss=null;bossShot=null;petProjectile=null;coins+=100;saveShop();bossMessageTimer=180;powerupSfx();update();}}else if(petProjectile.y< -30)petProjectile=null;}if(boss.moveTick>=150){boss.fromLane=boss.toLane;const lanes=[0,1,2].filter(l=>l!==boss.toLane);boss.toLane=lanes[Math.floor(Math.random()*lanes.length)];boss.lane=boss.toLane;boss.moveTick=0;}
   if(boss.attackTick>=150){boss.attackTick=0;const effect=Math.floor(Math.random()*3);if(effect===0){extraLaneTimer=Math.max(extraLaneTimer,480);}else{bossShot={lane:playerLane,y:205};}alertSfx();}
-  if(bossShot){bossShot.y+=7;if(bossShot.y>=510&&bossShot.lane===playerLane&&jump<28&&!falling){if(shieldCharges>0){shieldCharges=0;shieldSfx();}else{loseCoinOnHit();hearts--;heartLostSfx();update();if(hearts<=0){hearts=0;finish();return;}}bossShot=null;}else if(bossShot.y>730)bossShot=null;}
+  if(bossShot){bossShot.y+=7;if(bossShot.y>=510&&bossShot.lane===playerLane&&jump<28&&!falling){if(shieldCharges>0){shieldCharges--;shieldSfx();}else{loseCoinOnHit();hearts--;heartLostSfx();update();if(hearts<=0){hearts=0;finish();return;}}bossShot=null;}else if(bossShot.y>730)bossShot=null;}
   if(boss.timer<=0){boss=null;bossShot=null;petProjectile=null;nextBossScore+=500;alertSfx();}
  }
  nextPowerupScore=Infinity;
@@ -742,7 +745,7 @@ function loop(){
   for(let b=items.length-1;b>=0;b--){
    const box=items[b];
    if(box.type==='box'&&Math.abs(box.y-590)<38&&Math.abs(box.lane-x)<0.6){
-    shieldCharges=1;powerupSfx();showShopNotice('🛡️ +1 щит! Он защитит от одного столкновения.');
+    shieldCharges=Math.min(3,shieldCharges+1);powerupSfx();showShopNotice('🛡️ +1 щит! Теперь зарядов: '+shieldCharges+'.');
     items.splice(b,1);update();
    }
   }
@@ -757,11 +760,11 @@ function loop(){
    if(it.type==='portal'){items.splice(i,1);continue;}
    if(it.type==='heart'){hearts=Math.min(maxHearts,hearts+1);powerupSfx();items.splice(i,1);update();continue;}
    if(it.type==='magnet'){magnetTimer=420;powerupSfx();items.splice(i,1);continue;}
-   if(it.type==='shield'){shieldCharges=1;powerupSfx();items.splice(i,1);continue;}
+   if(it.type==='shield'){shieldCharges=Math.min(3,shieldCharges+1);powerupSfx();items.splice(i,1);continue;}
    if(it.type==='rainbow'){rainbowTimer=600;powerupSfx();items.splice(i,1);continue;}
    if(it.type==='teleport'){const safe=[0,1,2].filter(l=>l!==Math.round(playerLane)&&!items.some(o=>o!==it&&(o.type==='obstacle'||o.type==='sign')&&Math.round(o.lane)===l&&o.y>480&&o.y<680));const destination=safe.length?safe[Math.floor(Math.random()*safe.length)]:Math.max(0,Math.min(2,Math.round(playerLane)===1?0:1));playerLane=destination;x=destination;target=destination;beep(980,.16,'sine',.05);items.splice(i,1);continue;}
    
-    if(it.type==='obstacle'||it.type==='sign'){if(jump<30&&!collisionHandledThisFrame){collisionHandledThisFrame=true;items.splice(i,1);if(shieldCharges>0){shieldCharges=0;shieldSfx();showShopNotice('🛡️ Щит защитил от столкновения!');}else{loseCoinOnHit();hearts--;heartLostSfx();}update();if(hearts<=0){hearts=0;finish();return;}continue;}}
+    if(it.type==='obstacle'||it.type==='sign'){if(jump<30&&!collisionHandledThisFrame){collisionHandledThisFrame=true;items.splice(i,1);if(shieldCharges>0){shieldCharges--;shieldSfx();showShopNotice('🛡️ Щит защитил! Осталось зарядов: '+shieldCharges+'.');}else{loseCoinOnHit();hearts--;heartLostSfx();}update();if(hearts<=0){hearts=0;finish();return;}continue;}}
   }
   if(it.y>730){items.splice(i,1);if(it.type==='obstacle'){score+=5;passSfx();}}
  }
@@ -835,7 +838,7 @@ document.querySelectorAll('[data-pet]').forEach(b=>b.addEventListener('click',()
 }));
 
 $('useMagnet').onclick=()=>{if(!running||paused||magnetInventory<1)return;magnetInventory--;magnetTimer=600;saveShop();powerupSfx();update();};
-$('useShield').onclick=()=>{if(!running||paused||shieldInventory<1)return;shieldInventory--;shieldCharges=1;saveShop();shieldSfx();update();};
+$('useShield').onclick=()=>{if(!running||paused||shieldInventory<1)return;shieldInventory--;shieldCharges=Math.min(3,shieldCharges+1);saveShop();shieldSfx();update();};
 $('useExtraLane').onclick=()=>{if(!running||paused||extraLaneInventory<1||extraLaneTimer>0)return;extraLaneInventory--;extraLaneTimer=3600;saveShop();powerupSfx();update();};
  $('useLightning').onclick=()=>{if(!running||paused||lightningInventory<1)return;lightningInventory--;shieldCharges++;saveShop();shieldSfx();update();};
 $('throwElement').onclick=throwElement;
