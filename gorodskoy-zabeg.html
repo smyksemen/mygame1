@@ -666,7 +666,11 @@ function spawnCoinPattern(){
 }
 function spawnPowerup(){const roll=Math.random();const type=roll<.35?'magnet':roll<.58?'shield':roll<.80?'rainbow':'teleport';spawn(type);}
 function spawnRow(){
- for(let lane=0;lane<(extraLaneTimer>0?4:3);lane++)if(rightLanePhase!=='closed'||(lane!==closedLane&&lane!==closedLane2))items.push({lane,y:-35,type:'obstacle',kind:[0,2,3,4,5,6,7][obstacleColorIndex++%8],row:true});
+ for(let lane=0;lane<(extraLaneTimer>0?4:3);lane++)if(rightLanePhase!=='closed'||(lane!==closedLane&&lane!==closedLane2)){
+  const kind=[0,2,3,4,5,6,7][obstacleColorIndex++%8];
+  // Радужный квадрат (kind 7) теперь бонусный кубик, а не препятствие.
+  items.push({lane,y:-35,type:kind===7?'box':'obstacle',kind,row:true});
+ }
 }
 function finish(){
  const finalScore=Math.floor(score);if(finalScore>best)best=finalScore;try{localStorage.setItem('city-run-best',String(best));}catch(e){};$('best').textContent=best;
