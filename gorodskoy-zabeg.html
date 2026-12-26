@@ -372,45 +372,7 @@ body.bright-mode .store-card,body.bright-mode .skin-card,body.bright-mode .item-
 </section>
 
     <div id="itemStatus" role="status" aria-live="polite"></div>
-    <section id="legendaryDragonPack" style="margin:14px 0;padding:16px;border:3px solid #f59e0b;border-radius:20px;background:radial-gradient(circle at 50% 0%,#9a3412,#3b1d12 72%);color:#fff;text-align:center;box-shadow:0 5px 0 #78350f">
-      <svg id="dragonPackPreview" viewBox="0 0 320 210" role="img" aria-label="Огненный дракон с большими крыльями, рогами и пламенем" style="display:block;width:min(100%,340px);height:auto;margin:0 auto 10px;border-radius:16px;background:radial-gradient(ellipse at 50% 65%,#9a3412,#32130d 72%);filter:drop-shadow(0 5px 10px #fb923c88)">
-        <defs>
-          <linearGradient id="dragonBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd27a"/><stop offset=".38" stop-color="#f07824"/><stop offset="1" stop-color="#741b12"/></linearGradient>
-          <linearGradient id="dragonWing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9b38"/><stop offset="1" stop-color="#54130f"/></linearGradient>
-          <radialGradient id="dragonFire"><stop stop-color="#fff8a6"/><stop offset=".45" stop-color="#ffb21c"/><stop offset="1" stop-color="#ef3e0b" stop-opacity="0"/></radialGradient>
-        </defs>
-        <ellipse cx="157" cy="185" rx="91" ry="9" fill="#120908" opacity=".55"/>
-        <path d="M137 116 Q83 78 49 36 Q61 91 88 123 Q48 114 22 89 Q35 146 113 151Z" fill="url(#dragonWing)" stroke="#3b160e" stroke-width="5"/>
-        <path d="M174 113 Q211 60 271 30 Q250 91 226 124 Q269 110 298 85 Q285 145 196 153Z" fill="url(#dragonWing)" stroke="#3b160e" stroke-width="5"/>
-        <g fill="none" stroke="#ffbd62" stroke-width="4" stroke-linecap="round"><path d="M139 144L61 43M139 144L28 93M181 143L267 38M181 143L293 91"/></g>
-        <path d="M123 145 Q76 158 45 137 Q74 180 130 164" fill="none" stroke="#a83217" stroke-width="13" stroke-linecap="round"/>
-        <path d="M129 139 Q154 104 196 126 Q220 142 201 166 Q168 185 128 161Z" fill="url(#dragonBody)" stroke="#48160f" stroke-width="5"/>
-        <path d="M151 151 Q174 139 199 153 L190 171 Q165 178 146 163Z" fill="#f7c16b" stroke="#8e3a1c" stroke-width="3"/>
-        <path d="M188 134 Q204 91 232 93 Q254 93 259 111 L249 131 Q225 143 202 145Z" fill="url(#dragonBody)" stroke="#48160f" stroke-width="5"/>
-        <path d="M235 111 L281 119 L264 139 L235 134Z" fill="#e98738" stroke="#48160f" stroke-width="4"/>
-        <path d="M224 95L213 62L242 88M246 97L264 69L258 105" fill="#f8d18a" stroke="#48160f" stroke-width="4" stroke-linejoin="round"/>
-        <ellipse cx="245" cy="107" rx="6" ry="5" fill="#fff0c8"/><ellipse cx="247" cy="107" rx="2" ry="4" fill="#8ee34b"/>
-        <path d="M275 122 Q308 105 311 125 Q299 143 273 132Z" fill="url(#dragonFire)"/>
-        <path d="M270 125 Q300 111 304 126 Q289 130 275 131Z" fill="#ffdf55"/>
-        <g fill="url(#dragonBody)" stroke="#48160f" stroke-width="4" stroke-linejoin="round"><path d="M140 153L127 181L145 181L155 158Z"/><path d="M184 157L190 183L208 181L201 151Z"/></g>
-        <g fill="#ffe0a0"><path d="M127 179L132 190L137 180M143 179L148 190L152 178M190 180L196 191L200 179M203 179L209 189L214 178"/></g>
-        <g fill="#f5b34c" stroke="#6b2114" stroke-width="2"><path d="M125 125L131 106L139 126Z"/><path d="M143 119L151 99L158 124Z"/><path d="M161 118L170 100L176 127Z"/><path d="M180 120L190 104L194 132Z"/></g>
-        <path d="M222 91 Q235 79 250 89" fill="none" stroke="#ffd27a" stroke-width="4"/>
-        <text x="160" y="204" text-anchor="middle" fill="#ffd27a" font-size="11" font-weight="800" letter-spacing="2">FIRE DRAGON</text>
-      </svg>
-      <strong style="font-size:20px;color:#fde68a">ОГНЕННАЯ КОЖА — ДРАКОН</strong>
-      <p style="margin:8px 0 12px">Посмотри, как выглядит огненный дракон:</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;font-weight:700;font-size:13px">
-        <div style="padding:9px;background:#ffffff18;border-radius:12px">🐉 Драконий костюм</div>
-        <div style="padding:9px;background:#ffffff18;border-radius:12px">🔥 Огненный след</div>
-        <div style="padding:9px;background:#ffffff18;border-radius:12px">✨ Особое свечение</div>
-        <div style="padding:9px;background:#ffffff18;border-radius:12px">🔊 Звук открытия</div>
-      </div>
-      <p style="margin:12px 0 5px;font-size:12px;color:#fed7aa">В демо-версии набор открывается бесплатно — деньги не списываются.</p>
-      <strong style="font-size:20px;color:#fde68a">50 NOK · ДЕМО, БЕЗ СПИСАНИЯ ДЕНЕГ</strong>
-      <button type="button" onclick="buyLegendaryDragon()" style="width:100%;margin-top:10px;background:linear-gradient(135deg,#fbbf24,#ea580c);color:#451a03;font-weight:900;border:0;border-radius:12px;padding:13px">🐉 ПОЛУЧИТЬ В ДЕМО</button>
-      <div id="dragonPackStatus" style="margin-top:8px;font-weight:800;color:#fde68a" aria-live="polite"></div>
-    </section>
+
     <div class="shop-tabs"><button id="wardrobeTab" class="active">👕 ОДЕЖДА</button></div>
     <div id="wardrobeSection">
     <div class="wardrobe">
@@ -623,18 +585,6 @@ try{currentWorld='city';candyWorldUnlocked=false;ownedPortals=['city'];localStor
 function loseCoinOnHit(){coins=Math.max(0,coins-1);if(autoSpeedMode){autoSpeed=Math.max(1,autoSpeed-0.5);speedMultiplier=autoSpeed;autoSpeedTick=0;}saveShop();update();$('speedValue').textContent=Number(speedMultiplier.toFixed(1))+'×';}
 function saveShop(){try{localStorage.setItem('city-run-world',currentWorld);localStorage.setItem('city-run-candy-unlocked',candyWorldUnlocked?'1':'0');localStorage.setItem('city-run-portals',JSON.stringify(ownedPortals));localStorage.setItem('city-run-coins',String(coins));localStorage.setItem('city-run-max-hearts','3');localStorage.setItem('city-run-bonus-heart',bonusHeart?'1':'0');localStorage.setItem('city-run-magnets',String(magnetInventory));localStorage.setItem('city-run-shields',String(shieldInventory));localStorage.setItem('city-run-lightnings',String(lightningInventory));localStorage.setItem('city-run-extra-lanes',String(extraLaneInventory));localStorage.setItem('city-run-rainbow-boxes',String(rainbowBoxCount));localStorage.setItem('city-run-owned-skins',JSON.stringify(ownedSkins));localStorage.setItem('city-run-equipped-skin',equippedSkin);localStorage.setItem('city-run-pets',JSON.stringify(ownedPets));localStorage.setItem('city-run-equipped-pet',equippedPet);}catch(e){}}
 
-function buyLegendaryDragon(){
- const id='legendaryDragon';
- if(!ownedSkins.includes(id))ownedSkins.push(id);
- equippedSkin=id;
- saveShop();
- const status=$('dragonPackStatus');
- if(status)status.textContent='🎉 Огненная кожа открыта и уже надета!';
- showShopNotice('🐉 Огненная кожа открыта! Дракон уже надет.');
- powerupSfx();
- draw();
- update();
-}
 function renderShop(){ $('wallet').textContent=coins; }
 
 let rainbowBoxSpawnTick=0;
