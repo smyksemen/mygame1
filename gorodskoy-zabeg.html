@@ -822,6 +822,35 @@ function drawVehicleCostume(g,cx,top,scale,phase,kind){
   rr(-28,88,56,5,2,'#334155');wheel(-21,99,8);wheel(21,99,8);
   g.fillStyle='#fef3c7';g.shadowColor='#fde68a';g.shadowBlur=12;g.beginPath();g.arc(0,66,5,0,Math.PI*2);g.fill();g.shadowBlur=0;rr(-7,0,14,8,3,'#e2e8f0');shine(-24,27,48);
  }
+ // Дополнительные декоративные детали для транспорта.
+ if(kind==='car'){
+  // Гоночные полосы на капоте и боковые воздухозаборники.
+  g.save();
+  g.fillStyle='#fff1f2';g.beginPath();g.moveTo(-5,24);g.lineTo(-2,24);g.lineTo(-5,69);g.lineTo(-9,69);g.closePath();g.fill();
+  g.fillStyle='#fff1f2';g.beginPath();g.moveTo(3,24);g.lineTo(6,24);g.lineTo(10,69);g.lineTo(6,69);g.closePath();g.fill();
+  rr(-35,53,7,3,1,'#7f1d1d');rr(28,53,7,3,1,'#7f1d1d');
+  g.fillStyle='#fef08a';g.shadowColor='#fef08a';g.shadowBlur=8;g.beginPath();g.arc(-30,60,2,0,Math.PI*2);g.arc(30,60,2,0,Math.PI*2);g.fill();g.shadowBlur=0;
+  g.restore();
+ }else if(kind==='plane'){
+  // Контрастная ливрея, красный хвост и маленький логотип.
+  g.save();
+  g.strokeStyle='#2563eb';g.lineWidth=3;g.beginPath();g.moveTo(-5,51);g.lineTo(-5,91);g.stroke();
+  g.strokeStyle='#ef4444';g.lineWidth=2;g.beginPath();g.moveTo(5,51);g.lineTo(5,91);g.stroke();
+  g.fillStyle='#fbbf24';g.beginPath();g.arc(0,18,2.5,0,Math.PI*2);g.fill();
+  g.fillStyle='#1d4ed8';g.font='bold 6px system-ui';g.textAlign='center';g.fillText('SKY',0,82);
+  g.restore();
+ }else if(kind==='train'){
+  // Номер локомотива, яркие фары, решётка и паровые облачка.
+  g.save();
+  rr(-17,59,34,9,3,'#075985');rr(-13,61,26,2,1,'#bae6fd');
+  g.fillStyle='#fef3c7';g.shadowColor='#fde68a';g.shadowBlur=10;
+  for(const x of [-22,22]){g.beginPath();g.arc(x,66,3,0,Math.PI*2);g.fill();}
+  g.shadowBlur=0;
+  rr(-8,84,16,7,2,'#1e293b');g.fillStyle='#fbbf24';g.font='bold 6px system-ui';g.textAlign='center';g.fillText('07',0,90);
+  g.fillStyle='#e0f2fe';g.globalAlpha=.8;
+  for(const p of [[-15,0,4],[14,-5,3],[0,-8,3]]){g.beginPath();g.arc(p[0],p[1],p[2],0,Math.PI*2);g.fill();}
+  g.restore();
+ }
  g.save();g.globalAlpha=.28;g.strokeStyle='#fff';g.lineWidth=1.2;g.beginPath();g.moveTo(-27,42);g.quadraticCurveTo(-12,27,0,29);g.stroke();g.restore();g.restore();
 }
 function drawRearRaceCar(g,cx,cy,scale,phase){
