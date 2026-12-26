@@ -373,7 +373,7 @@ body.bright-mode .store-card,body.bright-mode .skin-card,body.bright-mode .item-
     </article>
     <article class="coin-pack">
       <div class="pack-art">💰</div><strong>СРЕДНИЙ НАБОР</strong>
-      <div class="pack-coins">500 монет</div><div class="pack-price">100 NOK <small>демо</small></div>
+      <div class="pack-coins">200 монет</div><div class="pack-price">100 NOK <small>демо</small></div>
       <small class="pack-note">Такая же цена за монету, как в маленьком наборе</small>
       <button type="button" data-coin-pack="medium">ПОЛУЧИТЬ В ДЕМО</button>
     </article>
@@ -1506,7 +1506,7 @@ window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' ','ArrowUp'
 window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')release()});
 draw();
 document.querySelectorAll('[data-coin-pack]').forEach(button=>button.addEventListener('click',()=>{
- const packs={small:50,medium:500,large:1000};
+ const packs={small:50,medium:200,large:1000};
  const amount=packs[button.dataset.coinPack];
  if(!amount)return;
  coins+=amount;saveShop();update();$('coinStoreWallet').textContent=coins;
