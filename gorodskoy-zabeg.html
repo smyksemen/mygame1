@@ -1017,11 +1017,24 @@ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI
 // Боковые аудиомодули и антенна
  for(const side of [-1,1]){g.fillStyle=dark;g.beginPath();g.roundRect(cx+side*15-3,headY+9,7,13,3);g.fill();g.fillStyle=accent;g.beginPath();g.roundRect(cx+side*17-2,headY+12,3,7,1.5);g.fill();}
  line(cx,headY-2,cx,headY-8,3,dark);g.save();g.shadowColor=accent;g.shadowBlur=10;g.fillStyle=accent;g.beginPath();g.arc(cx,headY-10,4,0,Math.PI*2);g.fill();g.restore();
- // Милое экран-лицо: большие сияющие глазки, розовые щёчки и улыбка.
- g.fillStyle='#102b42';g.beginPath();g.roundRect(cx-13,headY+7,26,16,6);g.fill();
- g.save();g.shadowColor=accent;g.shadowBlur=10;g.fillStyle=accent;g.beginPath();g.ellipse(cx-6,headY+13,3.7,4.5,0,0,Math.PI*2);g.ellipse(cx+6,headY+13,3.7,4.5,0,0,Math.PI*2);g.fill();g.restore();
- g.fillStyle='rgba(255,125,174,.82)';g.beginPath();g.ellipse(cx-15,headY+20,4,2.5,0,0,Math.PI*2);g.ellipse(cx+15,headY+20,4,2.5,0,0,Math.PI*2);g.fill();
- g.strokeStyle=accent;g.lineWidth=2;g.lineCap='round';g.beginPath();g.arc(cx,headY+19,5,.18,Math.PI-.18);g.stroke();
+ // Современный тактический визор вместо мультяшного лица.
+ g.fillStyle='#071321';g.beginPath();g.roundRect(cx-16,headY+5,32,18,5);g.fill();
+ const visor=g.createLinearGradient(cx-14,headY+6,cx+14,headY+22);
+ visor.addColorStop(0,'#123c58');visor.addColorStop(.48,'#071827');visor.addColorStop(1,'#14516b');
+ g.fillStyle=visor;g.beginPath();g.moveTo(cx-13,headY+8);g.lineTo(cx+13,headY+8);g.lineTo(cx+10,headY+19);g.lineTo(cx-10,headY+19);g.closePath();g.fill();
+ g.save();g.shadowColor=accent;g.shadowBlur=8;g.strokeStyle=accent;g.lineWidth=2.5;g.beginPath();g.moveTo(cx-9,headY+13);g.lineTo(cx-3,headY+13);g.moveTo(cx+3,headY+13);g.lineTo(cx+9,headY+13);g.stroke();g.restore();
+ g.strokeStyle='rgba(255,255,255,.65)';g.lineWidth=1;g.beginPath();g.moveTo(cx-9,headY+9);g.lineTo(cx+7,headY+9);g.stroke();
+ // Угловые бронепластины на плечах, груди и предплечьях.
+ g.save();g.fillStyle='#17283c';g.strokeStyle='#080f1c';g.lineWidth=2;
+ for(const side of [-1,1]){
+  g.beginPath();g.moveTo(cx+side*17,bodyY+4);g.lineTo(cx+side*29,bodyY+8);g.lineTo(cx+side*31,bodyY+22);g.lineTo(cx+side*22,bodyY+28);g.lineTo(cx+side*16,bodyY+18);g.closePath();g.fill();g.stroke();
+  g.fillStyle=accent;g.fillRect(cx+side*24-2,bodyY+13,4,5);g.fillStyle='#17283c';
+  g.beginPath();g.roundRect(cx+side*22-4,bodyY+29,9,13,3);g.fill();g.stroke();
+ }
+ g.beginPath();g.moveTo(cx-13,bodyY+5);g.lineTo(cx+13,bodyY+5);g.lineTo(cx+17,bodyY+27);g.lineTo(cx,bodyY+36);g.lineTo(cx-17,bodyY+27);g.closePath();g.fill();g.stroke();
+ g.fillStyle='#0b1727';g.beginPath();g.moveTo(cx-10,bodyY+9);g.lineTo(cx+10,bodyY+9);g.lineTo(cx+12,bodyY+25);g.lineTo(cx,bodyY+31);g.lineTo(cx-12,bodyY+25);g.closePath();g.fill();
+ g.strokeStyle=accent;g.lineWidth=2;g.beginPath();g.moveTo(cx,bodyY+11);g.lineTo(cx,bodyY+27);g.stroke();
+ g.fillStyle='#dbeafe';g.fillRect(cx-5,bodyY+34,10,2);g.restore();
  if(fullFireLook){
   const f=phase*2.2,baseY=headY-7;
   g.save();g.globalAlpha=.96;
