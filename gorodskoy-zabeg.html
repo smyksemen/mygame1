@@ -540,56 +540,66 @@ function heartLostSfx(){
 function stopMusic(){if(musicTimer)clearInterval(musicTimer);musicTimer=null}
 function music(){stopMusic();if(!audioContext||muted)return;const melody=[392,440,523,440,392,330,349,392,440,523,587,523,440,392,349,330],bass=[131,147,165,147];let i=0;musicTimer=setInterval(()=>{if(running&&!paused&&!muted){const step=i%16;beep(melody[step],.24,'triangle',.022);if(step%4===0){beep(bass[Math.floor(step/4)],.42,'sine',.026);beep(melody[step]*1.5,.18,'sine',.009);}if(step%2===0)beep(95,.07,'sine',.009);i++;}},300)}
 function drawDragon(g,cx,top,scale,phase,ducked){
- const bob=Math.sin(phase)*2.5,wing=Math.sin(phase*1.7)*.18;
- const gold=g.createLinearGradient(cx-35,top,cx+35,top+105);
- gold.addColorStop(0,'#fff7ad');gold.addColorStop(.22,'#fbbf24');gold.addColorStop(.52,'#ea580c');gold.addColorStop(.82,'#9a3412');gold.addColorStop(1,'#431407');
- const dark='#431407',glow='#fde047';
- const path=(pts,fill,stroke=dark,w=2)=>{g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)g.lineTo(pts[i][0],pts[i][1]);g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=w;g.stroke();}};
+ const bob=Math.sin(phase)*2, flap=Math.sin(phase*1.8)*.22;
+ const dark='#3b160e',edge='#521b10',green='#b83d16',light='#f07824',belly='#e9a34b';
+ const grad=g.createLinearGradient(cx-45,top,cx+45,top+115);
+ grad.addColorStop(0,'#ffd27a');grad.addColorStop(.28,'#f07824');grad.addColorStop(.65,'#b83d16');grad.addColorStop(1,'#4a1b12');
+ const poly=(p,fill,stroke=edge,w=2)=>{g.beginPath();g.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)g.lineTo(p[i][0],p[i][1]);g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=w;g.stroke();}};
+ const line=(x1,y1,x2,y2,w,col)=>{g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.stroke();};
  g.save();g.translate(cx,top);g.scale(scale,scale);g.translate(-cx,-top);
- g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(cx,top+112,39,7,0,0,Math.PI*2);g.fill();
- // Длинный хвост с острым наконечником
- g.strokeStyle=dark;g.lineWidth=13;g.lineCap='round';g.beginPath();g.moveTo(cx-20,top+72);g.quadraticCurveTo(cx-42,top+83,cx-52,top+65+ bob);g.stroke();
- g.strokeStyle=gold;g.lineWidth=9;g.beginPath();g.moveTo(cx-20,top+72);g.quadraticCurveTo(cx-42,top+83,cx-52,top+65+bob);g.stroke();
- path([[cx-51,top+65+bob],[cx-67,top+55+bob],[cx-61,top+75+bob]],'#f97316');
- // Крылья позади тела
- g.save();g.translate(cx-5,top+48+bob);g.rotate(-.08+wing);
- path([[0,8],[-9,-20],[-28,-39],[-24,-13],[-43,-25],[-31,5],[-17,23]],'#b45309','#431407',2.5);
- g.strokeStyle='#fcd34d';g.lineWidth=2;g.beginPath();g.moveTo(-5,10);g.lineTo(-27,-31);g.moveTo(-5,10);g.lineTo(-38,-19);g.moveTo(-5,10);g.lineTo(-28,0);g.stroke();g.restore();
- g.save();g.translate(cx+7,top+48+bob);g.scale(-1,1);g.rotate(-.08-wing);
- path([[0,8],[-9,-20],[-28,-39],[-24,-13],[-43,-25],[-31,5],[-17,23]],'#c2410c','#431407',2.5);
- g.strokeStyle='#fed7aa';g.lineWidth=2;g.beginPath();g.moveTo(-5,10);g.lineTo(-27,-31);g.moveTo(-5,10);g.lineTo(-38,-19);g.moveTo(-5,10);g.lineTo(-28,0);g.stroke();g.restore();
- // Четыре лапы
- for(const side of [-1,1]){for(const fore of [false,true]){
-  const lx=cx+side*(fore?19:-20),ly=top+(fore?91:94)+Math.sin(phase+(side>0?0:Math.PI))*2;
-  g.strokeStyle=dark;g.lineWidth=11;g.lineCap='round';g.beginPath();g.moveTo(lx,top+65+bob);g.lineTo(lx+side*2,ly);g.stroke();
-  g.strokeStyle=gold;g.lineWidth=7;g.beginPath();g.moveTo(lx,top+65+bob);g.lineTo(lx+side*2,ly);g.stroke();
-  g.fillStyle='#7c2d12';g.beginPath();g.ellipse(lx+side*3,ly+1,8,5,0,0,Math.PI*2);g.fill();
-  for(let claw=0;claw<3;claw++){g.fillStyle='#fff7ed';g.beginPath();g.moveTo(lx-4+claw*5,ly+2);g.lineTo(lx-2+claw*5,ly+8);g.lineTo(lx+claw*5,ly+2);g.fill();}
- }}
- // Туловище и золотое брюхо
- g.fillStyle=dark;g.beginPath();g.ellipse(cx,top+65+bob,31,25,0,0,Math.PI*2);g.fill();
- g.fillStyle=gold;g.beginPath();g.ellipse(cx,top+62+bob,28,22,0,0,Math.PI*2);g.fill();
- g.fillStyle='#fef3c7';g.beginPath();g.ellipse(cx+4,top+70+bob,17,13,0,0,Math.PI*2);g.fill();
- for(let i=0;i<4;i++){g.strokeStyle='#b45309';g.lineWidth=1.5;g.beginPath();g.arc(cx+4,top+58+i*6+bob,15,-.2,Math.PI+.2);g.stroke();}
- // Шея и большая драконья голова
- g.strokeStyle=dark;g.lineWidth=22;g.lineCap='round';g.beginPath();g.moveTo(cx+13,top+59+bob);g.quadraticCurveTo(cx+27,top+47+bob,cx+27,top+36+bob);g.stroke();
- g.strokeStyle=gold;g.lineWidth=17;g.beginPath();g.moveTo(cx+13,top+59+bob);g.quadraticCurveTo(cx+27,top+47+bob,cx+27,top+36+bob);g.stroke();
- g.fillStyle=dark;g.beginPath();g.ellipse(cx+29,top+30+bob,22,17,-.12,0,Math.PI*2);g.fill();
- g.fillStyle=gold;g.beginPath();g.ellipse(cx+29,top+29+bob,19,14,-.12,0,Math.PI*2);g.fill();
- // Морда, ноздри и рогатый гребень
- g.fillStyle='#fcd34d';g.beginPath();g.ellipse(cx+43,top+37+bob,13,8,.15,0,Math.PI*2);g.fill();
- for(const s of [-1,1]){g.fillStyle='#fff7ed';g.beginPath();g.moveTo(cx+17+s*7,top+20+bob);g.lineTo(cx+13+s*8,top+3+bob);g.lineTo(cx+27+s*7,top+19+bob);g.fill();}
- g.fillStyle='#7c2d12';g.beginPath();g.arc(cx+40,top+34+bob,2,0,Math.PI*2);g.arc(cx+48,top+35+bob,2,0,Math.PI*2);g.fill();
- // Яркий глаз с вертикальным зрачком
- g.fillStyle='#fff7ed';g.beginPath();g.ellipse(cx+35,top+25+bob,5,4,0,0,Math.PI*2);g.fill();
- g.fillStyle='#16a34a';g.beginPath();g.ellipse(cx+36,top+25+bob,1.8,3.4,0,0,Math.PI*2);g.fill();
- g.strokeStyle='#7c2d12';g.lineWidth=2;g.beginPath();g.moveTo(cx+38,top+44+bob);g.quadraticCurveTo(cx+47,top+47+bob,cx+54,top+42+bob);g.stroke();
- // Спинные шипы
- for(let i=0;i<5;i++){const sx=cx-13+i*9,sy=top+42+bob;path([[sx-4,sy+4],[sx,sy-7-(i%2)*3],[sx+5,sy+5]],i%2?'#fbbf24':'#f97316');}
- // Чешуйки на боку
- for(let i=0;i<3;i++){g.fillStyle='#92400e';g.beginPath();g.arc(cx-13+i*9,top+68+bob,3,0,Math.PI*2);g.fill();}
- // Огонёк из пасти
- g.save();g.globalAlpha=.7+.25*Math.sin(phase*2);g.fillStyle='#fb923c';g.beginPath();g.moveTo(cx+52,top+39+bob);g.quadraticCurveTo(cx+68,top+31+bob,cx+69,top+43+bob);g.quadraticCurveTo(cx+62,top+46+bob,cx+52,top+42+bob);g.fill();g.fillStyle='#fef08a';g.beginPath();g.ellipse(cx+58,top+40+bob,5,2,0,0,Math.PI*2);g.fill();g.restore();
+ g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(cx,top+111,43,7,0,0,Math.PI*2);g.fill();
+ // Длинный гибкий хвост с шипами
+ line(cx-19,top+72,cx-39,top+83,12,dark);line(cx-19,top+72,cx-39,top+83,8,grad);
+ line(cx-39,top+83,cx-57,top+72,8,dark);line(cx-39,top+83,cx-57,top+72,5,light);
+ poly([[cx-55,top+72],[cx-72,top+60],[cx-66,top+82]],'#8f2715');
+ for(let j=0;j<3;j++){const x=cx-27-j*9,y=top+77+j*2;poly([[x-3,y],[x,y-9],[x+4,y+2]],'#f6a13a');}
+ // Большие перепончатые крылья с подвижными пальцами
+ for(const side of [-1,1]){
+  g.save();g.translate(cx+side*5,top+48+bob);g.scale(side,1);g.rotate(flap);
+  poly([[0,8],[-9,-8],[-17,-38],[-22,-17],[-43,-43],[-39,-12],[-54,-25],[-43,9],[-20,25]],'#742516',dark,3);
+  const membrane=g.createLinearGradient(-48,-35,0,20);membrane.addColorStop(0,'#d85a24');membrane.addColorStop(1,'#702016');
+  poly([[-8,8],[-17,-35],[-22,-17],[-43,-43],[-39,-12],[-54,-25],[-43,9],[-20,25]],membrane,dark,1.5);
+  line(-7,9,-17,-35,3,'#f6a04a');line(-7,9,-43,-43,3,'#f6a04a');line(-7,9,-54,-25,3,'#f6a04a');line(-7,9,-43,9,2,'#f6a04a');
+  g.restore();
+ }
+ // Задние и передние лапы с суставами и когтями
+ for(const side of [-1,1]){
+  for(const front of [false,true]){
+   const x=cx+side*(front?19:22),y=top+(front?87:92)+Math.sin(phase+(side>0?0:Math.PI))*2;
+   line(x,top+65+bob,x+side*2,y-5,12,dark);line(x,top+65+bob,x+side*2,y-5,8,grad);
+   g.fillStyle='#7c2916';g.beginPath();g.ellipse(x+side*3,y,9,5,.12,0,Math.PI*2);g.fill();
+   for(let k=0;k<3;k++){const tx=x-5+k*5;poly([[tx,y+1],[tx+2,y+8],[tx+4,y+1]],'#f9dfbd','#542014',1);}
+  }
+ }
+ // Мускулистое тело и сегментированное светлое брюхо
+ g.fillStyle=dark;g.beginPath();g.ellipse(cx,top+66+bob,32,25,-.04,0,Math.PI*2);g.fill();
+ g.fillStyle=grad;g.beginPath();g.ellipse(cx,top+64+bob,29,22,-.04,0,Math.PI*2);g.fill();
+ g.fillStyle=belly;g.beginPath();g.ellipse(cx+5,top+70+bob,18,14,-.08,0,Math.PI*2);g.fill();
+ for(let k=0;k<4;k++){g.strokeStyle='#a54b23';g.lineWidth=1.5;g.beginPath();g.arc(cx+5,top+60+k*6+bob,16,.12,Math.PI-.12);g.stroke();}
+ // Шея и массивная голова
+ line(cx+14,top+61+bob,cx+26,top+40+bob,21,dark);line(cx+14,top+60+bob,cx+26,top+40+bob,16,grad);
+ g.fillStyle=dark;g.beginPath();g.ellipse(cx+29,top+30+bob,23,17,-.12,0,Math.PI*2);g.fill();
+ g.fillStyle=grad;g.beginPath();g.ellipse(cx+29,top+29+bob,20,14,-.12,0,Math.PI*2);g.fill();
+ // Длинная морда, челюсть и пасть
+ poly([[cx+37,top+30+bob],[cx+57,top+34+bob],[cx+53,top+45+bob],[cx+36,top+42+bob]],'#e99543');
+ line(cx+39,top+41+bob,cx+55,top+42+bob,3,'#43170f');
+ g.fillStyle='#2a100c';g.beginPath();g.ellipse(cx+52,top+36+bob,2.4,1.7,0,0,Math.PI*2);g.fill();
+ g.fillStyle='#fff0ce';g.beginPath();g.moveTo(cx+45,top+41+bob);g.lineTo(cx+48,top+46+bob);g.lineTo(cx+50,top+41+bob);g.fill();
+ // Рога, ушные гребни и глаза
+ poly([[cx+17,top+21+bob],[cx+11,top+2+bob],[cx+26,top+17+bob]],'#f4c17a');
+ poly([[cx+29,top+17+bob],[cx+34,top+1+bob],[cx+38,top+20+bob]],'#f4c17a');
+ g.fillStyle='#fff1cf';g.beginPath();g.ellipse(cx+35,top+25+bob,5.5,4.2,-.12,0,Math.PI*2);g.fill();
+ g.fillStyle='#a7e34b';g.beginPath();g.ellipse(cx+37,top+25+bob,1.7,3.5,0,0,Math.PI*2);g.fill();
+ line(cx+30,top+20+bob,cx+40,top+19+bob,2,'#4a180f');
+ // Шипы от затылка вдоль позвоночника
+ for(let j=0;j<6;j++){const x=cx+13-j*8,y=top+45+bob-j*.2;poly([[x-4,y+5],[x,y-7-(j%2)*3],[x+5,y+5]],j%2?'#f5b34c':'#d94d20');}
+ // Рельефная чешуя по бокам
+ for(let row=0;row<2;row++)for(let j=0;j<4;j++){
+  const x=cx-17+j*9,y=top+59+row*8+bob;
+  g.strokeStyle='#6f2415';g.lineWidth=1.2;g.beginPath();g.arc(x,y,4,0.2,Math.PI-0.2);g.stroke();
+ }
+ // Дыхание огнём
+ g.save();g.globalAlpha=.65+.3*Math.sin(phase*2.3);g.fillStyle='#f97316';g.beginPath();g.moveTo(cx+53,top+37+bob);g.quadraticCurveTo(cx+72,top+28+bob,cx+75,top+39+bob);g.quadraticCurveTo(cx+68,top+48+bob,cx+53,top+41+bob);g.fill();g.fillStyle='#fff2a6';g.beginPath();g.ellipse(cx+61,top+39+bob,7,2,0,0,Math.PI*2);g.fill();g.restore();
  g.restore();
 }
 function drawRobot(g,cx,top,scale,skin,phase,ducked,outfitOverride){
