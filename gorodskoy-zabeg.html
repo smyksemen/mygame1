@@ -774,7 +774,57 @@ function drawDragon(g,cx,top,scale,phase,ducked){
 }
 
 
+function drawDinosaur(g,cx,top,scale,phase,ducked){
+ const stride=Math.sin(phase), bob=Math.sin(phase*2)*1.5;
+ g.save();g.translate(cx,top);g.scale(scale,scale);g.translate(-cx,-top);
+ const dark='#14532d',green='#22a447',light='#86efac',belly='#d9f99d',claw='#fef3c7';
+ // Хвост — длинный, подвижный, с отдельными шипами.
+ g.save();g.translate(cx-15,top+68+bob);g.rotate(Math.sin(phase*1.7)*.13);
+ const tg=g.createLinearGradient(cx-65,top+60,cx+2,top+82);tg.addColorStop(0,'#166534');tg.addColorStop(.55,'#22a447');tg.addColorStop(1,'#86efac');
+ g.fillStyle=dark;g.beginPath();g.moveTo(0,-12);g.quadraticCurveTo(-27,-19,-51,-4);g.lineTo(-69,1);g.quadraticCurveTo(-48,10,-26,8);g.quadraticCurveTo(-8,13,5,12);g.closePath();g.fill();
+ g.fillStyle=tg;g.beginPath();g.moveTo(-2,-10);g.quadraticCurveTo(-28,-15,-53,-3);g.lineTo(-65,1);g.quadraticCurveTo(-42,5,-24,4);g.quadraticCurveTo(-8,8,3,8);g.closePath();g.fill();
+ for(let i=0;i<4;i++){const x=-15-i*10,y=-9-i*1.2;g.fillStyle='#bbf7d0';g.beginPath();g.moveTo(x-4,y+2);g.lineTo(x,y-7);g.lineTo(x+5,y+3);g.closePath();g.fill();}
+ g.restore();
+ // Две короткие мощные ноги с коготками.
+ for(const side of [-1,1]){
+  const lift=Math.max(0,Math.sin(phase+(side===1?0:Math.PI)))*5;
+  const lx=cx+side*13, ly=top+91-lift;
+  g.strokeStyle=dark;g.lineWidth=13;g.lineCap='round';g.beginPath();g.moveTo(lx,top+76+bob);g.lineTo(lx+side*2,ly);g.stroke();
+  g.strokeStyle=green;g.lineWidth=9;g.beginPath();g.moveTo(lx,top+76+bob);g.lineTo(lx+side*2,ly);g.stroke();
+  g.fillStyle=dark;g.beginPath();g.ellipse(lx+side*5,ly+5,11,6,0,0,Math.PI*2);g.fill();
+  g.fillStyle=light;g.beginPath();g.ellipse(lx+side*5,ly+3,9,4,0,0,Math.PI*2);g.fill();
+  for(let c=0;c<3;c++){g.fillStyle=claw;g.beginPath();g.moveTo(lx+side*(10+c*2),ly+3);g.lineTo(lx+side*(14+c*2),ly+5);g.lineTo(lx+side*(9+c*2),ly+7);g.closePath();g.fill();}
+ }
+ // Туловище и светлое брюшко.
+ g.fillStyle=dark;g.beginPath();g.ellipse(cx,top+65+bob,27,25,0,0,Math.PI*2);g.fill();
+ const bg=g.createLinearGradient(cx-20,top+45,cx+20,top+88);bg.addColorStop(0,'#4ade80');bg.addColorStop(1,'#15803d');
+ g.fillStyle=bg;g.beginPath();g.ellipse(cx,top+63+bob,24,22,0,0,Math.PI*2);g.fill();
+ g.fillStyle=belly;g.beginPath();g.ellipse(cx+3,top+69+bob,13,15,0,0,Math.PI*2);g.fill();
+ g.strokeStyle='#a3e635';g.lineWidth=1.5;for(let i=0;i<3;i++){g.beginPath();g.moveTo(cx-6,top+61+i*7+bob);g.quadraticCurveTo(cx+2,top+64+i*7+bob,cx+12,top+61+i*7+bob);g.stroke();}
+ // Маленькие ручки и ладошки с коготками.
+ for(const side of [-1,1]){
+  const sx=cx+side*20, ex=cx+side*(25+Math.sin(phase*1.8)*2);
+  g.strokeStyle=dark;g.lineWidth=8;g.lineCap='round';g.beginPath();g.moveTo(sx,top+55+bob);g.lineTo(ex,top+67+bob);g.stroke();
+  g.strokeStyle=green;g.lineWidth=5;g.beginPath();g.moveTo(sx,top+55+bob);g.lineTo(ex,top+67+bob);g.stroke();
+  g.fillStyle=light;g.beginPath();g.arc(ex,top+68+bob,5,0,Math.PI*2);g.fill();
+  for(let j=0;j<2;j++){g.strokeStyle=claw;g.lineWidth=1.7;g.beginPath();g.moveTo(ex+side*j*2,top+70+bob);g.lineTo(ex+side*(j*2+2),top+74+bob);g.stroke();}
+ }
+ // Большая динозавровая голова с мордочкой.
+ g.fillStyle=dark;g.beginPath();g.ellipse(cx+12,top+31+bob,23,21,-.12,0,Math.PI*2);g.fill();
+ const hg=g.createLinearGradient(cx,top+13,cx+28,top+51);hg.addColorStop(0,'#86efac');hg.addColorStop(.65,'#22a447');hg.addColorStop(1,'#15803d');
+ g.fillStyle=hg;g.beginPath();g.ellipse(cx+12,top+30+bob,20,18,-.12,0,Math.PI*2);g.fill();
+ g.fillStyle=light;g.beginPath();g.ellipse(cx+25,top+37+bob,12,8,0,0,Math.PI*2);g.fill();
+ // Ряд характерных спинных шипов.
+ for(let i=0;i<5;i++){const x=cx-12+i*9,y=top+43+bob-i*1.2;g.fillStyle=i%2?'#bef264':'#d9f99d';g.beginPath();g.moveTo(x-5,y+3);g.lineTo(x,y-8);g.lineTo(x+5,y+3);g.closePath();g.fill();g.strokeStyle='#166534';g.lineWidth=1;g.stroke();}
+ // Глаз, ноздри и улыбка.
+ g.fillStyle='#fff';g.beginPath();g.ellipse(cx+19,top+25+bob,6,7,0,0,Math.PI*2);g.fill();
+ g.fillStyle='#172554';g.beginPath();g.arc(cx+21,top+26+bob,2.8,0,Math.PI*2);g.fill();
+ g.fillStyle=dark;g.beginPath();g.arc(cx+31,top+35+bob,1.5,0,Math.PI*2);g.fill();
+ g.strokeStyle='#14532d';g.lineWidth=1.8;g.beginPath();g.arc(cx+25,top+39+bob,5,.15,1.45);g.stroke();
+ g.restore();
+}
 function drawRobot(g,cx,top,scale,skin,phase,ducked,outfitOverride){
+ if((skin.look||skin.id)==='dinosaur'){drawDinosaur(g,cx,top,scale,phase,ducked);return;}
  if(skin.id==='legendaryDragon'){drawDragon(g,cx,top,scale,phase,ducked);return;}
  const lookId=skin.look||skin.id;
  const line=(x1,y1,x2,y2,w,color)=>{g.strokeStyle=color;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();};
