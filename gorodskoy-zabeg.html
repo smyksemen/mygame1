@@ -1103,7 +1103,7 @@ function draw(){
   for(let k=0;k<5;k++){const fx=px-18-k*13+Math.sin(frame*.22+k)*5,fy=py+48+Math.cos(frame*.18+k)*7;ctx.globalAlpha=.35+.45*Math.abs(Math.sin(frame*.16+k));ctx.fillStyle=k%2?'#f97316':'#fde047';ctx.beginPath();ctx.ellipse(fx,fy,5+k*.45,10+k*.6,-.25,0,Math.PI*2);ctx.fill();}
   ctx.globalAlpha=1;
  }
- drawRearRaceCar(ctx,px,py,1.12,frame/5);ctx.restore();ctx.globalAlpha=1;
+ drawRearRaceCar(ctx,px,py,0.74,frame/5);ctx.restore();ctx.globalAlpha=1;
  // Каждый заряд — отдельная хорошо заметная оболочка вокруг персонажа.
  if(shieldCharges>0){
   const pulse=1+Math.sin(frame*.12)*.025;
