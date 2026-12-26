@@ -545,7 +545,7 @@ function animateWardrobePreview(){
 }
 function renderCostumeAssortment(){
  const host=$('costumeAssortment');
- host.innerHTML=[...skins.filter(s=>s.id==='dinosaur'||s.id==='astronaut'),...skins.filter(s=>s.id!=='dog'&&!s.id.endsWith('Dog')&&s.id!=='dinosaur'&&s.id!=='astronaut')].map(s=>{
+ host.innerHTML=[...skins.filter(s=>s.id==='dinosaur'||s.id==='rocket'),...skins.filter(s=>s.id!=='dog'&&!s.id.endsWith('Dog')&&s.id!=='dinosaur'&&s.id!=='rocket')].map(s=>{
   const owned=ownedSkins.includes(s.id),active=equippedSkin===s.id;
   const priceText=s.ads?(s.ads+' 📺 '+(s.tier||'')+' · демо-реклама'):(s.price===0?'Бесплатно':'🪙 '+s.price+' монет');
   const buttonText=active?'✓ НАДЕТО':owned?'НАДЕТЬ':s.ads?('📺 '+s.ads+' РЕКЛАМА'):('КУПИТЬ · '+s.price+' 🪙');
