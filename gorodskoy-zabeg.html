@@ -497,7 +497,7 @@ const skins=[
 {id:'legendaryDragon',name:'Легендарный дракон',price:0,color:'#ea580c',head:'#fde68a',icon:'🐉',look:'gold',tier:'Легендарный'},
 
 {id:'dinosaur',name:'Динозавр',price:600,color:'#16a34a',head:'#bbf7d0',icon:'🦖',look:'dinosaur',tier:'Редкий'},
-{id:'astronaut',name:'Космонавт',price:800,color:'#64748b',head:'#e2e8f0',icon:'🚀',look:'astronaut',tier:'Эпический'}
+{id:'rocket',name:'Ракета',price:800,color:'#e11d48',head:'#fef3c7',icon:'🚀',look:'rocket',tier:'Эпический'}
 ];
 let ownedSkins=['default'],equippedSkin='default';
 const wardrobe={
@@ -823,8 +823,33 @@ function drawDinosaur(g,cx,top,scale,phase,ducked){
  g.strokeStyle='#14532d';g.lineWidth=1.8;g.beginPath();g.arc(cx+25,top+39+bob,5,.15,1.45);g.stroke();
  g.restore();
 }
+function drawRocket(g,cx,top,scale,phase,ducked){
+ const bob=Math.sin(phase*2)*1.8, flame=8+Math.sin(phase*3.4)*3;
+ g.save();g.translate(cx,top);g.scale(scale,scale);g.translate(-cx,-top);
+ // Яркое пламя под ракетой
+ g.save();g.globalAlpha=.9;
+ g.fillStyle='#f97316';g.beginPath();g.moveTo(cx-11,top+88+bob);g.quadraticCurveTo(cx-17,top+101+flame, cx-4,top+111+flame);g.lineTo(cx+2,top+96+bob);g.quadraticCurveTo(cx+12,top+111+flame,cx+14,top+88+bob);g.closePath();g.fill();
+ g.fillStyle='#fde047';g.beginPath();g.moveTo(cx-5,top+91+bob);g.quadraticCurveTo(cx-8,top+103+flame,cx+1,top+108+flame);g.quadraticCurveTo(cx+8,top+99+flame,cx+6,top+91+bob);g.closePath();g.fill();g.restore();
+ // Корпус ракеты с заострённым носом
+ const body=g.createLinearGradient(cx-22,top,cx+22,top+85);body.addColorStop(0,'#fff7ed');body.addColorStop(.35,'#f8fafc');body.addColorStop(.7,'#cbd5e1');body.addColorStop(1,'#64748b');
+ g.fillStyle='#9f1239';g.beginPath();g.moveTo(cx,top+2+bob);g.quadraticCurveTo(cx+7,top+12+bob,cx+17,top+30+bob);g.lineTo(cx+15,top+83+bob);g.quadraticCurveTo(cx,top+91+bob,cx-15,top+83+bob);g.lineTo(cx-17,top+30+bob);g.quadraticCurveTo(cx-7,top+12+bob,cx,top+2+bob);g.closePath();g.fill();
+ g.fillStyle=body;g.beginPath();g.moveTo(cx,top+5+bob);g.quadraticCurveTo(cx+6,top+15+bob,cx+13,top+31+bob);g.lineTo(cx+12,top+80+bob);g.quadraticCurveTo(cx,top+86+bob,cx-12,top+80+bob);g.lineTo(cx-13,top+31+bob);g.quadraticCurveTo(cx-6,top+15+bob,cx,top+5+bob);g.closePath();g.fill();
+ // Красные крылья-стабилизаторы
+ g.fillStyle='#e11d48';g.beginPath();g.moveTo(cx-12,top+62+bob);g.lineTo(cx-28,top+84+bob);g.lineTo(cx-12,top+80+bob);g.closePath();g.fill();
+ g.beginPath();g.moveTo(cx+12,top+62+bob);g.lineTo(cx+28,top+84+bob);g.lineTo(cx+12,top+80+bob);g.closePath();g.fill();
+ // Иллюминатор
+ g.fillStyle='#475569';g.beginPath();g.arc(cx,top+39+bob,10,0,Math.PI*2);g.fill();
+ const glass=g.createRadialGradient(cx-3,top+35+bob,1,cx,top+39+bob,9);glass.addColorStop(0,'#cffafe');glass.addColorStop(.55,'#38bdf8');glass.addColorStop(1,'#1d4ed8');
+ g.fillStyle=glass;g.beginPath();g.arc(cx,top+39+bob,7.5,0,Math.PI*2);g.fill();
+ g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.arc(cx-3,top+36+bob,2,0,Math.PI*2);g.fill();
+ // Полосы и маленькие звёздочки
+ g.fillStyle='#e11d48';g.fillRect(cx-12,top+56+bob,24,5);
+ g.fillStyle='#fbbf24';g.beginPath();g.arc(cx+7,top+17+bob,2,0,Math.PI*2);g.fill();
+ g.restore();
+}
 function drawRobot(g,cx,top,scale,skin,phase,ducked,outfitOverride){
  if((skin.look||skin.id)==='dinosaur'){drawDinosaur(g,cx,top,scale,phase,ducked);return;}
+  if((skin.look||skin.id)==='rocket'){drawRocket(g,cx,top,scale,phase,ducked);return;}
  if(skin.id==='legendaryDragon'){drawDragon(g,cx,top,scale,phase,ducked);return;}
  const lookId=skin.look||skin.id;
  const line=(x1,y1,x2,y2,w,color)=>{g.strokeStyle=color;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();};
