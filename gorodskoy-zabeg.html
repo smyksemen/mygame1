@@ -63,7 +63,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none;transform:rotateX(
 .skin-card button{width:100%;padding:10px 5px;font-size:13px}
 .costume-assortment{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}
 .costume-assortment-title{font-weight:900;font-size:17px;margin:8px 0 2px;color:#34466b}
-.costume-card{background:linear-gradient(145deg,#fff,#f1eaff);border:2px solid #d8c3ff;border-radius:14px;padding:9px;text-align:center;color:#34466b}
+.costume-card{background:linear-gradient(145deg,#fff,#f1eaff);border:2px solid #d8c3ff;border-radius:14px;padding:9px;text-align:center;color:#34466b;cursor:pointer;touch-action:manipulation;position:relative;z-index:1;pointer-events:auto}
 .costume-card canvas{display:block;width:100%;height:116px;background:linear-gradient(180deg,#182945,#304766);border-radius:9px;margin-bottom:6px}
 .costume-card strong{display:block;font-size:14px}.costume-card small{display:block;margin:4px 0 7px}.costume-card button{width:100%;padding:9px 4px;font-size:12px}
 .wardrobe{display:grid;gap:12px}
@@ -1287,7 +1287,22 @@ document.querySelectorAll('[data-coin-pack]').forEach(button=>button.addEventLis
 }));
 $('shopToggle').onclick=()=>{$('shopPanel').classList.toggle('open');if($('shopPanel').classList.contains('open'))renderWardrobe();};
 $('shopClose').onclick=()=>$('shopPanel').classList.remove('open');
- $('costumeAssortment').addEventListener('click',e=>{const b=e.target.closest('[data-costume]');if(b)chooseCostume(b.dataset.costume);});
+  // Нажатие срабатывает по всей карточке костюма, а не только по кнопке.
+  $('costumeAssortment').addEventListener('click',e=>{
+   const card=e.target.closest('.costume-card');
+   if(!card)return;
+   const b=card.querySelector('[data-costume]');
+   if(!b||b.disabled)return;
+   chooseCostume(b.dataset.costume);
+  });
+  $('costumeAssortment').addEventListener('keydown',e=>{
+   if(e.key!=='Enter'&&e.key!==' ')return;
+   const card=e.target.closest('.costume-card');
+   if(!card||e.target.closest('button'))return;
+   e.preventDefault();
+   const b=card.querySelector('[data-costume]');
+   if(b&&!b.disabled)chooseCostume(b.dataset.costume);
+  });
  $('costumeAdSkip').onclick=()=>{if(costumeAdTimer)clearInterval(costumeAdTimer);costumeAdTimer=null;costumeAdTarget='';costumeAdRemaining=0;$('costumeAdModal').style.display='none';$('costumeAdProgress').style.width='0%';};
 
  $('chooseCostume').onclick=()=>{$('shopPanel').classList.add('open');shopTab('wardrobe');renderWardrobe();};
