@@ -1095,7 +1095,7 @@ function draw(){
  }
  if(bossShot){const sx=193+bossShot.lane*106;ctx.save();ctx.font='bold 34px sans-serif';ctx.textAlign='center';ctx.shadowBlur=16;ctx.shadowColor='#fb7185';ctx.fillText('💥',sx,bossShot.y);ctx.restore();}
  if(bossMessageTimer>0){ctx.save();ctx.textAlign='center';ctx.font='900 30px system-ui';ctx.lineWidth=6;ctx.strokeStyle='#111827';ctx.strokeText('БОСС ПОБЕЖДЁН! +100 🪙',300,120);ctx.fillStyle='#fde047';ctx.fillText('БОСС ПОБЕЖДЁН! +100 🪙',300,120);ctx.restore();}
- const px=193+x*106,py=520-jump+fallY+(duck>0?22:0);
+ const px=193+x*106,py=495-jump+fallY+(duck>0?22:0);
  ctx.globalAlpha=falling?Math.max(0,1-fallY/190):1;
  const skin=skins.find(s=>s.id===equippedSkin)||skins[0];
  ctx.save();ctx.shadowColor=skin.id==='ice'?'#4deaff':skin.id==='fire'||skin.id==='legendaryDragon'?'#ff642e':skin.id==='gold'?'#ffd84a':'#65eaff';ctx.shadowBlur=skin.id==='legendaryDragon'?34:24;
