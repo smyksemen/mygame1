@@ -458,7 +458,7 @@ wardrobeOwned={shoes:[0],top:[0],pants:[0],hat:[0]};wardrobeEquipped={shoes:0,to
 function saveWardrobe(){try{localStorage.setItem('city-run-wardrobe-owned',JSON.stringify(wardrobeOwned));localStorage.setItem('city-run-wardrobe-equipped',JSON.stringify(wardrobeEquipped));}catch(e){}}
 function wardrobeItem(){return wardrobe[wardrobeCategory][wardrobeIndex];}
 function drawWardrobePreview(){
- const cv=$('wardrobeRobot'),g=cv.getContext('2d');g.clearRect(0,0,260,300);g.fillStyle='#182945';g.fillRect(0,0,260,300);
+ const cv=$('wardrobeRobot'),g=cv.getContext('2d');g.clearRect(0,0,260,300);const bg=g.createLinearGradient(0,0,260,300);bg.addColorStop(0,'#dff7ff');bg.addColorStop(.55,'#fff1c9');bg.addColorStop(1,'#f9d8f0');g.fillStyle=bg;g.fillRect(0,0,260,300);g.fillStyle='#ffffff88';for(let k=0;k<12;k++){g.beginPath();g.arc((k*47)%260,(k*71)%300,3+(k%3),0,Math.PI*2);g.fill();}
  const previewOutfit={...wardrobeEquipped,[wardrobeCategory]:wardrobeIndex};
  drawRobot(g,130,38,1.65,skins.find(s=>s.id===equippedSkin)||skins[0],performance.now()/180,false,previewOutfit);
 }
@@ -477,7 +477,7 @@ function renderCostumeAssortment(){
   const buttonText=active?'✓ НАДЕТО':owned?'НАДЕТЬ':s.ads?('📺 '+s.ads+' РЕКЛАМА'):('КУПИТЬ · '+s.price+' 🪙');
   return '<div class="costume-card"><canvas width="150" height="116" data-costume-preview="'+s.id+'"></canvas><strong>'+s.icon+' '+s.name+'</strong><small>'+priceText+'</small><button type="button" data-costume="'+s.id+'">'+buttonText+'</button></div>';
  }).join('');
- host.querySelectorAll('canvas[data-costume-preview]').forEach(cv=>{const s=skins.find(x=>x.id===cv.dataset.costumePreview),g=cv.getContext('2d');g.fillStyle='#182945';g.fillRect(0,0,150,116);drawRobot(g,75,8,.62,s,0,false);});
+ host.querySelectorAll('canvas[data-costume-preview]').forEach(cv=>{const s=skins.find(x=>x.id===cv.dataset.costumePreview),g=cv.getContext('2d');const bg=g.createLinearGradient(0,0,150,116);bg.addColorStop(0,'#dff7ff');bg.addColorStop(1,'#ffe3f1');g.fillStyle=bg;g.fillRect(0,0,150,116);g.fillStyle='#ffffffaa';for(let k=0;k<7;k++){g.beginPath();g.arc((k*29)%150,(k*41)%116,2,0,Math.PI*2);g.fill();}drawRobot(g,75,8,.62,s,0,false);});
  // Один обработчик на весь список: работает и после перерисовки карточек.
  host.onclick=e=>{
   const button=e.target.closest('button[data-costume]');
@@ -913,11 +913,19 @@ function drawRearRaceCar(g,cx,cy,scale,phase){
  g.fillStyle='#fff';g.beginPath();g.roundRect(-12,-20,24,17,4);g.fill();g.fillStyle='#b91c1c';g.font='900 12px system-ui';g.textAlign='center';g.fillText('01',0,-8);
  g.fillStyle='#ffe36a';g.beginPath();g.moveTo(-5,-51);g.lineTo(5,-51);g.lineTo(13,6);g.lineTo(7,49);g.lineTo(-7,49);g.lineTo(-13,6);g.closePath();g.fill();g.restore();
 }
+function drawKidDecor(g,cx,top,scale,phase){
+ g.save();g.translate(cx,top);g.scale(scale,scale);
+ const star=(x,y,r,color,rot=0)=>{g.save();g.translate(x,y);g.rotate(rot);g.fillStyle=color;g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.43:r;const px=Math.cos(a)*rr,py=Math.sin(a)*rr;i?g.lineTo(px,py):g.moveTo(px,py);}g.closePath();g.fill();g.stroke();g.restore();};
+ const bob=Math.sin(phase*2)*2;
+ star(-43,27+bob,7,'#ffe066',phase*.12);star(43,52-bob,6,'#ff8fc7',-phase*.1);star(-36,88,5,'#75e0ff',phase*.08);
+ g.globalAlpha=.85;for(const [x,y,c] of [[-46,60,'#ffb4a2'],[45,20,'#b8f28b'],[31,91,'#c4a7ff']]){g.fillStyle=c;g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.arc(x,y,3.5,0,Math.PI*2);g.fill();g.stroke();}
+ g.restore();
+}
 function drawRobot(g,cx,top,scale,skin,phase,ducked,outfitOverride){
- if((skin.look||skin.id)==='dinosaur'){drawDinosaur(g,cx,top,scale,phase,ducked);return;}
-  if((skin.look||skin.id)==='rocket'){drawRocket(g,cx,top,scale,phase,ducked);return;}
- if(skin.id==='legendaryDragon'){drawDragon(g,cx,top,scale,phase,ducked);return;}
- if(['car','plane','helicopter','motorcycle','ufo','tractor','train'].includes(skin.id)){drawVehicleCostume(g,cx,top,scale,phase,skin.id);return;}
+ if((skin.look||skin.id)==='dinosaur'){drawDinosaur(g,cx,top,scale,phase,ducked);drawKidDecor(g,cx,top,scale,phase);return;}
+  if((skin.look||skin.id)==='rocket'){drawRocket(g,cx,top,scale,phase,ducked);drawKidDecor(g,cx,top,scale,phase);return;}
+ if(skin.id==='legendaryDragon'){drawDragon(g,cx,top,scale,phase,ducked);drawKidDecor(g,cx,top,scale,phase);return;}
+ if(['car','plane','helicopter','motorcycle','ufo','tractor','train'].includes(skin.id)){drawVehicleCostume(g,cx,top,scale,phase,skin.id);drawKidDecor(g,cx,top,scale,phase);return;}
  const lookId=skin.look||skin.id;
  const line=(x1,y1,x2,y2,w,color)=>{g.strokeStyle=color;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();};
  const stride=Math.sin(phase),liftA=Math.max(0,Math.cos(phase))*6,liftB=Math.max(0,-Math.cos(phase))*6;
@@ -1092,6 +1100,7 @@ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI
   g.restore();
  }
 
+ drawKidDecor(g,cx,top,scale,phase);
  // Надетый энергетический щит: плоская круглая сфера вокруг робота.
  if(typeof shieldCharges!=='undefined'&&shieldCharges>0){
   const pulse=1+Math.sin(phase*2.4)*.035;
