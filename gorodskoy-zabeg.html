@@ -234,6 +234,7 @@ body.bright-mode #itemStatus{background:#132747!important;color:#dffaff!importan
     <div class="stat">МОНЕТЫ<strong id="coins">0</strong></div>
     <div class="stat">РЕКОРД<strong id="best">0</strong></div>
   </div>
+  <button id="resetAll" type="button" style="display:block;width:min(100%,360px);margin:10px auto 14px;padding:12px 18px;background:linear-gradient(135deg,#f59e0b,#dc2626);color:#fff;border:3px solid #fff;border-radius:14px;font-size:16px;font-weight:1000;box-shadow:0 4px 0 #7f1d1d;touch-action:manipulation">↻ ОБНОВИТЬ ВСЁ</button>
 <section class="shop-panel" id="shopPanel">
     <div class="shop-head"><strong>🛍️ МАГАЗИН</strong><strong>🪙 <span id="wallet">0</span></strong></div>
     <div id="itemStatus" role="status" aria-live="polite"></div>
@@ -998,6 +999,7 @@ startButton.addEventListener('click',pressStart);
 /* Portal world labels removed. */
 /* Portal shop controls removed. */
 $('reset').onclick=()=>{savedRun=null;try{localStorage.removeItem('city-run-progress-v1')}catch(e){};start();};
+$('resetAll').addEventListener('click',()=>{if(!confirm('Сбросить весь прогресс? Останется только костюм «Классика».'))return;try{for(let i=localStorage.length-1;i>=0;i--){const key=localStorage.key(i);if(key&&key.startsWith('city-run-'))localStorage.removeItem(key);}localStorage.setItem('city-run-install-v1','1');localStorage.setItem('city-run-coins','0');localStorage.setItem('city-run-best','0');localStorage.setItem('city-run-owned-skins','["default"]');localStorage.setItem('city-run-equipped-skin','default');localStorage.setItem('city-run-progress-v1','');localStorage.setItem('city-run-world','city');localStorage.setItem('city-run-candy-unlocked','0');localStorage.setItem('city-run-portals','["city"]');localStorage.setItem('city-run-wardrobe-owned','{"shoes":[0],"top":[0],"pants":[0],"hat":[0]}');localStorage.setItem('city-run-wardrobe-equipped','{"shoes":0,"top":0,"pants":0,"hat":0}');localStorage.setItem('city-run-reset-v1','done');}catch(e){}location.reload();});
 window.addEventListener('pagehide',saveProgress);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveProgress();});
 
