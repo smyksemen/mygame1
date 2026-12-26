@@ -756,15 +756,12 @@ function drawRocket(g,cx,top,scale,phase,ducked){
  g.fillStyle='#64748b';g.beginPath();g.arc(cx,top+40+bob,13,0,Math.PI*2);g.fill();
  const glass=g.createRadialGradient(cx-4,top+34+bob,1,cx,top+40+bob,12);glass.addColorStop(0,'#e0fbff');glass.addColorStop(.55,'#67e8f9');glass.addColorStop(1,'#2563eb');
  g.fillStyle=glass;g.beginPath();g.arc(cx,top+40+bob,10.5,0,Math.PI*2);g.fill();
- g.fillStyle='#082f49';g.beginPath();g.arc(cx-4,top+38+bob,1.6,0,Math.PI*2);g.arc(cx+4,top+38+bob,1.6,0,Math.PI*2);g.fill();
- g.strokeStyle='#082f49';g.lineWidth=1.5;g.lineCap='round';g.beginPath();g.arc(cx,top+40+bob,4.5,.2,Math.PI-.2);g.stroke();
- g.fillStyle='#fff';g.beginPath();g.arc(cx-5,top+34+bob,2.4,0,Math.PI*2);g.fill();
- // Радужные полоски и звёздочки-наклейки.
+ // Простой иллюминатор без глаз и улыбки.
+ // Радужные полоски остаются на корпусе ракеты.
  g.fillStyle='#38bdf8';g.fillRect(cx-13,top+59+bob,26,5);
  g.fillStyle='#fbbf24';g.fillRect(cx-12,top+67+bob,24,4);
  const star=(x,y,r)=>{g.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.43:r;const px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr;if(k===0)g.moveTo(px,py);else g.lineTo(px,py);}g.closePath();g.fill();};
  g.fillStyle='#facc15';star(cx-10,top+23+bob,5);star(cx+11,top+22+bob,4);
- g.fillStyle='#fb7185';g.beginPath();g.arc(cx-11,top+48+bob,2.2,0,Math.PI*2);g.arc(cx+11,top+48+bob,2.2,0,Math.PI*2);g.fill();
  // Маленькие искорки вокруг ракеты.
  g.fillStyle='#fde68a';g.beginPath();g.arc(cx-28,top+32+bob,2,0,Math.PI*2);g.arc(cx+29,top+52+bob,2,0,Math.PI*2);g.fill();
  g.restore();
