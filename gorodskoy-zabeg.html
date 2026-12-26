@@ -432,34 +432,14 @@ const skins=[
 ];
 let ownedSkins=['default'],equippedSkin='default';
 const wardrobe={
- shoes:[{name:'Стандартные кроссовки',icon:'👟',price:0,color:'#dceaf3'},{name:'Огненные кроссовки',icon:'🔥',price:35,color:'#f97316'},{name:'Неоновые кроссовки',icon:'✨',price:65,color:'#22d3ee'},{name:'Золотые кроссовки',icon:'👑',price:100,color:'#facc15'},{name:'Ледяные кроссовки',icon:'❄️',price:130,color:'#7dd3fc'}],
- top:[{name:'Роботический корпус',icon:'🤖',price:0,color:'#b9d0df'},{name:'Огненная футболка',icon:'🔥',price:45,color:'#f97316'},{name:'Ледяная футболка',icon:'❄️',price:95,color:'#7dd3fc'},{name:'Фиолетовая футболка',icon:'👕',price:75,color:'#8b5cf6'},{name:'Зелёная футболка',icon:'👕',price:105,color:'#22c55e'},{name:'Золотая футболка',icon:'✨',price:150,color:'#eab308'}],
- pants:[{name:'Стандартные штаны',icon:'👖',price:0,color:'#68859d'},{name:'Огненные штаны',icon:'🔥',price:35,color:'#ea580c'},{name:'Ледяные штаны',icon:'❄️',price:95,color:'#38bdf8'},{name:'Красные штаны',icon:'❤️',price:60,color:'#dc2626'},{name:'Неоновые штаны',icon:'💠',price:90,color:'#06b6d4'},{name:'Золотые штаны',icon:'✨',price:125,color:'#ca8a04'}],
- hat:[{name:'Без головного убора',icon:'🤖',price:0,color:'#b9d0df'},{name:'Огненный шлем',icon:'🔥',price:40,color:'#dc2626'},{name:'Ледяной шлем',icon:'❄️',price:95,color:'#bae6fd'},{name:'Панамка',icon:'👒',price:65,color:'#facc15'},{name:'Корона',icon:'👑',price:110,color:'#eab308'},{name:'Шляпа',icon:'🎩',price:140,color:'#334155'}]
+ shoes:[{name:'Стандартные кроссовки',icon:'👟',price:0,color:'#dceaf3'}],
+ top:[{name:'Роботический корпус',icon:'🤖',price:0,color:'#b9d0df'}],
+ pants:[{name:'Стандартные штаны',icon:'👖',price:0,color:'#68859d'}],
+ hat:[{name:'Без головного убора',icon:'🤖',price:0,color:'#b9d0df'}]
 };
-wardrobe.shoes.push(
- {name:'Блестящие кроссовки',icon:'✨',price:150,color:'#f0abfc'},
- {name:'Водные кроссовки',icon:'💧',price:175,color:'#38bdf8'},
- {name:'Каменные кроссовки',icon:'🪨',price:200,color:'#a8a29e'}
-);
-wardrobe.top.push(
- {name:'Блестящая футболка',icon:'✨',price:150,color:'#e879f9'},
- {name:'Водная футболка',icon:'💧',price:175,color:'#0ea5e9'},
- {name:'Каменная футболка',icon:'🪨',price:200,color:'#78716c'}
-);
-wardrobe.pants.push(
- {name:'Блестящие штаны',icon:'✨',price:150,color:'#d946ef'},
- {name:'Водные штаны',icon:'💧',price:175,color:'#0284c7'},
- {name:'Каменные штаны',icon:'🪨',price:200,color:'#57534e'}
-);
-wardrobe.hat.push(
- {name:'Блестящий шлем',icon:'✨',price:150,color:'#f0abfc'},
- {name:'Водный шлем',icon:'💧',price:175,color:'#38bdf8'},
- {name:'Каменный шлем',icon:'🪨',price:200,color:'#a8a29e'}
-);
 const categoryNames={shoes:'Обувь',top:'Футболка',pants:'Штаны',hat:'Головные уборы'};
 let wardrobeOwned={shoes:[0],top:[0],pants:[0],hat:[0]},wardrobeEquipped={shoes:0,top:0,pants:0,hat:0},wardrobeCategory='shoes',wardrobeIndex=0;
-try{wardrobeOwned=JSON.parse(localStorage.getItem('city-run-wardrobe-owned')||'null')||wardrobeOwned;wardrobeEquipped=JSON.parse(localStorage.getItem('city-run-wardrobe-equipped')||'null')||wardrobeEquipped;}catch(e){}
+wardrobeOwned={shoes:[0],top:[0],pants:[0],hat:[0]};wardrobeEquipped={shoes:0,top:0,pants:0,hat:0};
 function saveWardrobe(){try{localStorage.setItem('city-run-wardrobe-owned',JSON.stringify(wardrobeOwned));localStorage.setItem('city-run-wardrobe-equipped',JSON.stringify(wardrobeEquipped));}catch(e){}}
 function wardrobeItem(){return wardrobe[wardrobeCategory][wardrobeIndex];}
 function drawWardrobePreview(){
@@ -476,7 +456,7 @@ function animateWardrobePreview(){
 }
 function renderCostumeAssortment(){
  const host=$('costumeAssortment');
- host.innerHTML=[...skins.filter(s=>s.id==='dinosaur'||s.id==='rocket'),...skins.filter(s=>s.id!=='dog'&&!s.id.endsWith('Dog')&&s.id!=='dinosaur'&&s.id!=='rocket')].map(s=>{
+ host.innerHTML=skins.filter(s=>s.id==='default').map(s=>{
   const owned=ownedSkins.includes(s.id),active=equippedSkin===s.id;
   const priceText=s.ads?(s.ads+' 📺 '+(s.tier||'')+' · демо-реклама'):(s.price===0?'Бесплатно':'🪙 '+s.price+' монет');
   const buttonText=active?'✓ НАДЕТО':owned?'НАДЕТЬ':s.ads?('📺 '+s.ads+' РЕКЛАМА'):('КУПИТЬ · '+s.price+' 🪙');
