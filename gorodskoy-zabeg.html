@@ -549,10 +549,15 @@ function renderCostumeAssortment(){
   return '<div class="costume-card"><canvas width="150" height="116" data-costume-preview="'+s.id+'"></canvas><strong>'+s.icon+' '+s.name+'</strong><small>'+priceText+'</small><button type="button" data-costume="'+s.id+'">'+buttonText+'</button></div>';
  }).join('');
  host.querySelectorAll('canvas[data-costume-preview]').forEach(cv=>{const s=skins.find(x=>x.id===cv.dataset.costumePreview),g=cv.getContext('2d');g.fillStyle='#182945';g.fillRect(0,0,150,116);drawRobot(g,75,8,.62,s,0,false);});
- // Прямые обработчики на каждой кнопке — надёжнее делегирования на iPad.
- host.querySelectorAll('button[data-costume]').forEach(button=>{
-  button.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();chooseCostume(button.dataset.costume);});
- });
+ // Один обработчик на весь список: работает и после перерисовки карточек.
+ host.onclick=e=>{
+  const button=e.target.closest('button[data-costume]');
+  const card=e.target.closest('.costume-card');
+  const target=button||card?.querySelector('button[data-costume]');
+  if(!target)return;
+  e.preventDefault();
+  chooseCostume(target.dataset.costume);
+ };
 }
 let costumeAdTimer=null,costumeAdSeconds=5,costumeAdRemaining=0,costumeAdTarget='',costumeAdTotal=1;
 function finishCostumeAdStep(){
@@ -1291,18 +1296,12 @@ document.querySelectorAll('[data-coin-pack]').forEach(button=>button.addEventLis
 }));
 $('shopToggle').onclick=()=>{$('shopPanel').classList.toggle('open');if($('shopPanel').classList.contains('open'))renderWardrobe();};
 $('shopClose').onclick=()=>$('shopPanel').classList.remove('open');
-  // Нажатие по картинке или названию карточки тоже запускает выбор костюма.
-  $('costumeAssortment').addEventListener('click',e=>{
-   const card=e.target.closest('.costume-card');
-   if(!card||e.target.closest('button'))return;
-   const b=card.querySelector('button[data-costume]');
-   if(b)chooseCostume(b.dataset.costume);
-  });
+  // Обработчик выбора костюма назначается в renderCostumeAssortment().
  $('costumeAdSkip').onclick=()=>{if(costumeAdTimer)clearInterval(costumeAdTimer);costumeAdTimer=null;costumeAdTarget='';costumeAdRemaining=0;$('costumeAdModal').style.display='none';$('costumeAdProgress').style.width='0%';};
 
  $('chooseCostume').onclick=()=>{$('shopPanel').classList.add('open');shopTab('wardrobe');renderWardrobe();};
 $('speedRange').addEventListener('input',e=>{if(autoSpeedMode)return;selectedSpeed=Number(e.target.value);speedMultiplier=selectedSpeed;update();});
-$('autoSpeedButton').onclick=(e)=>{e.preventDefault();e.stopPropagation();autoSpeedMode=!autoSpeedMode;if(autoSpeedMode){autoSpeed=2;autoSpeedTick=0;speedMultiplier=2;}else{speedMultiplier=selectedSpeed;}update();$('speedValue').textContent=Number(speedMultiplier.toFixed(1))+'×';};
+$('autoSpeedButton').onclick=()=>{autoSpeedMode=!autoSpeedMode;if(autoSpeedMode){autoSpeed=2;autoSpeedTick=0;speedMultiplier=2;}else{speedMultiplier=selectedSpeed;}update();};
 if(savedRun){const savedCountry=countryTour[savedRun.countryTourIndex];$('start').textContent='▶ НАЧАТЬ С ЭТОЙ СТРАНЫ';$('overlayTitle').textContent='СТРАНА СОХРАНЕНА!';$('overlayDesc').textContent=savedCountry?savedCountry.flag+' '+savedCountry.name:'Пока не открыта ни одна страна';}renderWardrobe();update();
 // Remove any obsolete reset-progress button left by an older shop layout.
 document.querySelectorAll('#resetProgress,button').forEach(el=>{if(el.id==='resetProgress'||/сбросить\s+(все\s+)?монет/i.test(el.textContent||''))el.remove();});
