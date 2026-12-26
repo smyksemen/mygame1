@@ -1103,13 +1103,12 @@ function draw(){
   for(let k=0;k<5;k++){const fx=px-18-k*13+Math.sin(frame*.22+k)*5,fy=py+48+Math.cos(frame*.18+k)*7;ctx.globalAlpha=.35+.45*Math.abs(Math.sin(frame*.16+k));ctx.fillStyle=k%2?'#f97316':'#fde047';ctx.beginPath();ctx.ellipse(fx,fy,5+k*.45,10+k*.6,-.25,0,Math.PI*2);ctx.fill();}
   ctx.globalAlpha=1;
  }
- drawRobot(ctx,px,py-34,0.98,skin,frame/5,duck>0);ctx.restore();ctx.globalAlpha=1;
  // Каждый заряд — отдельная хорошо заметная оболочка вокруг персонажа.
  if(shieldCharges>0){
   const pulse=1+Math.sin(frame*.12)*.025;
-  ctx.save();ctx.translate(px,py+63);ctx.scale(pulse,1);
+  ctx.save();ctx.translate(px,py+18);ctx.scale(pulse,1);
   for(let layer=0;layer<shieldCharges;layer++){
-   const rx=49+layer*20,ry=64+layer*20;
+   const rx=51+layer*18,ry=88+layer*18;
    ctx.globalAlpha=.08;ctx.fillStyle=layer===0?'#38d9ff':'#b56cff';ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);ctx.fill();
    ctx.globalAlpha=1;ctx.shadowColor=layer===0?'#42eaff':'#c084fc';ctx.shadowBlur=layer===0?24:30;
    ctx.strokeStyle=layer===0?'#8ff5ff':'#e0b5ff';ctx.lineWidth=layer===0?5:5;
@@ -1118,9 +1117,10 @@ function draw(){
    ctx.beginPath();ctx.ellipse(0,0,rx-5,ry-7,0,-1.05,1.35);ctx.stroke();
   }
   ctx.globalAlpha=1;ctx.fillStyle='#fff';
-  for(let layer=0;layer<shieldCharges;layer++){const rx=49+layer*20,ry=64+layer*20;for(let k=0;k<4;k++){const a=frame*.035+k*Math.PI/2;ctx.beginPath();ctx.arc(Math.cos(a)*rx,Math.sin(a)*ry,3,0,Math.PI*2);ctx.fill();}}
+  for(let layer=0;layer<shieldCharges;layer++){const rx=51+layer*18,ry=88+layer*18;for(let k=0;k<4;k++){const a=frame*.035+k*Math.PI/2;ctx.beginPath();ctx.arc(Math.cos(a)*rx,Math.sin(a)*ry,3,0,Math.PI*2);ctx.fill();}}
   ctx.restore();
  }
+  drawRobot(ctx,px,py-34,0.98,skin,frame/5,duck>0);ctx.restore();ctx.globalAlpha=1;
  if(cityBannerTimer>0){ctx.save();ctx.fillStyle='rgba(8,18,35,.82)';ctx.fillRect(105,82,390,82);ctx.textAlign='center';ctx.fillStyle='#ffffff';ctx.font='bold 22px system-ui';ctx.fillText('НОВЫЙ МИР!',300,112);ctx.font='bold 27px system-ui';ctx.fillStyle='#fde68a';ctx.fillText(cityBannerName,300,146);ctx.restore();}
 }
 function normalizeScore(){const value=Number(score);score=Number.isFinite(value)&&value>=0?value:0;const record=Number(best);best=Number.isFinite(record)&&record>=0?Math.floor(record):0;}
