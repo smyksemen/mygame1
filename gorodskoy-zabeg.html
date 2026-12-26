@@ -225,6 +225,64 @@ body.bright-mode #itemStatus{background:#132747!important;color:#dffaff!importan
 .speed-control .auto-speed-row #reset{grid-column:4;justify-self:stretch!important}
 .speed-control .auto-speed-row #resetAll span{font-size:8px!important}
 .speed-control .auto-speed-row .side-game-button{min-height:48px!important;border-radius:10px!important}
+
+/* FINAL VISUAL REMASTER: cleaner spacing, depth, readable panels */
+:root{--ui-ink:#34466f;--ui-purple:#8b5bd6;--ui-pink:#ff9fc9;--ui-blue:#63b9ed}
+html{scroll-behavior:smooth}
+body{min-height:100vh}
+.game{width:min(100%,660px);gap:14px}
+.top{min-height:62px;padding:10px 13px;gap:10px}
+.top-right{flex-wrap:wrap}
+.top-right button{min-height:40px}
+.stats{gap:10px}
+.stat{position:relative;overflow:hidden;min-height:76px;display:flex;flex-direction:column;justify-content:center}
+.stat:after{content:"";position:absolute;left:12%;right:12%;top:0;height:2px;background:#ffffff80;border-radius:50%}
+.stat strong{line-height:1.05}
+.stage{isolation:isolate;background:linear-gradient(180deg,#8edcff 0%,#8ac8e8 48%,#355b82 100%);box-shadow:0 8px 0 #78a9cb,0 15px 28px #34547735}
+.stage:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff9c,inset 0 -18px 30px #18375a16}
+.stage canvas{position:relative;z-index:0}
+.controls{gap:10px}
+.controls button,.actions button{min-height:48px}
+.hint{padding:2px 8px}
+.shop-panel{gap:13px;padding:15px}
+.shop-head{font-size:17px;padding:2px 2px 7px;border-bottom:1px solid #cdbbe9}
+.shop-tabs{gap:9px}
+.shop-tabs button{min-height:44px}
+.store-card,.skin-card,.costume-card{transition:transform .16s ease,box-shadow .16s ease}
+.store-card{border-radius:18px;padding:13px;gap:9px}
+.store-card .store-icon{font-size:39px}
+.store-card small{line-height:1.4}
+.skin-card{border-radius:17px;padding:11px}
+.skin-preview-canvas,.costume-card canvas{border:2px solid #ffffff;border-radius:13px;box-shadow:0 4px 10px #233b6420}
+.costume-card{border-radius:18px;padding:10px;box-shadow:0 4px 0 #d4c2ed}
+.costume-card strong{line-height:1.3;min-height:36px}
+.costume-card small{line-height:1.35}
+.wardrobe-preview{border-radius:19px;padding:10px}
+.item-picker{border-radius:17px}
+button{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.58;filter:grayscale(.2);cursor:not-allowed}
+@media(hover:hover){
+ .store-card:hover,.skin-card:hover,.costume-card:hover{transform:translateY(-2px);box-shadow:0 7px 16px #5b4b8a25}
+ button:hover{filter:brightness(1.06)}
+}
+@media(max-width:430px){
+ body{padding:8px}
+ .game{gap:11px}
+ .top{padding:8px;border-radius:17px}
+ .top>div:first-child{font-size:14px}
+ .top-right{gap:5px}
+ .stats{gap:6px}
+ .stat{min-height:68px;padding:9px 3px}
+ .stage{border-radius:18px}
+ .shop-panel{padding:11px;border-radius:18px}
+ .costume-assortment,.item-shop{gap:7px}
+ .costume-card{padding:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .store-card,.skin-card,.costume-card{transition:none}
+}
+
 </style>
 
 </head>
