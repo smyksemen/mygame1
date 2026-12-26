@@ -345,9 +345,9 @@ body.bright-mode .store-card,body.bright-mode .skin-card,body.bright-mode .item-
     <div class="shop-head"><strong>🛍️ МАГАЗИН</strong><strong>🪙 <span id="wallet">0</span></strong></div>
     <div id="itemStatus" role="status" aria-live="polite"></div>
     <section id="legendaryDragonPack" style="margin:14px 0;padding:16px;border:3px solid #f59e0b;border-radius:20px;background:radial-gradient(circle at 50% 0%,#9a3412,#3b1d12 72%);color:#fff;text-align:center;box-shadow:0 5px 0 #78350f">
-      <div style="font-size:64px;line-height:1.2;filter:drop-shadow(0 4px 8px #fb923c)">🐉</div>
-      <strong style="font-size:20px;color:#fde68a">ЛЕГЕНДАРНЫЙ ДРАКОН</strong>
-      <p style="margin:8px 0 12px">Посмотри, что получишь в наборе:</p>
+      <canvas id="dragonPackPreview" width="260" height="170" aria-label="Изображение огненного дракона" style="display:block;width:min(100%,300px);height:auto;margin:0 auto 8px;border-radius:16px;background:radial-gradient(ellipse at 50% 65%,#9a3412,#32130d 72%);filter:drop-shadow(0 5px 10px #fb923c88)"></canvas>
+      <strong style="font-size:20px;color:#fde68a">ОГНЕННАЯ КОЖА — ДРАКОН</strong>
+      <p style="margin:8px 0 12px">Посмотри, как выглядит огненный дракон:</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;font-weight:700;font-size:13px">
         <div style="padding:9px;background:#ffffff18;border-radius:12px">🐉 Драконий костюм</div>
         <div style="padding:9px;background:#ffffff18;border-radius:12px">🔥 Огненный след</div>
@@ -355,8 +355,8 @@ body.bright-mode .store-card,body.bright-mode .skin-card,body.bright-mode .item-
         <div style="padding:9px;background:#ffffff18;border-radius:12px">🔊 Звук открытия</div>
       </div>
       <p style="margin:12px 0 5px;font-size:12px;color:#fed7aa">В демо-версии набор открывается бесплатно — деньги не списываются.</p>
-      <strong style="font-size:20px;color:#fde68a">50 NOK · ДЕМО БЕСПЛАТНО</strong>
-      <button type="button" onclick="buyLegendaryDragon()" style="width:100%;margin-top:10px;background:linear-gradient(135deg,#fbbf24,#ea580c);color:#451a03;font-weight:900;border:0;border-radius:12px;padding:13px">🐉 ОТКРЫТЬ НАБОР</button>
+      <strong style="font-size:20px;color:#fde68a">50 NOK · ДЕМО, БЕЗ СПИСАНИЯ ДЕНЕГ</strong>
+      <button type="button" onclick="buyLegendaryDragon()" style="width:100%;margin-top:10px;background:linear-gradient(135deg,#fbbf24,#ea580c);color:#451a03;font-weight:900;border:0;border-radius:12px;padding:13px">🐉 ПОЛУЧИТЬ В ДЕМО</button>
       <div id="dragonPackStatus" style="margin-top:8px;font-weight:800;color:#fde68a" aria-live="polite"></div>
     </section>
     <div class="shop-tabs"><button id="wardrobeTab" class="active">👕 ОДЕЖДА</button></div>
@@ -595,8 +595,8 @@ function buyLegendaryDragon(){
  equippedSkin=id;
  saveShop();
  const status=$('dragonPackStatus');
- if(status)status.textContent='🎉 Дракон открыт и уже надет!';
- showShopNotice('🐉 ЛЕГЕНДАРНЫЙ ДРАКОН открыт! Он уже надет.');
+ if(status)status.textContent='🎉 Огненная кожа открыта и уже надета!';
+ showShopNotice('🐉 Огненная кожа открыта! Дракон уже надет.');
  powerupSfx();
  draw();
  update();
@@ -707,6 +707,21 @@ function drawDragon(g,cx,top,scale,phase,ducked){
  g.save();g.globalAlpha=.65+.3*Math.sin(phase*2.3);g.fillStyle='#f97316';g.beginPath();g.moveTo(cx+53,top+37+bob);g.quadraticCurveTo(cx+72,top+28+bob,cx+75,top+39+bob);g.quadraticCurveTo(cx+68,top+48+bob,cx+53,top+41+bob);g.fill();g.fillStyle='#fff2a6';g.beginPath();g.ellipse(cx+61,top+39+bob,7,2,0,0,Math.PI*2);g.fill();g.restore();
  g.restore();
 }
+
+function renderDragonPackPreview(){
+ const cv=document.getElementById('dragonPackPreview');
+ if(!cv)return;
+ const g=cv.getContext('2d');
+ const bg=g.createLinearGradient(0,0,0,170);
+ bg.addColorStop(0,'#5b2415');bg.addColorStop(1,'#1c1010');
+ g.fillStyle=bg;g.fillRect(0,0,260,170);
+ g.save();
+ g.shadowColor='#fb923c';g.shadowBlur=18;
+ drawDragon(g,130,25,1.18,0,false);
+ g.restore();
+}
+renderDragonPackPreview();
+
 function drawRobot(g,cx,top,scale,skin,phase,ducked,outfitOverride){
  if(skin.id==='legendaryDragon'){drawDragon(g,cx,top,scale,phase,ducked);return;}
  const lookId=skin.look||skin.id;
