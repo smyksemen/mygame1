@@ -1258,17 +1258,21 @@ function draw(){
     ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-27,12);ctx.lineTo(-20,-13);ctx.lineTo(-5,-27);ctx.lineTo(13,-23);ctx.lineTo(28,1);ctx.lineTo(18,23);ctx.lineTo(-13,26);ctx.closePath();ctx.fill();
     ctx.shadowBlur=0;ctx.strokeStyle='#dbeafe';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-20,-12);ctx.lineTo(-5,-27);ctx.lineTo(13,-23);ctx.stroke();
    }
-   // Финальная неоновая отделка: обводка, блики и предупреждающие шевроны.
+   // Большой заметный знак опасности над каждым препятствием.
    ctx.shadowBlur=0;ctx.shadowOffsetY=0;
-   const pulse=1+Math.sin(frame*.16+it.y*.03)*.08;
-   ctx.globalAlpha=.7;
-   ctx.strokeStyle='#fef08a';ctx.lineWidth=2.5;
-   ctx.beginPath();ctx.roundRect(-33,-34,66,68,12);ctx.stroke();
-   ctx.globalAlpha=.22;ctx.fillStyle='#facc15';
-   ctx.beginPath();ctx.ellipse(0,0,39*pulse,39*pulse,0,0,Math.PI*2);ctx.fill();
+   const pulse=1+Math.sin(frame*.18+it.y*.025)*.1;
+   ctx.globalAlpha=.28;ctx.fillStyle='#fb3d45';
+   ctx.beginPath();ctx.ellipse(0,0,45*pulse,43*pulse,0,0,Math.PI*2);ctx.fill();
    ctx.globalAlpha=1;
-   ctx.fillStyle='#fff7c2';ctx.beginPath();ctx.ellipse(-13,-25,8,3,-.35,0,Math.PI*2);ctx.fill();
-   ctx.fillStyle='#fb923c';ctx.beginPath();ctx.moveTo(-7,34);ctx.lineTo(0,26);ctx.lineTo(7,34);ctx.closePath();ctx.fill();
+   ctx.save();ctx.translate(0,-49);ctx.scale(pulse,pulse);
+   ctx.shadowColor='#ff293f';ctx.shadowBlur=19;
+   const warn=ctx.createLinearGradient(0,-22,0,21);warn.addColorStop(0,'#fff16b');warn.addColorStop(.45,'#ffad24');warn.addColorStop(1,'#f04438');
+   ctx.fillStyle=warn;ctx.strokeStyle='#fff8d6';ctx.lineWidth=3;
+   ctx.beginPath();ctx.moveTo(0,-24);ctx.lineTo(24,19);ctx.lineTo(-24,19);ctx.closePath();ctx.fill();ctx.stroke();
+   ctx.shadowBlur=0;ctx.fillStyle='#7f1d1d';ctx.font='900 31px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('!',0,3);
+   ctx.restore();
+   ctx.shadowBlur=0;ctx.globalAlpha=1;
+   ctx.strokeStyle='#fff4a3';ctx.lineWidth=4;ctx.beginPath();ctx.roundRect(-34,-35,68,70,12);ctx.stroke();
    ctx.restore();
   }
  }
