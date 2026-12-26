@@ -207,7 +207,7 @@ body.bright-mode #itemStatus{background:#132747!important;color:#dffaff!importan
 
 .auto-speed-row{display:grid;grid-template-columns:minmax(64px,1fr) auto minmax(64px,1fr);align-items:center;gap:7px;margin-top:7px}.side-game-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:7px 3px;border:2px solid #fff;font-size:22px;line-height:1.05;box-shadow:0 4px 0 #10213b55}.side-game-button span{font-size:9px;line-height:1.1;font-weight:900}.reset-side{background:linear-gradient(160deg,#e58b21,#bd4b19)}.pause-side{background:linear-gradient(160deg,#2879d8,#17458f)}.reset-all-side{background:linear-gradient(160deg,#f59e0b,#dc2626)}.auto-speed-row #autoSpeedButton{justify-self:center;white-space:nowrap}@media(max-width:390px){.auto-speed-row{grid-template-columns:minmax(54px,1fr) auto minmax(54px,1fr);gap:4px}.side-game-button span{font-size:8px}.auto-speed-row #autoSpeedButton{padding:9px 10px!important;font-size:13px}}
  .cheat-counter{display:inline-flex;align-items:center;gap:3px;margin-left:5px;padding:4px 8px;border-radius:9px;background:#7c3aed;color:#fff;font-size:14px;white-space:nowrap;vertical-align:middle}.game-title{display:flex;align-items:center;gap:5px;white-space:nowrap}
-</style>
+\n/* Отдельный магазин наборов монет */\n#coinStoreToggle{order:3;white-space:nowrap;margin:0;padding:10px 9px;font-size:13px;background:linear-gradient(135deg,#16a6a0,#087b83)!important;border:1px solid #a5fff1;box-shadow:0 0 12px #14b8a655}\n.top-right #shopToggle{order:4}\n.coin-store-panel{display:none;background:linear-gradient(145deg,#fff4cf,#e4f6ff);border:3px solid #f5c56b;border-radius:22px;padding:14px;gap:12px;box-shadow:0 8px 24px #76521f22}\n.coin-store-panel.open{display:grid;max-height:72vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}\n.coin-store-head{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#69451a}.coin-store-head small{display:block;margin-top:3px;color:#766044}\n.coin-packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}\n.coin-pack{position:relative;min-width:0;display:grid;align-content:start;justify-items:center;gap:8px;padding:12px 8px;border:2px solid #f0c76d;border-radius:17px;background:linear-gradient(160deg,#fff,#fff3d4);text-align:center;color:#4b3b29;overflow:hidden}\n.coin-pack .pack-art{font-size:38px;filter:drop-shadow(0 3px 2px #0002)}.pack-coins{font-size:clamp(17px,3vw,23px);font-weight:1000;color:#9b6411}.pack-price{font-size:20px;font-weight:1000;color:#16835c}.pack-price small{font-size:11px;color:#77816d}.pack-note{min-height:42px;font-size:11px;line-height:1.3;color:#71634c}.coin-pack button{width:100%;padding:10px 4px;font-size:12px;background:linear-gradient(135deg,#27bd81,#14865d)!important;box-shadow:0 4px 0 #096345}.pack-large{border-color:#9b80e8;background:linear-gradient(160deg,#fff,#f0e9ff)}.pack-ribbon{font-size:10px;font-weight:1000;color:#6f49b7}.coin-store-disclaimer{margin:0;color:#6d604c;font-size:12px;line-height:1.4;text-align:center}\n@media(max-width:520px){.coin-packs{grid-template-columns:1fr}.coin-pack{grid-template-columns:54px 1fr;justify-items:start;text-align:left;column-gap:10px}.coin-pack .pack-art{grid-row:1 / span 3;font-size:34px}.coin-pack .pack-coins,.coin-pack .pack-price,.coin-pack .pack-note,.coin-pack button{grid-column:2}.coin-pack .pack-note{min-height:0}.coin-pack button{width:100%}.top-right #coinStoreToggle,.top-right #shopToggle{font-size:10px;padding:8px 5px}}\n</style>
 
 <style id="speed-controls-visible-fix">
 /* Явно закрепляем три кнопки одной строкой под ползунком скорости */
@@ -335,12 +335,38 @@ body.bright-mode .store-card,body.bright-mode .skin-card,body.bright-mode .item-
 </style></head>
 <body>
 <main class="game">
-  <div class="top"><div class="game-title">🚀 СУПЕРЗАБЕГ <span id="boxCountTop" class="cheat-counter">🌈 0</span></div><div class="top-right"><strong id="hearts">❤️❤️❤️</strong><button id="brightnessToggle" type="button" aria-pressed="false">🌤 НЕЯРКО</button><button id="shopToggle" class="shop-near-lives">🎭 КОСТЮМЫ</button><button id="sound" class="primary">🔊 Звук ВКЛ</button></div></div>
+  <div class="top"><div class="game-title">🚀 СУПЕРЗАБЕГ <span id="boxCountTop" class="cheat-counter">🌈 0</span></div><div class="top-right"><strong id="hearts">❤️❤️❤️</strong><button id="brightnessToggle" type="button" aria-pressed="false">🌤 НЕЯРКО</button><button id="coinStoreToggle" type="button">🛒 МАГАЗИН</button><button id="shopToggle" class="shop-near-lives">🎭 КОСТЮМЫ</button><button id="sound" class="primary">🔊 Звук ВКЛ</button></div></div>
   <div class="stats">
     <div class="stat">ОЧКИ<strong id="score">0</strong></div>
     <div class="stat">МОНЕТЫ<strong id="coins">0</strong></div>
     <div class="stat">РЕКОРД<strong id="best">0</strong></div>
   </div>
+<section class="coin-store-panel" id="coinStorePanel" aria-label="Магазин монет">
+  <div class="coin-store-head"><div><strong>🛒 МАГАЗИН МОНЕТ</strong><small>Выбери набор монет</small></div><strong>🪙 <span id="coinStoreWallet">0</span></strong></div>
+  <div class="coin-packs">
+    <article class="coin-pack">
+      <div class="pack-art">🪙</div><strong>МАЛЕНЬКИЙ НАБОР</strong>
+      <div class="pack-coins">50 монет</div><div class="pack-price">10 NOK <small>демо</small></div>
+      <small class="pack-note">Самая низкая цена для первой покупки</small>
+      <button type="button" data-coin-pack="small">ПОЛУЧИТЬ В ДЕМО</button>
+    </article>
+    <article class="coin-pack">
+      <div class="pack-art">💰</div><strong>СРЕДНИЙ НАБОР</strong>
+      <div class="pack-coins">500 монет</div><div class="pack-price">100 NOK <small>демо</small></div>
+      <small class="pack-note">Такая же цена за монету, как в маленьком наборе</small>
+      <button type="button" data-coin-pack="medium">ПОЛУЧИТЬ В ДЕМО</button>
+    </article>
+    <article class="coin-pack pack-large">
+      <div class="pack-ribbon">БОЛЬШОЙ НАБОР</div>
+      <div class="pack-art">💎</div><strong>МАКСИ-НАБОР</strong>
+      <div class="pack-coins">1000 монет</div><div class="pack-price">1000 NOK <small>демо</small></div>
+      <small class="pack-note">Больше монет за одну покупку, но не самая выгодная цена</small>
+      <button type="button" data-coin-pack="large">ПОЛУЧИТЬ В ДЕМО</button>
+    </article>
+  </div>
+  <p class="coin-store-disclaimer">Это демонстрационный магазин: нажатие начисляет игровые монеты, реальные деньги не списываются.</p>
+  <button id="coinStoreClose" type="button">ЗАКРЫТЬ</button>
+</section>
 <section class="shop-panel" id="shopPanel">
     <div class="shop-head"><strong>🛍️ МАГАЗИН</strong><strong>🪙 <span id="wallet">0</span></strong></div>
     <div id="itemStatus" role="status" aria-live="polite"></div>
@@ -1248,6 +1274,17 @@ $('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'🔇 Звук
 window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' ','ArrowUp'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);if(e.key===' '||e.key==='ArrowUp')jumpNow()});
 window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')release()});
 draw();
+$('coinStoreToggle').onclick=()=>{$('shopPanel').classList.remove('open');$('coinStorePanel').classList.toggle('open');$('coinStoreWallet').textContent=coins;};
+$('coinStoreClose').onclick=()=>$('coinStorePanel').classList.remove('open');
+document.querySelectorAll('[data-coin-pack]').forEach(button=>button.addEventListener('click',()=>{
+ const packs={small:50,medium:500,large:1000};
+ const amount=packs[button.dataset.coinPack];
+ if(!amount)return;
+ coins+=amount;saveShop();update();$('coinStoreWallet').textContent=coins;
+ showShopNotice('🎉 Начислено '+amount+' монет! Это демо-покупка, деньги не списаны.');
+ button.textContent='✓ НАЧИСЛЕНО';button.disabled=true;
+ setTimeout(()=>{button.textContent='ПОЛУЧИТЬ В ДЕМО';button.disabled=false;},1800);
+}));
 $('shopToggle').onclick=()=>{$('shopPanel').classList.toggle('open');if($('shopPanel').classList.contains('open'))renderWardrobe();};
 $('shopClose').onclick=()=>$('shopPanel').classList.remove('open');
  $('costumeAssortment').addEventListener('click',e=>{const b=e.target.closest('[data-costume]');if(b)chooseCostume(b.dataset.costume);});
