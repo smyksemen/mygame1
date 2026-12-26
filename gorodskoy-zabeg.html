@@ -549,6 +549,10 @@ function renderCostumeAssortment(){
   return '<div class="costume-card"><canvas width="150" height="116" data-costume-preview="'+s.id+'"></canvas><strong>'+s.icon+' '+s.name+'</strong><small>'+priceText+'</small><button type="button" data-costume="'+s.id+'">'+buttonText+'</button></div>';
  }).join('');
  host.querySelectorAll('canvas[data-costume-preview]').forEach(cv=>{const s=skins.find(x=>x.id===cv.dataset.costumePreview),g=cv.getContext('2d');g.fillStyle='#182945';g.fillRect(0,0,150,116);drawRobot(g,75,8,.62,s,0,false);});
+ // Прямые обработчики на каждой кнопке — надёжнее делегирования на iPad.
+ host.querySelectorAll('button[data-costume]').forEach(button=>{
+  button.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();chooseCostume(button.dataset.costume);});
+ });
 }
 let costumeAdTimer=null,costumeAdSeconds=5,costumeAdRemaining=0,costumeAdTarget='',costumeAdTotal=1;
 function finishCostumeAdStep(){
@@ -1287,21 +1291,12 @@ document.querySelectorAll('[data-coin-pack]').forEach(button=>button.addEventLis
 }));
 $('shopToggle').onclick=()=>{$('shopPanel').classList.toggle('open');if($('shopPanel').classList.contains('open'))renderWardrobe();};
 $('shopClose').onclick=()=>$('shopPanel').classList.remove('open');
-  // Нажатие срабатывает по всей карточке костюма, а не только по кнопке.
+  // Нажатие по картинке или названию карточки тоже запускает выбор костюма.
   $('costumeAssortment').addEventListener('click',e=>{
    const card=e.target.closest('.costume-card');
-   if(!card)return;
-   const b=card.querySelector('[data-costume]');
-   if(!b||b.disabled)return;
-   chooseCostume(b.dataset.costume);
-  });
-  $('costumeAssortment').addEventListener('keydown',e=>{
-   if(e.key!=='Enter'&&e.key!==' ')return;
-   const card=e.target.closest('.costume-card');
    if(!card||e.target.closest('button'))return;
-   e.preventDefault();
-   const b=card.querySelector('[data-costume]');
-   if(b&&!b.disabled)chooseCostume(b.dataset.costume);
+   const b=card.querySelector('button[data-costume]');
+   if(b)chooseCostume(b.dataset.costume);
   });
  $('costumeAdSkip').onclick=()=>{if(costumeAdTimer)clearInterval(costumeAdTimer);costumeAdTimer=null;costumeAdTarget='';costumeAdRemaining=0;$('costumeAdModal').style.display='none';$('costumeAdProgress').style.width='0%';};
 
