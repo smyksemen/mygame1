@@ -539,7 +539,61 @@ function heartLostSfx(){
 }
 function stopMusic(){if(musicTimer)clearInterval(musicTimer);musicTimer=null}
 function music(){stopMusic();if(!audioContext||muted)return;const melody=[392,440,523,440,392,330,349,392,440,523,587,523,440,392,349,330],bass=[131,147,165,147];let i=0;musicTimer=setInterval(()=>{if(running&&!paused&&!muted){const step=i%16;beep(melody[step],.24,'triangle',.022);if(step%4===0){beep(bass[Math.floor(step/4)],.42,'sine',.026);beep(melody[step]*1.5,.18,'sine',.009);}if(step%2===0)beep(95,.07,'sine',.009);i++;}},300)}
+function drawDragon(g,cx,top,scale,phase,ducked){
+ const bob=Math.sin(phase)*2.5,wing=Math.sin(phase*1.7)*.18;
+ const gold=g.createLinearGradient(cx-35,top,cx+35,top+105);
+ gold.addColorStop(0,'#fff7ad');gold.addColorStop(.22,'#fbbf24');gold.addColorStop(.52,'#ea580c');gold.addColorStop(.82,'#9a3412');gold.addColorStop(1,'#431407');
+ const dark='#431407',glow='#fde047';
+ const path=(pts,fill,stroke=dark,w=2)=>{g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)g.lineTo(pts[i][0],pts[i][1]);g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=w;g.stroke();}};
+ g.save();g.translate(cx,top);g.scale(scale,scale);g.translate(-cx,-top);
+ g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(cx,top+112,39,7,0,0,Math.PI*2);g.fill();
+ // Длинный хвост с острым наконечником
+ g.strokeStyle=dark;g.lineWidth=13;g.lineCap='round';g.beginPath();g.moveTo(cx-20,top+72);g.quadraticCurveTo(cx-42,top+83,cx-52,top+65+ bob);g.stroke();
+ g.strokeStyle=gold;g.lineWidth=9;g.beginPath();g.moveTo(cx-20,top+72);g.quadraticCurveTo(cx-42,top+83,cx-52,top+65+bob);g.stroke();
+ path([[cx-51,top+65+bob],[cx-67,top+55+bob],[cx-61,top+75+bob]],'#f97316');
+ // Крылья позади тела
+ g.save();g.translate(cx-5,top+48+bob);g.rotate(-.08+wing);
+ path([[0,8],[-9,-20],[-28,-39],[-24,-13],[-43,-25],[-31,5],[-17,23]],'#b45309','#431407',2.5);
+ g.strokeStyle='#fcd34d';g.lineWidth=2;g.beginPath();g.moveTo(-5,10);g.lineTo(-27,-31);g.moveTo(-5,10);g.lineTo(-38,-19);g.moveTo(-5,10);g.lineTo(-28,0);g.stroke();g.restore();
+ g.save();g.translate(cx+7,top+48+bob);g.scale(-1,1);g.rotate(-.08-wing);
+ path([[0,8],[-9,-20],[-28,-39],[-24,-13],[-43,-25],[-31,5],[-17,23]],'#c2410c','#431407',2.5);
+ g.strokeStyle='#fed7aa';g.lineWidth=2;g.beginPath();g.moveTo(-5,10);g.lineTo(-27,-31);g.moveTo(-5,10);g.lineTo(-38,-19);g.moveTo(-5,10);g.lineTo(-28,0);g.stroke();g.restore();
+ // Четыре лапы
+ for(const side of [-1,1]){for(const fore of [false,true]){
+  const lx=cx+side*(fore?19:-20),ly=top+(fore?91:94)+Math.sin(phase+(side>0?0:Math.PI))*2;
+  g.strokeStyle=dark;g.lineWidth=11;g.lineCap='round';g.beginPath();g.moveTo(lx,top+65+bob);g.lineTo(lx+side*2,ly);g.stroke();
+  g.strokeStyle=gold;g.lineWidth=7;g.beginPath();g.moveTo(lx,top+65+bob);g.lineTo(lx+side*2,ly);g.stroke();
+  g.fillStyle='#7c2d12';g.beginPath();g.ellipse(lx+side*3,ly+1,8,5,0,0,Math.PI*2);g.fill();
+  for(let claw=0;claw<3;claw++){g.fillStyle='#fff7ed';g.beginPath();g.moveTo(lx-4+claw*5,ly+2);g.lineTo(lx-2+claw*5,ly+8);g.lineTo(lx+claw*5,ly+2);g.fill();}
+ }}
+ // Туловище и золотое брюхо
+ g.fillStyle=dark;g.beginPath();g.ellipse(cx,top+65+bob,31,25,0,0,Math.PI*2);g.fill();
+ g.fillStyle=gold;g.beginPath();g.ellipse(cx,top+62+bob,28,22,0,0,Math.PI*2);g.fill();
+ g.fillStyle='#fef3c7';g.beginPath();g.ellipse(cx+4,top+70+bob,17,13,0,0,Math.PI*2);g.fill();
+ for(let i=0;i<4;i++){g.strokeStyle='#b45309';g.lineWidth=1.5;g.beginPath();g.arc(cx+4,top+58+i*6+bob,15,-.2,Math.PI+.2);g.stroke();}
+ // Шея и большая драконья голова
+ g.strokeStyle=dark;g.lineWidth=22;g.lineCap='round';g.beginPath();g.moveTo(cx+13,top+59+bob);g.quadraticCurveTo(cx+27,top+47+bob,cx+27,top+36+bob);g.stroke();
+ g.strokeStyle=gold;g.lineWidth=17;g.beginPath();g.moveTo(cx+13,top+59+bob);g.quadraticCurveTo(cx+27,top+47+bob,cx+27,top+36+bob);g.stroke();
+ g.fillStyle=dark;g.beginPath();g.ellipse(cx+29,top+30+bob,22,17,-.12,0,Math.PI*2);g.fill();
+ g.fillStyle=gold;g.beginPath();g.ellipse(cx+29,top+29+bob,19,14,-.12,0,Math.PI*2);g.fill();
+ // Морда, ноздри и рогатый гребень
+ g.fillStyle='#fcd34d';g.beginPath();g.ellipse(cx+43,top+37+bob,13,8,.15,0,Math.PI*2);g.fill();
+ for(const s of [-1,1]){g.fillStyle='#fff7ed';g.beginPath();g.moveTo(cx+17+s*7,top+20+bob);g.lineTo(cx+13+s*8,top+3+bob);g.lineTo(cx+27+s*7,top+19+bob);g.fill();}
+ g.fillStyle='#7c2d12';g.beginPath();g.arc(cx+40,top+34+bob,2,0,Math.PI*2);g.arc(cx+48,top+35+bob,2,0,Math.PI*2);g.fill();
+ // Яркий глаз с вертикальным зрачком
+ g.fillStyle='#fff7ed';g.beginPath();g.ellipse(cx+35,top+25+bob,5,4,0,0,Math.PI*2);g.fill();
+ g.fillStyle='#16a34a';g.beginPath();g.ellipse(cx+36,top+25+bob,1.8,3.4,0,0,Math.PI*2);g.fill();
+ g.strokeStyle='#7c2d12';g.lineWidth=2;g.beginPath();g.moveTo(cx+38,top+44+bob);g.quadraticCurveTo(cx+47,top+47+bob,cx+54,top+42+bob);g.stroke();
+ // Спинные шипы
+ for(let i=0;i<5;i++){const sx=cx-13+i*9,sy=top+42+bob;path([[sx-4,sy+4],[sx,sy-7-(i%2)*3],[sx+5,sy+5]],i%2?'#fbbf24':'#f97316');}
+ // Чешуйки на боку
+ for(let i=0;i<3;i++){g.fillStyle='#92400e';g.beginPath();g.arc(cx-13+i*9,top+68+bob,3,0,Math.PI*2);g.fill();}
+ // Огонёк из пасти
+ g.save();g.globalAlpha=.7+.25*Math.sin(phase*2);g.fillStyle='#fb923c';g.beginPath();g.moveTo(cx+52,top+39+bob);g.quadraticCurveTo(cx+68,top+31+bob,cx+69,top+43+bob);g.quadraticCurveTo(cx+62,top+46+bob,cx+52,top+42+bob);g.fill();g.fillStyle='#fef08a';g.beginPath();g.ellipse(cx+58,top+40+bob,5,2,0,0,Math.PI*2);g.fill();g.restore();
+ g.restore();
+}
 function drawRobot(g,cx,top,scale,skin,phase,ducked,outfitOverride){
+ if(skin.id==='legendaryDragon'){drawDragon(g,cx,top,scale,phase,ducked);return;}
  const lookId=skin.look||skin.id;
  const line=(x1,y1,x2,y2,w,color)=>{g.strokeStyle=color;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();};
  const stride=Math.sin(phase),liftA=Math.max(0,Math.cos(phase))*6,liftB=Math.max(0,-Math.cos(phase))*6;
