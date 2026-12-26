@@ -911,10 +911,10 @@ function drawKidDecor(g,cx,top,scale,phase){
  g.restore();
 }
 function drawRobot(g,cx,top,scale,skin,phase,ducked,outfitOverride){
- if((skin.look||skin.id)==='dinosaur'){drawDinosaur(g,cx,top,scale,phase,ducked);drawKidDecor(g,cx,top,scale,phase);return;}
-  if((skin.look||skin.id)==='rocket'){drawRocket(g,cx,top,scale,phase,ducked);drawKidDecor(g,cx,top,scale,phase);return;}
- if(skin.id==='legendaryDragon'){drawDragon(g,cx,top,scale,phase,ducked);drawKidDecor(g,cx,top,scale,phase);return;}
- if(['car','plane','helicopter','motorcycle','ufo','tractor','train'].includes(skin.id)){drawVehicleCostume(g,cx,top,scale,phase,skin.id);drawKidDecor(g,cx,top,scale,phase);return;}
+ if((skin.look||skin.id)==='dinosaur'){drawDinosaur(g,cx,top,scale,phase,ducked);return;}
+  if((skin.look||skin.id)==='rocket'){drawRocket(g,cx,top,scale,phase,ducked);return;}
+ if(skin.id==='legendaryDragon'){drawDragon(g,cx,top,scale,phase,ducked);return;}
+ if(['car','plane','helicopter','motorcycle','ufo','tractor','train'].includes(skin.id)){drawVehicleCostume(g,cx,top,scale,phase,skin.id);return;}
  const lookId=skin.look||skin.id;
  const line=(x1,y1,x2,y2,w,color)=>{g.strokeStyle=color;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();};
  const stride=Math.sin(phase),liftA=Math.max(0,Math.cos(phase))*6,liftB=Math.max(0,-Math.cos(phase))*6;
@@ -1089,7 +1089,7 @@ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI
   g.restore();
  }
 
- drawKidDecor(g,cx,top,scale,phase);
+ 
  // Надетый энергетический щит: плоская круглая сфера вокруг робота.
  if(typeof shieldCharges!=='undefined'&&shieldCharges>0){
   const pulse=1+Math.sin(phase*2.4)*.035;
