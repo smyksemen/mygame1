@@ -752,11 +752,7 @@ function drawRocket(g,cx,top,scale,phase,ducked){
  // Большие плавники и цветные накладки.
  g.fillStyle='#f43f5e';g.beginPath();g.moveTo(cx-14,top+61+bob);g.quadraticCurveTo(cx-22,top+67+bob,cx-31,top+87+bob);g.quadraticCurveTo(cx-18,top+84+bob,cx-10,top+81+bob);g.closePath();g.fill();
  g.beginPath();g.moveTo(cx+14,top+61+bob);g.quadraticCurveTo(cx+22,top+67+bob,cx+31,top+87+bob);g.quadraticCurveTo(cx+18,top+84+bob,cx+10,top+81+bob);g.closePath();g.fill();
- // Иллюминатор с дружелюбной мордочкой.
- g.fillStyle='#64748b';g.beginPath();g.arc(cx,top+40+bob,13,0,Math.PI*2);g.fill();
- const glass=g.createRadialGradient(cx-4,top+34+bob,1,cx,top+40+bob,12);glass.addColorStop(0,'#e0fbff');glass.addColorStop(.55,'#67e8f9');glass.addColorStop(1,'#2563eb');
- g.fillStyle=glass;g.beginPath();g.arc(cx,top+40+bob,10.5,0,Math.PI*2);g.fill();
- // Простой иллюминатор без глаз и улыбки.
+ // Без иллюминатора: на корпусе ракеты нет лица и круглых деталей.
  // Радужные полоски остаются на корпусе ракеты.
  g.fillStyle='#38bdf8';g.fillRect(cx-13,top+59+bob,26,5);
  g.fillStyle='#fbbf24';g.fillRect(cx-12,top+67+bob,24,4);
