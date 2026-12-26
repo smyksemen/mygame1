@@ -1258,6 +1258,17 @@ function draw(){
     ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-27,12);ctx.lineTo(-20,-13);ctx.lineTo(-5,-27);ctx.lineTo(13,-23);ctx.lineTo(28,1);ctx.lineTo(18,23);ctx.lineTo(-13,26);ctx.closePath();ctx.fill();
     ctx.shadowBlur=0;ctx.strokeStyle='#dbeafe';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-20,-12);ctx.lineTo(-5,-27);ctx.lineTo(13,-23);ctx.stroke();
    }
+   // Финальная неоновая отделка: обводка, блики и предупреждающие шевроны.
+   ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+   const pulse=1+Math.sin(frame*.16+it.y*.03)*.08;
+   ctx.globalAlpha=.7;
+   ctx.strokeStyle='#fef08a';ctx.lineWidth=2.5;
+   ctx.beginPath();ctx.roundRect(-33,-34,66,68,12);ctx.stroke();
+   ctx.globalAlpha=.22;ctx.fillStyle='#facc15';
+   ctx.beginPath();ctx.ellipse(0,0,39*pulse,39*pulse,0,0,Math.PI*2);ctx.fill();
+   ctx.globalAlpha=1;
+   ctx.fillStyle='#fff7c2';ctx.beginPath();ctx.ellipse(-13,-25,8,3,-.35,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='#fb923c';ctx.beginPath();ctx.moveTo(-7,34);ctx.lineTo(0,26);ctx.lineTo(7,34);ctx.closePath();ctx.fill();
    ctx.restore();
   }
  }
