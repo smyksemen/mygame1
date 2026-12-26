@@ -1175,7 +1175,7 @@ function spawn(type){
  const openLanes=[0,1,2,...(extraLaneTimer>0?[3]:[])].filter(lane=>rightLanePhase!=='closed'||!closedSet.includes(lane));
  if(!openLanes.length)return;
  const lane=openLanes[Math.floor(Math.random()*openLanes.length)];
- items.push({lane,y:-35,type,kind:type==='obstacle'?([0,2,3,4,5,6][obstacleColorIndex++%6]):0});
+ items.push({lane,y:-35,type,kind:type==='obstacle'?([1,2,3,4,5,6][obstacleColorIndex++%6]):0});
 }
 function spawnCoinPattern(){
  const open=[0,1,2].filter(lane=>rightLanePhase!=='closed'||(lane!==closedLane&&lane!==closedLane2));
@@ -1186,7 +1186,7 @@ function spawnCoinPattern(){
 function spawnPowerup(){const roll=Math.random();const type=roll<.35?'magnet':roll<.58?'shield':roll<.80?'rainbow':'teleport';spawn(type);}
 function spawnRow(){
  for(let lane=0;lane<(extraLaneTimer>0?4:3);lane++)if(rightLanePhase!=='closed'||(lane!==closedLane&&lane!==closedLane2)){
-  const kind=[0,2,3,4,5,6,7][obstacleColorIndex++%8];
+  const kind=[1,2,3,4,5,6,7][obstacleColorIndex++%7];
   // Радужный квадрат (kind 7) теперь бонусный кубик, а не препятствие.
   items.push({lane,y:-35,type:kind===7?'box':'obstacle',kind,row:true});
  }
