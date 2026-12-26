@@ -239,13 +239,20 @@ body.bright-mode #itemStatus{background:#132747!important;color:#dffaff!importan
 <section class="shop-panel" id="shopPanel">
     <div class="shop-head"><strong>🛍️ МАГАЗИН</strong><strong>🪙 <span id="wallet">0</span></strong></div>
     <div id="itemStatus" role="status" aria-live="polite"></div>
-    <section id="legendaryDragonPack" style="margin:14px 0;padding:14px;border:2px solid #f59e0b;border-radius:18px;background:linear-gradient(145deg,#3b1d12,#7c2d12);color:#fff;text-align:center">
-      <div style="font-size:24px">🐉🔥</div>
-      <strong style="font-size:18px">ЛЕГЕНДАРНЫЙ ДРАКОН</strong>
-      <p style="margin:8px 0">Уникальный дракон, огненный след, особая анимация бега и специальные звуки.</p>
-      <strong style="font-size:20px;color:#fde68a">50 NOK</strong>
-      
-      <button type="button" disabled style="width:100%;margin-top:10px;background:#64748b;opacity:.85;cursor:not-allowed">КУПИТЬ — 50 NOK</button>
+    <section id="legendaryDragonPack" style="margin:14px 0;padding:16px;border:3px solid #f59e0b;border-radius:20px;background:radial-gradient(circle at 50% 0%,#9a3412,#3b1d12 72%);color:#fff;text-align:center;box-shadow:0 5px 0 #78350f">
+      <div style="font-size:64px;line-height:1.2;filter:drop-shadow(0 4px 8px #fb923c)">🐉</div>
+      <strong style="font-size:20px;color:#fde68a">ЛЕГЕНДАРНЫЙ ДРАКОН</strong>
+      <p style="margin:8px 0 12px">Посмотри, что получишь в наборе:</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;font-weight:700;font-size:13px">
+        <div style="padding:9px;background:#ffffff18;border-radius:12px">🐉 Драконий костюм</div>
+        <div style="padding:9px;background:#ffffff18;border-radius:12px">🔥 Огненный след</div>
+        <div style="padding:9px;background:#ffffff18;border-radius:12px">✨ Особое свечение</div>
+        <div style="padding:9px;background:#ffffff18;border-radius:12px">🔊 Звук открытия</div>
+      </div>
+      <p style="margin:12px 0 5px;font-size:12px;color:#fed7aa">В демо-версии набор открывается бесплатно — деньги не списываются.</p>
+      <strong style="font-size:20px;color:#fde68a">50 NOK · ДЕМО БЕСПЛАТНО</strong>
+      <button type="button" onclick="buyLegendaryDragon()" style="width:100%;margin-top:10px;background:linear-gradient(135deg,#fbbf24,#ea580c);color:#451a03;font-weight:900;border:0;border-radius:12px;padding:13px">🐉 ОТКРЫТЬ НАБОР</button>
+      <div id="dragonPackStatus" style="margin-top:8px;font-weight:800;color:#fde68a" aria-live="polite"></div>
     </section>
     <div class="shop-tabs"><button id="wardrobeTab" class="active">👕 ОДЕЖДА</button></div>
     <div id="wardrobeSection">
@@ -328,7 +335,8 @@ const skins=[
 {id:'goldDog',name:'Золотая собачка',price:0,color:'#eab308',head:'#fef08a',icon:'🐶👑',look:'gold',ads:3,tier:'Легендарный'},
 {id:'ninjaDog',name:'Собачка-ниндзя',price:0,color:'#334155',head:'#94a3b8',icon:'🐶🥷',look:'ninja',ads:2,tier:'Мощный'},
 {id:'burger',name:'Собачка',price:0,color:'#d97706',head:'#fde68a',icon:'🐶',look:'dog',ads:1,tier:'Красивый'},
-{id:'mega',name:'МЕГА-БРОНЯ',price:0,color:'#dc2626',head:'#fca5a5',icon:'🦾',look:'gold',ads:3,tier:'Легендарный'}
+{id:'mega',name:'МЕГА-БРОНЯ',price:0,color:'#dc2626',head:'#fca5a5',icon:'🦾',look:'gold',ads:3,tier:'Легендарный'},
+{id:'legendaryDragon',name:'Легендарный дракон',price:0,color:'#ea580c',head:'#fde68a',icon:'🐉',look:'gold',tier:'Легендарный'}
 ];
 let ownedSkins=['default'],equippedSkin='default';
 const wardrobe={
@@ -476,6 +484,18 @@ try{currentWorld='city';candyWorldUnlocked=false;ownedPortals=['city'];localStor
 function loseCoinOnHit(){coins=Math.max(0,coins-1);if(autoSpeedMode){autoSpeed=Math.max(1,autoSpeed-0.5);speedMultiplier=autoSpeed;autoSpeedTick=0;}saveShop();update();$('speedValue').textContent=Number(speedMultiplier.toFixed(1))+'×';}
 function saveShop(){try{localStorage.setItem('city-run-world',currentWorld);localStorage.setItem('city-run-candy-unlocked',candyWorldUnlocked?'1':'0');localStorage.setItem('city-run-portals',JSON.stringify(ownedPortals));localStorage.setItem('city-run-coins',String(coins));localStorage.setItem('city-run-max-hearts','3');localStorage.setItem('city-run-bonus-heart',bonusHeart?'1':'0');localStorage.setItem('city-run-magnets',String(magnetInventory));localStorage.setItem('city-run-shields',String(shieldInventory));localStorage.setItem('city-run-lightnings',String(lightningInventory));localStorage.setItem('city-run-extra-lanes',String(extraLaneInventory));localStorage.setItem('city-run-rainbow-boxes',String(rainbowBoxCount));localStorage.setItem('city-run-owned-skins',JSON.stringify(ownedSkins));localStorage.setItem('city-run-equipped-skin',equippedSkin);localStorage.setItem('city-run-pets',JSON.stringify(ownedPets));localStorage.setItem('city-run-equipped-pet',equippedPet);}catch(e){}}
 
+function buyLegendaryDragon(){
+ const id='legendaryDragon';
+ if(!ownedSkins.includes(id))ownedSkins.push(id);
+ equippedSkin=id;
+ saveShop();
+ const status=$('dragonPackStatus');
+ if(status)status.textContent='🎉 Дракон открыт и уже надет!';
+ showShopNotice('🐉 ЛЕГЕНДАРНЫЙ ДРАКОН открыт! Он уже надет.');
+ powerupSfx();
+ draw();
+ update();
+}
 function renderShop(){ $('wallet').textContent=coins; }
 
 let rainbowBoxSpawnTick=0;
@@ -803,7 +823,12 @@ function draw(){
  const px=193+x*106,py=535-jump+fallY+(duck>0?22:0);
  ctx.globalAlpha=falling?Math.max(0,1-fallY/190):1;
  const skin=skins.find(s=>s.id===equippedSkin)||skins[0];
- ctx.save();ctx.shadowColor=skin.id==='ice'?'#4deaff':skin.id==='fire'?'#ff642e':skin.id==='gold'?'#ffd84a':'#65eaff';ctx.shadowBlur=24;drawRobot(ctx,px,py,1.12,skin,frame/5+jump*.08,duck>0);ctx.restore();ctx.globalAlpha=1;
+ ctx.save();ctx.shadowColor=skin.id==='ice'?'#4deaff':skin.id==='fire'||skin.id==='legendaryDragon'?'#ff642e':skin.id==='gold'?'#ffd84a':'#65eaff';ctx.shadowBlur=skin.id==='legendaryDragon'?34:24;
+ if(skin.id==='legendaryDragon'){
+  for(let k=0;k<5;k++){const fx=px-18-k*13+Math.sin(frame*.22+k)*5,fy=py+48+Math.cos(frame*.18+k)*7;ctx.globalAlpha=.35+.45*Math.abs(Math.sin(frame*.16+k));ctx.fillStyle=k%2?'#f97316':'#fde047';ctx.beginPath();ctx.ellipse(fx,fy,5+k*.45,10+k*.6,-.25,0,Math.PI*2);ctx.fill();}
+  ctx.globalAlpha=1;
+ }
+ drawRobot(ctx,px,py,1.12,skin,frame/5+jump*.08,duck>0);ctx.restore();ctx.globalAlpha=1;
  // Каждый заряд — отдельная хорошо заметная оболочка вокруг персонажа.
  if(shieldCharges>0){
   const pulse=1+Math.sin(frame*.12)*.025;
