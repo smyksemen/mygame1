@@ -1068,10 +1068,11 @@ function spawnRow(){
  }
 }
 function finish(){
+ normalizeScore();
  const finalScore=Math.floor(score);if(finalScore>best)best=finalScore;try{localStorage.setItem('city-run-best',String(best));}catch(e){};$('best').textContent=best;
  running=false;held=0;stopMusic();saveProgress();beep(110,.4,'sawtooth',.1);setTimeout(()=>beep(220,.35),300);
  bonusHeart=false;maxHearts=3;hearts=Math.min(hearts,3);saveShop();update();
- $('overlayTitle').textContent='ИГРА ОКОНЧЕНА';$('overlayDesc').textContent='Очки: '+Math.floor(score);
+ $('overlayTitle').textContent='ИГРА ОКОНЧЕНА';normalizeScore();$('overlayDesc').textContent='Очки: '+(Number.isFinite(Math.floor(score))?Math.floor(score):0);
  $('start').textContent='↻ ЕЩЁ РАЗ';$('start').style.display='block';$('chooseCostume').style.display='none';$('reviveAd').style.setProperty('display','block','important');$('adStatus').style.display='none';$('overlay').style.display='flex';
 }
 function loop(timestamp){
