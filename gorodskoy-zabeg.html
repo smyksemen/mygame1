@@ -477,7 +477,7 @@ function renderCostumeAssortment(){
   const buttonText=active?'✓ НАДЕТО':owned?'НАДЕТЬ':s.ads?('📺 '+s.ads+' РЕКЛАМА'):('КУПИТЬ · '+s.price+' 🪙');
   return '<div class="costume-card"><canvas width="150" height="116" data-costume-preview="'+s.id+'"></canvas><strong>'+s.icon+' '+s.name+'</strong><small>'+priceText+'</small><button type="button" data-costume="'+s.id+'">'+buttonText+'</button></div>';
  }).join('');
- host.querySelectorAll('canvas[data-costume-preview]').forEach(cv=>{const s=skins.find(x=>x.id===cv.dataset.costumePreview),g=cv.getContext('2d');const bg=g.createLinearGradient(0,0,150,116);bg.addColorStop(0,'#dff7ff');bg.addColorStop(1,'#ffe3f1');g.fillStyle=bg;g.fillRect(0,0,150,116);g.fillStyle='#ffffffaa';for(let k=0;k<7;k++){g.beginPath();g.arc((k*29)%150,(k*41)%116,2,0,Math.PI*2);g.fill();}drawRobot(g,75,8,.62,s,0,false);});
+ host.querySelectorAll('canvas[data-costume-preview]').forEach(cv=>{const s=skins.find(x=>x.id===cv.dataset.costumePreview),g=cv.getContext('2d');const bg=g.createLinearGradient(0,0,150,116);bg.addColorStop(0,'#0c192b');bg.addColorStop(1,'#1c3550');g.fillStyle=bg;g.fillRect(0,0,150,116);g.strokeStyle='#4c7898';g.lineWidth=1;g.strokeRect(5,5,140,106);drawRobot(g,75,8,.62,s,0,false);});
  // Один обработчик на весь список: работает и после перерисовки карточек.
  host.onclick=e=>{
   const button=e.target.closest('button[data-costume]');
@@ -1506,3 +1506,13 @@ document.querySelectorAll('#resetProgress,button').forEach(el=>{if(el.id==='rese
 </script>
 </body>
 </html>
+
+/* MODERN GAME COSTUME COLLECTION */
+.costume-assortment-title{color:#dbeafe!important;letter-spacing:.5px;text-transform:uppercase;font-size:15px!important}
+.costume-assortment{gap:11px!important}
+.costume-card{background:linear-gradient(155deg,#17283f,#0c1729)!important;border:1px solid #42617f!important;border-radius:13px!important;padding:9px!important;color:#e7f2ff!important;box-shadow:0 7px 16px #06101f66,inset 0 1px #ffffff12!important}
+.costume-card canvas{background:linear-gradient(180deg,#0c192b,#1c3550)!important;border:1px solid #52718d!important;border-radius:9px!important;box-shadow:inset 0 0 22px #36bdf833!important}
+.costume-card strong{color:#f1f7ff!important;font-size:14px!important;letter-spacing:.2px}
+.costume-card small{color:#9fb8d1!important;font-size:11px!important;line-height:1.35}
+.costume-card button{background:linear-gradient(135deg,#167da5,#2452a0)!important;border:1px solid #65d9f5!important;border-radius:9px!important;box-shadow:0 3px 0 #12324e!important;color:#fff!important;font-weight:900}
+.costume-card button:active{transform:translateY(2px)}
