@@ -793,6 +793,23 @@ function drawVehicleCostume(g,cx,top,scale,phase,kind){
  }
  g.restore();
 }
+function drawRearRaceCar(g,cx,cy,scale,phase){
+ const bob=Math.sin(phase*1.7)*1.8,lean=-.045+Math.sin(phase*.65)*.018;
+ g.save();g.translate(cx,cy+bob);g.rotate(lean);g.scale(scale,scale);
+ g.save();g.globalAlpha=.24;g.fillStyle='#071426';g.beginPath();g.ellipse(0,53,53,13,0,0,Math.PI*2);g.fill();g.restore();
+ for(let i=0;i<3;i++){g.save();g.globalAlpha=.16-i*.035;g.fillStyle='#d9f7ff';g.beginPath();g.ellipse(Math.sin(phase*.8+i)*5,66+i*10,8+i*3,13+i*4,0,0,Math.PI*2);g.fill();g.restore();}
+ for(const side of [-1,1]){g.save();g.translate(side*43,22);g.fillStyle='#080d18';g.beginPath();g.roundRect(-10,-29,21,68,7);g.fill();g.fillStyle='#38465a';g.fillRect(-6,-22,13,52);g.strokeStyle='#9aa9bc';g.lineWidth=2;for(let k=-1;k<=2;k++){g.beginPath();g.moveTo(-6,k*12);g.lineTo(6,k*12+5);g.stroke();}g.restore();}
+ const body=g.createLinearGradient(-42,-48,42,62);body.addColorStop(0,'#ffdf68');body.addColorStop(.24,'#ff4c36');body.addColorStop(.68,'#c91435');body.addColorStop(1,'#64112d');
+ g.fillStyle=body;g.beginPath();g.moveTo(-17,-54);g.quadraticCurveTo(-30,-43,-35,-15);g.lineTo(-49,36);g.quadraticCurveTo(-50,54,-32,59);g.lineTo(32,59);g.quadraticCurveTo(50,54,49,36);g.lineTo(35,-15);g.quadraticCurveTo(30,-43,17,-54);g.closePath();g.fill();g.strokeStyle='#ffb7a6';g.lineWidth=2.5;g.stroke();
+ g.fillStyle='#242d40';g.beginPath();g.moveTo(-19,6);g.lineTo(19,6);g.lineTo(26,46);g.quadraticCurveTo(0,54,-26,46);g.closePath();g.fill();g.fillStyle='#64748b';for(let k=0;k<4;k++)g.fillRect(-16,13+k*7,32,3);
+ for(const side of [-1,1]){g.save();g.shadowColor='#ff183d';g.shadowBlur=18;g.fillStyle='#ff244b';g.beginPath();g.roundRect(side*20-13,20,26,10,4);g.fill();g.fillStyle='#ffd5dc';g.fillRect(side*20-8,22,16,3);g.restore();}
+ g.fillStyle='#171d2b';g.fillRect(-34,-38,68,7);g.fillRect(-27,-43,5,12);g.fillRect(22,-43,5,12);
+ g.fillStyle='#f8fafc';g.beginPath();g.moveTo(-49,-47);g.quadraticCurveTo(0,-57,49,-47);g.lineTo(45,-39);g.quadraticCurveTo(0,-46,-45,-39);g.closePath();g.fill();g.strokeStyle='#cbd5e1';g.lineWidth=2;g.stroke();
+ g.fillStyle='#111827';g.beginPath();g.moveTo(-34,49);g.lineTo(34,49);g.lineTo(27,64);g.lineTo(-27,64);g.closePath();g.fill();
+ for(const side of [-1,1]){g.fillStyle='#dbeafe';g.beginPath();g.ellipse(side*13,59,5,3,0,0,Math.PI*2);g.fill();g.fillStyle='#475569';g.beginPath();g.ellipse(side*13,59,2.5,1.8,0,0,Math.PI*2);g.fill();}
+ g.fillStyle='#fff';g.beginPath();g.roundRect(-12,-20,24,17,4);g.fill();g.fillStyle='#b91c1c';g.font='900 12px system-ui';g.textAlign='center';g.fillText('01',0,-8);
+ g.fillStyle='#ffe36a';g.beginPath();g.moveTo(-5,-51);g.lineTo(5,-51);g.lineTo(13,6);g.lineTo(7,49);g.lineTo(-7,49);g.lineTo(-13,6);g.closePath();g.fill();g.restore();
+}
 function drawRobot(g,cx,top,scale,skin,phase,ducked,outfitOverride){
  if((skin.look||skin.id)==='dinosaur'){drawDinosaur(g,cx,top,scale,phase,ducked);return;}
   if((skin.look||skin.id)==='rocket'){drawRocket(g,cx,top,scale,phase,ducked);return;}
@@ -1086,7 +1103,7 @@ function draw(){
   for(let k=0;k<5;k++){const fx=px-18-k*13+Math.sin(frame*.22+k)*5,fy=py+48+Math.cos(frame*.18+k)*7;ctx.globalAlpha=.35+.45*Math.abs(Math.sin(frame*.16+k));ctx.fillStyle=k%2?'#f97316':'#fde047';ctx.beginPath();ctx.ellipse(fx,fy,5+k*.45,10+k*.6,-.25,0,Math.PI*2);ctx.fill();}
   ctx.globalAlpha=1;
  }
- drawRobot(ctx,px,py,1.12,skin,frame/5+jump*.08,duck>0);ctx.restore();ctx.globalAlpha=1;
+ drawRearRaceCar(ctx,px,py,1.12,frame/5);ctx.restore();ctx.globalAlpha=1;
  // Каждый заряд — отдельная хорошо заметная оболочка вокруг персонажа.
  if(shieldCharges>0){
   const pulse=1+Math.sin(frame*.12)*.025;
