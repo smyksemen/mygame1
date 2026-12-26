@@ -285,7 +285,54 @@ button:disabled{opacity:.58;filter:grayscale(.2);cursor:not-allowed}
 
 </style>
 
-</head>
+<style id="superrun-final-design">
+:root{--ink:#354568;--muted:#71809d;--shadow:0 8px 24px #43577a20}
+html{background:#eaf4ff}
+body{padding:clamp(9px,2.6vw,20px);font-family:Inter,ui-rounded,system-ui,-apple-system,sans-serif;background:radial-gradient(ellipse at 8% 0%,#fff 0,transparent 36%),linear-gradient(145deg,#eaf7ff 0%,#dceaff 48%,#f7e8f5 100%);color:var(--ink)}
+.game{width:min(100%,660px);max-width:660px;gap:13px}
+.top{min-height:64px;padding:10px 13px;border:1px solid #fff;border-radius:19px;background:#ffffffdc;box-shadow:0 5px 18px #536a8a1c}
+.top>div:first-child{font-weight:1000;letter-spacing:.1px}
+.top-right{gap:7px;flex-wrap:wrap}
+.top-right button,.top-right #hearts{min-height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:13px;padding:8px 10px}
+.top-right #hearts{border:1px solid #ffd0e2;background:#fff0f6;color:#d94f8a;font-size:20px}
+.stats{gap:9px}
+.stat{min-height:78px;padding:10px 5px;border:2px solid #fff;border-radius:18px;font-weight:800;box-shadow:0 5px 0 #5470a833,0 9px 18px #526b8b18}
+.stat strong{font-size:clamp(23px,6vw,30px);font-weight:1000;line-height:1.1}
+.stage{border:4px solid #fff;border-radius:23px;box-shadow:0 7px 0 #9bbbd8,0 13px 26px #385a7b26;background:linear-gradient(180deg,#a8e3ff,#638fbd)}
+.stage:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff80}
+.stage canvas{filter:drop-shadow(0 8px 7px #17324b45)}
+button{min-height:44px;border:1px solid #ffffffa8;border-radius:14px;font-family:inherit;font-weight:900;box-shadow:0 4px 0 #344b8738,0 7px 13px #344b8715;transition:transform .14s ease,filter .14s ease,box-shadow .14s ease}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #344b8738}
+button:focus-visible{outline:3px solid #ffbf47;outline-offset:3px}
+.controls,.actions{gap:9px}
+.controls button,.actions button{min-height:49px}
+.hint{color:#617493;font-weight:700;line-height:1.5}
+.shop-panel{padding:15px;gap:13px;border:2px solid #fff;border-radius:21px;background:linear-gradient(145deg,#fff8fd,#eef6ff)!important;color:#394b70;box-shadow:var(--shadow)}
+.shop-head{font-size:18px;font-weight:1000;color:#7145b2;padding-bottom:9px;border-bottom:1px solid #e6d8f5}
+.shop-tabs{gap:8px}
+.shop-tabs button{min-height:45px}
+.store-card,.skin-card,.item-picker,.wardrobe-preview{border:1px solid #e2d7f3;border-radius:17px;background:linear-gradient(145deg,#fff,#f5f0ff)!important;color:#394b70;box-shadow:0 4px 12px #5b4c8020}
+.store-card{padding:13px;gap:9px}
+.store-card .store-icon{font-size:39px}
+.store-card small,.skin-card small{color:#687a99;line-height:1.4}
+.store-card button,.skin-card button,.costume-card button{min-height:42px}
+.skin-card{padding:11px}
+.costume-assortment-title{color:#7145b2}
+.costume-card{border:2px solid #e4d2ff;border-radius:17px;box-shadow:0 4px 0 #c8b5e6}
+.costume-card canvas,.skin-preview-canvas{border:2px solid white;border-radius:13px}
+.wardrobe-preview{padding:11px}
+.item-picker{padding:13px}
+.speed-control{border:2px solid #fff!important;border-radius:18px!important;box-shadow:0 5px 0 #5948a544!important}
+.overlay{backdrop-filter:blur(4px)}
+@media(hover:hover){button:hover{filter:brightness(1.06)}.store-card:hover,.skin-card:hover,.costume-card:hover{transform:translateY(-2px);box-shadow:0 8px 18px #51447725}}
+@media(max-width:430px){body{padding:8px}.game{gap:10px}.top{padding:8px 9px;min-height:58px}.top-right{gap:5px}.top-right button{padding:8px 7px;font-size:12px}.top-right #hearts{padding:7px;font-size:17px}.stats{gap:6px}.stat{min-height:68px;padding:8px 3px;border-radius:15px}.stage{border-radius:19px}.shop-panel{padding:11px;border-radius:18px}.store-card{padding:9px}.costume-assortment{gap:7px}.costume-card{padding:7px}}
+body.bright-mode{background:radial-gradient(ellipse at 50% 0%,#173b68 0%,#090d24 48%,#050713 100%) fixed!important;color:#eafaff!important}
+body.bright-mode .top{background:linear-gradient(110deg,#102944ed,#17153bed)!important;border:1px solid #32dfff!important;box-shadow:0 0 18px #00d9ff44!important}
+body.bright-mode .stage{border-color:#4deaff!important;box-shadow:0 0 12px #00d9ff88,0 0 34px #1448c966!important}
+body.bright-mode .shop-panel{background:linear-gradient(145deg,#101a37,#1b1740)!important;border-color:#a66cff!important;color:#eff7ff!important}
+body.bright-mode .store-card,body.bright-mode .skin-card,body.bright-mode .item-picker,body.bright-mode .wardrobe-preview{background:linear-gradient(145deg,#132b4c,#171a39)!important;border-color:#45cfff!important;color:#f3f7ff!important}
+@media(prefers-reduced-motion:reduce){button,.store-card,.skin-card,.costume-card{transition:none!important}}
+</style></head>
 <body>
 <main class="game">
   <div class="top"><div class="game-title">🚀 СУПЕРЗАБЕГ <span id="boxCountTop" class="cheat-counter">🌈 0</span></div><div class="top-right"><strong id="hearts">❤️❤️❤️</strong><button id="brightnessToggle" type="button" aria-pressed="false">🌤 НЕЯРКО</button><button id="shopToggle" class="shop-near-lives">🎭 КОСТЮМЫ</button><button id="sound" class="primary">🔊 Звук ВКЛ</button></div></div>
