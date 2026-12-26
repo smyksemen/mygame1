@@ -428,7 +428,15 @@ let currentWorld='city',candyWorldUnlocked=false,ownedPortals=['city'];let cityB
 let ownedPets=[],equippedPet='',dragonCollectTimer=0,petShotCooldown=0,petProjectile=null; // питомцы отключены
 function activeElementSet(){const w=wardrobeEquipped;const sets=[['fire',1,1,1,1],['ice',4,2,2,2],['sparkle',5,6,6,6],['water',6,7,7,7],['stone',7,8,8,8]];const found=sets.find(s=>w.shoes===s[1]&&w.top===s[2]&&w.pants===s[3]&&w.hat===s[4]);return found?found[0]:null;}
 const skins=[
-{id:'default',name:'Классика',price:0,color:'#62d8e8',head:'#b6f0f4',icon:'🤖'}
+{id:'default',name:'Классика',price:0,color:'#62d8e8',head:'#b6f0f4',icon:'🤖'},
+{id:'rocket',name:'Ракета',price:180,color:'#e2e8f0',head:'#f8fafc',icon:'🚀'},
+{id:'car',name:'Гоночная машина',price:220,color:'#ef4444',head:'#fecaca',icon:'🏎️'},
+{id:'plane',name:'Самолёт',price:240,color:'#93c5fd',head:'#dbeafe',icon:'✈️'},
+{id:'helicopter',name:'Вертолёт',price:260,color:'#22c55e',head:'#bbf7d0',icon:'🚁'},
+{id:'motorcycle',name:'Мотоцикл',price:220,color:'#f97316',head:'#fed7aa',icon:'🏍️'},
+{id:'ufo',name:'НЛО',price:280,color:'#a78bfa',head:'#ddd6fe',icon:'🛸'},
+{id:'tractor',name:'Трактор',price:200,color:'#eab308',head:'#fef08a',icon:'🚜'},
+{id:'train',name:'Поезд',price:300,color:'#38bdf8',head:'#bae6fd',icon:'🚂'}
 ];
 let ownedSkins=['default'],equippedSkin='default';
 const wardrobe={
@@ -456,7 +464,7 @@ function animateWardrobePreview(){
 }
 function renderCostumeAssortment(){
  const host=$('costumeAssortment');
- host.innerHTML=skins.filter(s=>s.id==='default').map(s=>{
+ host.innerHTML=skins.map(s=>{
   const owned=ownedSkins.includes(s.id),active=equippedSkin===s.id;
   const priceText=s.ads?(s.ads+' 📺 '+(s.tier||'')+' · демо-реклама'):(s.price===0?'Бесплатно':'🪙 '+s.price+' монет');
   const buttonText=active?'✓ НАДЕТО':owned?'НАДЕТЬ':s.ads?('📺 '+s.ads+' РЕКЛАМА'):('КУПИТЬ · '+s.price+' 🪙');
@@ -561,7 +569,7 @@ try{
  }
  localStorage.setItem('city-run-install-v1','1');
 }catch(e){}
-try{currentWorld='city';candyWorldUnlocked=false;ownedPortals=['city'];localStorage.setItem('city-run-world','city');localStorage.setItem('city-run-candy-unlocked','0');localStorage.setItem('city-run-portals','["city"]');coins=Number(localStorage.getItem('city-run-coins')||0);bonusHeart=localStorage.getItem('city-run-bonus-heart')==='1';maxHearts=bonusHeart?4:3;magnetInventory=Math.max(0,Number(localStorage.getItem('city-run-magnets')||0));shieldInventory=Math.max(0,Number(localStorage.getItem('city-run-shields')||0));lightningInventory=Math.max(0,Number(localStorage.getItem('city-run-lightnings')||0));extraLaneInventory=Math.max(0,Number(localStorage.getItem('city-run-extra-lanes')||0));rainbowBoxCount=Math.max(0,Number(localStorage.getItem('city-run-rainbow-boxes')||0));ownedSkins=['default'];equippedSkin='default';try{localStorage.setItem('city-run-owned-skins','["default"]');localStorage.setItem('city-run-equipped-skin','default');}catch(e){}try{ownedPets=JSON.parse(localStorage.getItem('city-run-pets')||'[]')||[];}catch(e){ownedPets=[];}if(!Array.isArray(ownedPets))ownedPets=[];equippedPet='';ownedPets=[];try{localStorage.removeItem('city-run-equipped-pet');localStorage.removeItem('city-run-pets');}catch(e){}ownedSkins=['default'];equippedSkin='default';try{localStorage.setItem('city-run-owned-skins',JSON.stringify(ownedSkins));localStorage.setItem('city-run-equipped-skin',equippedSkin);}catch(e){}if(!skins.some(s=>s.id===equippedSkin)||!ownedSkins.includes(equippedSkin))equippedSkin='default';}catch(e){coins=0;ownedSkins=['default'];equippedSkin='default';}
+try{currentWorld='city';candyWorldUnlocked=false;ownedPortals=['city'];localStorage.setItem('city-run-world','city');localStorage.setItem('city-run-candy-unlocked','0');localStorage.setItem('city-run-portals','["city"]');coins=Number(localStorage.getItem('city-run-coins')||0);bonusHeart=localStorage.getItem('city-run-bonus-heart')==='1';maxHearts=bonusHeart?4:3;magnetInventory=Math.max(0,Number(localStorage.getItem('city-run-magnets')||0));shieldInventory=Math.max(0,Number(localStorage.getItem('city-run-shields')||0));lightningInventory=Math.max(0,Number(localStorage.getItem('city-run-lightnings')||0));extraLaneInventory=Math.max(0,Number(localStorage.getItem('city-run-extra-lanes')||0));rainbowBoxCount=Math.max(0,Number(localStorage.getItem('city-run-rainbow-boxes')||0));try{ownedSkins=JSON.parse(localStorage.getItem('city-run-owned-skins')||'["default"]');}catch(e){ownedSkins=['default'];}if(!Array.isArray(ownedSkins))ownedSkins=['default'];ownedSkins=Array.from(new Set(['default',...ownedSkins.filter(id=>skins.some(item=>item.id===id))]));try{equippedSkin=localStorage.getItem('city-run-equipped-skin')||'default';}catch(e){equippedSkin='default';}if(!ownedSkins.includes(equippedSkin))equippedSkin='default';try{ownedPets=JSON.parse(localStorage.getItem('city-run-pets')||'[]')||[];}catch(e){ownedPets=[];}if(!Array.isArray(ownedPets))ownedPets=[];equippedPet='';ownedPets=[];try{localStorage.removeItem('city-run-equipped-pet');localStorage.removeItem('city-run-pets');}catch(e){}try{ownedSkins=JSON.parse(localStorage.getItem('city-run-owned-skins')||'["default"]');}catch(e){ownedSkins=['default'];}if(!Array.isArray(ownedSkins))ownedSkins=['default'];ownedSkins=Array.from(new Set(['default',...ownedSkins.filter(id=>skins.some(item=>item.id===id))]));try{equippedSkin=localStorage.getItem('city-run-equipped-skin')||'default';}catch(e){equippedSkin='default';}if(!ownedSkins.includes(equippedSkin))equippedSkin='default';if(!skins.some(s=>s.id===equippedSkin)||!ownedSkins.includes(equippedSkin))equippedSkin='default';}catch(e){coins=0;ownedSkins=['default'];equippedSkin='default';}
 function loseCoinOnHit(){coins=Math.max(0,coins-1);if(autoSpeedMode){autoSpeed=Math.max(1,autoSpeed-0.5);speedMultiplier=autoSpeed;autoSpeedTick=0;}saveShop();update();$('speedValue').textContent=Number(speedMultiplier.toFixed(1))+'×';}
 function saveShop(){try{localStorage.setItem('city-run-world',currentWorld);localStorage.setItem('city-run-candy-unlocked',candyWorldUnlocked?'1':'0');localStorage.setItem('city-run-portals',JSON.stringify(ownedPortals));localStorage.setItem('city-run-coins',String(coins));localStorage.setItem('city-run-max-hearts','3');localStorage.setItem('city-run-bonus-heart',bonusHeart?'1':'0');localStorage.setItem('city-run-magnets',String(magnetInventory));localStorage.setItem('city-run-shields',String(shieldInventory));localStorage.setItem('city-run-lightnings',String(lightningInventory));localStorage.setItem('city-run-extra-lanes',String(extraLaneInventory));localStorage.setItem('city-run-rainbow-boxes',String(rainbowBoxCount));localStorage.setItem('city-run-owned-skins',JSON.stringify(ownedSkins));localStorage.setItem('city-run-equipped-skin',equippedSkin);localStorage.setItem('city-run-pets',JSON.stringify(ownedPets));localStorage.setItem('city-run-equipped-pet',equippedPet);}catch(e){}}
 
@@ -746,10 +754,50 @@ function drawRocket(g,cx,top,scale,phase,ducked){
  g.fillStyle='#fbbf24';g.beginPath();g.arc(cx+7,top+17+bob,2,0,Math.PI*2);g.fill();
  g.restore();
 }
+function drawVehicleCostume(g,cx,top,scale,phase,kind){
+ const bob=Math.sin(phase*2)*2;
+ const wheel=(x,y,r=9)=>{g.fillStyle='#172033';g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();g.fillStyle='#cbd5e1';g.beginPath();g.arc(x,y,r*.48,0,Math.PI*2);g.fill();};
+ const rounded=(x,y,w,h,r,color)=>{g.fillStyle=color;g.beginPath();g.roundRect(x,y,w,h,r);g.fill();};
+ g.save();g.translate(cx,top+bob);g.scale(scale,scale);
+ if(kind==='car'){
+  rounded(-34,43,68,43,15,'#991b1b');rounded(-30,39,60,40,13,'#ef4444');
+  g.fillStyle='#bfdbfe';g.beginPath();g.moveTo(-19,42);g.lineTo(-11,23);g.lineTo(12,23);g.lineTo(23,42);g.closePath();g.fill();
+  rounded(-12,26,23,13,4,'#7dd3fc');wheel(-21,80,10);wheel(21,80,10);
+  rounded(-30,56,9,7,3,'#fde68a');rounded(21,56,9,7,3,'#fde68a');
+ }else if(kind==='plane'){
+  g.fillStyle='#dbeafe';g.beginPath();g.moveTo(0,4);g.lineTo(10,49);g.lineTo(38,66);g.lineTo(35,76);g.lineTo(9,68);g.lineTo(8,99);g.lineTo(20,108);g.lineTo(18,114);g.lineTo(0,107);g.lineTo(-18,114);g.lineTo(-20,108);g.lineTo(-8,99);g.lineTo(-9,68);g.lineTo(-35,76);g.lineTo(-38,66);g.lineTo(-10,49);g.closePath();g.fill();
+  rounded(-5,20,10,70,5,'#60a5fa');g.fillStyle='#2563eb';g.beginPath();g.arc(0,38,5,0,Math.PI*2);g.fill();
+ }else if(kind==='helicopter'){
+  rounded(-28,39,56,42,19,'#22c55e');g.fillStyle='#bfdbfe';g.beginPath();g.ellipse(5,52,14,12,0,0,Math.PI*2);g.fill();
+  rounded(20,51,24,7,4,'#15803d');g.fillStyle='#15803d';g.beginPath();g.arc(45,54,8,0,Math.PI*2);g.fill();
+  rounded(-3,24,6,16,3,'#166534');rounded(-39,20,78,5,3,'#e2e8f0');
+  rounded(-22,82,5,13,2,'#475569');rounded(17,82,5,13,2,'#475569');rounded(-31,94,62,4,2,'#475569');
+ }else if(kind==='motorcycle'){
+  wheel(-25,83,12);wheel(25,83,12);rounded(-24,52,49,15,8,'#f97316');
+  rounded(-10,42,24,11,5,'#fb923c');rounded(-8,31,17,13,6,'#1e293b');
+  g.strokeStyle='#cbd5e1';g.lineWidth=5;g.beginPath();g.moveTo(-25,83);g.lineTo(-7,55);g.lineTo(25,83);g.lineTo(13,42);g.stroke();
+  rounded(13,32,19,5,3,'#64748b');
+ }else if(kind==='ufo'){
+  g.fillStyle='#a78bfa';g.beginPath();g.ellipse(0,69,39,19,0,0,Math.PI*2);g.fill();
+  g.fillStyle='#ddd6fe';g.beginPath();g.ellipse(0,57,24,23,0,Math.PI,Math.PI*2);g.fill();
+  g.fillStyle='#67e8f9';g.beginPath();g.ellipse(0,59,17,13,0,Math.PI,Math.PI*2);g.fill();
+  for(let x=-24;x<=24;x+=16){g.fillStyle='#fde68a';g.beginPath();g.arc(x,72,3,0,Math.PI*2);g.fill();}
+  g.fillStyle='#c4b5fd';g.beginPath();g.moveTo(-18,86);g.lineTo(-10,105);g.lineTo(10,105);g.lineTo(18,86);g.closePath();g.fill();
+ }else if(kind==='tractor'){
+  wheel(-19,83,15);wheel(25,88,9);rounded(-31,46,48,29,8,'#eab308');rounded(-2,30,26,42,6,'#ca8a04');
+  rounded(3,34,19,20,4,'#bfdbfe');rounded(-35,55,8,8,3,'#fde68a');rounded(18,65,15,6,3,'#713f12');
+ }else if(kind==='train'){
+  rounded(-30,29,60,65,13,'#0e7490');rounded(-26,34,52,55,10,'#38bdf8');
+  rounded(-17,43,34,20,5,'#bae6fd');rounded(-25,70,50,7,3,'#fbbf24');
+  wheel(-18,97,8);wheel(18,97,8);rounded(-12,13,24,18,5,'#64748b');rounded(-7,5,14,10,3,'#334155');
+ }
+ g.restore();
+}
 function drawRobot(g,cx,top,scale,skin,phase,ducked,outfitOverride){
  if((skin.look||skin.id)==='dinosaur'){drawDinosaur(g,cx,top,scale,phase,ducked);return;}
   if((skin.look||skin.id)==='rocket'){drawRocket(g,cx,top,scale,phase,ducked);return;}
  if(skin.id==='legendaryDragon'){drawDragon(g,cx,top,scale,phase,ducked);return;}
+ if(['car','plane','helicopter','motorcycle','ufo','tractor','train'].includes(skin.id)){drawVehicleCostume(g,cx,top,scale,phase,skin.id);return;}
  const lookId=skin.look||skin.id;
  const line=(x1,y1,x2,y2,w,color)=>{g.strokeStyle=color;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();};
  const stride=Math.sin(phase),liftA=Math.max(0,Math.cos(phase))*6,liftB=Math.max(0,-Math.cos(phase))*6;
