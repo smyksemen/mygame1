@@ -1358,15 +1358,15 @@ function draw(){
  // персонаж полностью находится внутри оболочки и остаётся хорошо виден.
  if(shieldCharges>0){
    const pulse=1+Math.sin(frame*.12)*.018;
-   ctx.save();ctx.translate(px,py+50);ctx.scale(pulse,1);
+   ctx.save();ctx.translate(px,py+55);
    for(let layer=0;layer<shieldCharges;layer++){
-    // Большая оболочка с запасом вокруг всей фигуры персонажа.
-    const rx=88+layer*12,ry=125+layer*12;
+    // Настоящий круговой щит: персонаж целиком помещается внутри.
+    const radius=82+layer*12;
     ctx.globalAlpha=1;ctx.shadowColor=layer===0?'#42eaff':'#c084fc';ctx.shadowBlur=layer===0?20:25;
     ctx.strokeStyle=layer===0?'#8ff5ff':'#e0b5ff';ctx.lineWidth=3.5;
-    ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);ctx.stroke();
     ctx.shadowBlur=0;ctx.globalAlpha=.75;ctx.strokeStyle='#fff';ctx.lineWidth=1.2;
-    ctx.beginPath();ctx.ellipse(0,0,rx-4,ry-5,0,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.arc(0,0,radius-4,0,Math.PI*2);ctx.stroke();
    }
    ctx.restore();
   }
