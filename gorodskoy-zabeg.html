@@ -1260,11 +1260,20 @@ function draw(){
     const rim=ctx.createRadialGradient(-5,-6,2,0,0,15);rim.addColorStop(0,'#d3dbe1');rim.addColorStop(.45,'#7c8994');rim.addColorStop(1,'#303c48');ctx.fillStyle=rim;ctx.beginPath();ctx.ellipse(0,0,15,13,0,0,Math.PI*2);ctx.fill();
     ctx.fillStyle='#202a34';ctx.beginPath();ctx.ellipse(0,0,6,5,0,0,Math.PI*2);ctx.fill();ctx.restore();
    }else{
-    // Rough broken stone with fractured edges.
-    const stone=ctx.createLinearGradient(-25,-27,24,26);stone.addColorStop(0,'#d1d5d8');stone.addColorStop(.25,'#89939b');stone.addColorStop(.7,'#59636d');stone.addColorStop(1,'#303b46');
-    ctx.fillStyle=stone;ctx.beginPath();ctx.moveTo(-29,12);ctx.lineTo(-23,-12);ctx.lineTo(-9,-27);ctx.lineTo(7,-23);ctx.lineTo(27,-7);ctx.lineTo(30,12);ctx.lineTo(13,25);ctx.lineTo(-13,27);ctx.closePath();ctx.fill();
-    ctx.shadowBlur=0;ctx.strokeStyle='#e1e5e8';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-23,-12);ctx.lineTo(-9,-27);ctx.lineTo(7,-23);ctx.stroke();
-    ctx.strokeStyle='#424c56';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-9,-3);ctx.lineTo(2,6);ctx.lineTo(-3,17);ctx.moveTo(10,-16);ctx.lineTo(17,-5);ctx.stroke();
+    // Реалистичный дорожный знак STOP на металлической стойке.
+    ctx.save();
+    ctx.shadowBlur=0;ctx.fillStyle='#424b55';ctx.fillRect(-2,1,4,43);
+    ctx.fillStyle='#252d36';ctx.fillRect(-7,39,14,5);
+    ctx.fillStyle='#737f89';ctx.fillRect(-1,3,1,37);
+    const oct=(r)=>{ctx.beginPath();for(let i=0;i<8;i++){const a=-Math.PI/8+i*Math.PI/4,x=Math.cos(a)*r,y=Math.sin(a)*r;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.closePath();};
+    ctx.shadowColor='#00000099';ctx.shadowBlur=7;ctx.shadowOffsetY=3;
+    const signGrad=ctx.createLinearGradient(-24,-28,24,28);signGrad.addColorStop(0,'#ff665b');signGrad.addColorStop(.45,'#d92327');signGrad.addColorStop(1,'#8d111b');
+    ctx.fillStyle='#f2eee5';oct(31);ctx.fill();
+    ctx.fillStyle=signGrad;oct(26);ctx.fill();
+    ctx.shadowBlur=0;ctx.strokeStyle='#ffffff';ctx.lineWidth=1.5;oct(22.5);ctx.stroke();
+    ctx.fillStyle='#fff';ctx.font='900 10px Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('STOP',0,1);
+    ctx.fillStyle='#d7dce0';ctx.beginPath();ctx.arc(0,-22,1.4,0,Math.PI*2);ctx.arc(22,0,1.4,0,Math.PI*2);ctx.arc(0,22,1.4,0,Math.PI*2);ctx.arc(-22,0,1.4,0,Math.PI*2);ctx.fill();
+    ctx.restore();
    }
    // Fine surface wear, dirt and contact details to break the clean cartoon look.
    ctx.shadowBlur=0;ctx.shadowOffsetY=0;
@@ -1293,24 +1302,26 @@ function draw(){
    }else{
     ctx.fillStyle='#e5e7eb55';for(let i=0;i<9;i++){const x=-19+(i*13)%38,y=-17+(i*19)%35;ctx.beginPath();ctx.arc(x,y,1+(i%2),0,Math.PI*2);ctx.fill();}
    }
-   // Emoji-style obstacles: bright round faces with expressive reactions.
-   const emojiColors=['#ffcf45','#ff8f70','#a7e66b','#65d9ef','#b99aff','#ff9acb'];
-   const face=emojiColors[(k-1+emojiColors.length)%emojiColors.length];
-   ctx.save();ctx.shadowColor='#17233b88';ctx.shadowBlur=9;ctx.shadowOffsetY=5;
-   const faceGrad=ctx.createRadialGradient(-9,-12,3,0,0,31);
-   faceGrad.addColorStop(0,'#fff8c9');faceGrad.addColorStop(.35,face);faceGrad.addColorStop(1,'#e68a36');
-   ctx.fillStyle=faceGrad;ctx.beginPath();ctx.arc(0,-2,29,0,Math.PI*2);ctx.fill();
-   ctx.shadowBlur=0;ctx.strokeStyle='#ffffff';ctx.lineWidth=3;ctx.stroke();
-   ctx.fillStyle='#26334b';
-   if(k===4){ctx.beginPath();ctx.arc(-10,-8,3.3,0,Math.PI*2);ctx.arc(10,-8,3.3,0,Math.PI*2);ctx.fill();}
-   else{ctx.beginPath();ctx.ellipse(-10,-8,3,4,0,0,Math.PI*2);ctx.ellipse(10,-8,3,4,0,0,Math.PI*2);ctx.fill();}
-   ctx.strokeStyle='#26334b';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();
-   if(k===5){ctx.moveTo(-10,11);ctx.lineTo(10,11);}
-   else if(k===6){ctx.arc(0,5,10,Math.PI*1.12,Math.PI*1.88);}
-   else{ctx.arc(0,1,11,.18,Math.PI-.18);}
-   ctx.stroke();
-   ctx.fillStyle='#ffffff99';ctx.beginPath();ctx.ellipse(-15,-17,6,3,-.6,0,Math.PI*2);ctx.fill();
-   ctx.restore();
+   // Смайлики остаются на обычных препятствиях; колесо и знак выглядят как настоящие.
+   if(k!==5&&k!==6){
+    const emojiColors=['#ffcf45','#ff8f70','#a7e66b','#65d9ef','#b99aff','#ff9acb'];
+    const face=emojiColors[(k-1+emojiColors.length)%emojiColors.length];
+    ctx.save();ctx.shadowColor='#17233b88';ctx.shadowBlur=9;ctx.shadowOffsetY=5;
+    const faceGrad=ctx.createRadialGradient(-9,-12,3,0,0,31);
+    faceGrad.addColorStop(0,'#fff8c9');faceGrad.addColorStop(.35,face);faceGrad.addColorStop(1,'#e68a36');
+    ctx.fillStyle=faceGrad;ctx.beginPath();ctx.arc(0,-2,29,0,Math.PI*2);ctx.fill();
+    ctx.shadowBlur=0;ctx.strokeStyle='#ffffff';ctx.lineWidth=3;ctx.stroke();
+    ctx.fillStyle='#26334b';
+    if(k===4){ctx.beginPath();ctx.arc(-10,-8,3.3,0,Math.PI*2);ctx.arc(10,-8,3.3,0,Math.PI*2);ctx.fill();}
+    else{ctx.beginPath();ctx.ellipse(-10,-8,3,4,0,0,Math.PI*2);ctx.ellipse(10,-8,3,4,0,0,Math.PI*2);ctx.fill();}
+    ctx.strokeStyle='#26334b';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();
+    if(k===5){ctx.moveTo(-10,11);ctx.lineTo(10,11);}
+    else if(k===6){ctx.arc(0,5,10,Math.PI*1.12,Math.PI*1.88);}
+    else{ctx.arc(0,1,11,.18,Math.PI-.18);}
+    ctx.stroke();
+    ctx.fillStyle='#ffffff99';ctx.beginPath();ctx.ellipse(-15,-17,6,3,-.6,0,Math.PI*2);ctx.fill();
+    ctx.restore();
+   }
    ctx.restore();
   }
  }
