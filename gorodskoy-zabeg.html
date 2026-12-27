@@ -1057,7 +1057,7 @@ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI
   g.restore();
  }
  if(fullIceLook){g.save();g.globalAlpha=.96;g.shadowColor='#67e8f9';g.shadowBlur=10;g.fillStyle='#cffafe';for(const side of [-1,1]){g.beginPath();g.moveTo(cx+side*17,headY+4);g.lineTo(cx+side*27,headY-10);g.lineTo(cx+side*23,headY+9);g.lineTo(cx+side*31,headY+17);g.lineTo(cx+side*18,headY+15);g.closePath();g.fill();g.beginPath();g.moveTo(cx+side*17,bodyY+8);g.lineTo(cx+side*27,bodyY-2);g.lineTo(cx+side*23,bodyY+15);g.lineTo(cx+side*29,bodyY+25);g.lineTo(cx+side*17,bodyY+22);g.closePath();g.fill();}g.beginPath();g.moveTo(cx-9,headY+1);g.lineTo(cx-5,headY-13);g.lineTo(cx,headY-5);g.lineTo(cx+6,headY-16);g.lineTo(cx+10,headY+1);g.closePath();g.fill();g.restore();}
- line(cx-9,headY+3,cx-4,headY+3,1,'rgba(255,255,255,.8)');line(cx+4,headY+3,cx+9,headY+3,1,'rgba(255,255,255,.8)');
+ // Старые светлые полоски глаз удалены — оставлены только два голубых круга.
  if(lookId==='ninja'){
    g.save();g.shadowColor='#c4b5fd';g.shadowBlur=8;g.fillStyle='#a78bfa';g.fillRect(cx-19,bodyY+33,38,5);g.fillStyle='#f5d0fe';g.fillRect(cx-3,bodyY+31,7,9);
    g.translate(cx+17,bodyY+8);g.rotate(Math.sin(phase*1.8)*.16);g.fillStyle='#7c3aed';g.strokeStyle='#ddd6fe';g.lineWidth=1.2;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(22,-8,29+Math.sin(phase)*5,2);g.lineTo(17,7);g.lineTo(31,14+Math.sin(phase)*4);g.quadraticCurveTo(10,17,0,8);g.closePath();g.fill();g.stroke();g.restore();
