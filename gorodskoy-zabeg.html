@@ -774,13 +774,12 @@ function drawRocket(g,cx,top,scale,phase,ducked){
  // Радужные полоски на корпусе.
  g.fillStyle='#38bdf8';g.fillRect(cx-13,top+59+bob,26,5);
  g.fillStyle='#fbbf24';g.fillRect(cx-12,top+67+bob,24,4);
- // Три круглых голубых иллюминатора с металлическими ободками.
- for(const wx of [-9,0,9]){
-  g.fillStyle='#64748b';g.beginPath();g.arc(cx+wx,top+43+bob,4.4,0,Math.PI*2);g.fill();
-  g.fillStyle='#12345f';g.beginPath();g.arc(cx+wx,top+43+bob,3.2,0,Math.PI*2);g.fill();
-  g.fillStyle='#7dd3fc';g.beginPath();g.arc(cx+wx-.6,top+42.2+bob,2.1,0,Math.PI*2);g.fill();
-  g.fillStyle='#ffffff';g.beginPath();g.arc(cx+wx-1.2,top+41.3+bob,.8,0,Math.PI*2);g.fill();
- }
+ // Одно большое круглое голубое окно с металлическим ободком.
+ g.fillStyle='#64748b';g.beginPath();g.arc(cx,top+42+bob,10.5,0,Math.PI*2);g.fill();
+ g.fillStyle='#12345f';g.beginPath();g.arc(cx,top+42+bob,8.6,0,Math.PI*2);g.fill();
+ g.fillStyle='#38bdf8';g.beginPath();g.arc(cx,top+42+bob,7.2,0,Math.PI*2);g.fill();
+ g.fillStyle='#7dd3fc';g.beginPath();g.arc(cx-1.5,top+40.5+bob,4.8,0,Math.PI*2);g.fill();
+ g.fillStyle='#ffffff';g.beginPath();g.arc(cx-2.8,top+39+bob,2.1,0,Math.PI*2);g.fill();
  g.restore();
 }
 function drawVehicleCostume(g,cx,top,scale,phase,kind){
