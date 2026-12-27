@@ -1358,7 +1358,7 @@ function draw(){
  // персонаж полностью находится внутри оболочки и остаётся хорошо виден.
  if(shieldCharges>0){
    const pulse=1+Math.sin(frame*.12)*.018;
-   ctx.save();ctx.translate(px,py-5);ctx.scale(pulse,1);
+   ctx.save();ctx.translate(px,py-30);ctx.scale(pulse,1);
    for(let layer=0;layer<shieldCharges;layer++){
     // Большая оболочка с запасом вокруг всей фигуры персонажа.
     const rx=76+layer*12,ry=108+layer*12;
