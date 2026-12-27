@@ -350,6 +350,27 @@ body.bright-mode .stage{border-color:#4deaff!important;box-shadow:0 0 12px #00d9
 body.bright-mode .shop-panel{background:linear-gradient(145deg,#101a37,#1b1740)!important;border-color:#a66cff!important;color:#eff7ff!important}
 body.bright-mode .store-card,body.bright-mode .skin-card,body.bright-mode .item-picker,body.bright-mode .wardrobe-preview{background:linear-gradient(145deg,#132b4c,#171a39)!important;border-color:#45cfff!important;color:#f3f7ff!important}
 @media(prefers-reduced-motion:reduce){button,.store-card,.skin-card,.costume-card{transition:none!important}}
+
+/* Нижняя панель управления: всегда видна на экране телефона и планшета */
+#driveControls{
+ position:fixed!important;
+ left:50%!important;
+ bottom:calc(10px + env(safe-area-inset-bottom, 0px))!important;
+ transform:translateX(-50%)!important;
+ width:min(640px, calc(100% - 20px))!important;
+ margin:0!important;
+ padding:9px!important;
+ gap:9px!important;
+ z-index:2147482000!important;
+ background:linear-gradient(145deg,#101e3beF,#253b62f2)!important;
+ border:2px solid #b9d7ff!important;
+ border-radius:18px!important;
+ box-shadow:0 5px 22px #0008!important;
+}
+#driveControls button{min-height:62px!important;border:2px solid #ffffff!important;box-shadow:0 4px 0 #101d31!important}
+body{padding-bottom:105px!important}
+@media(max-width:430px){#driveControls{width:calc(100% - 14px)!important;bottom:calc(7px + env(safe-area-inset-bottom, 0px))!important;padding:7px!important;gap:6px!important}#driveControls button{min-height:58px!important;font-size:15px!important;padding:7px 3px!important}}
+
 </style></head>
 <body>
 <main class="game">
