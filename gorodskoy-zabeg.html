@@ -771,10 +771,16 @@ function drawRocket(g,cx,top,scale,phase,ducked){
  // Большие плавники и цветные накладки.
  g.fillStyle='#f43f5e';g.beginPath();g.moveTo(cx-14,top+61+bob);g.quadraticCurveTo(cx-22,top+67+bob,cx-31,top+87+bob);g.quadraticCurveTo(cx-18,top+84+bob,cx-10,top+81+bob);g.closePath();g.fill();
  g.beginPath();g.moveTo(cx+14,top+61+bob);g.quadraticCurveTo(cx+22,top+67+bob,cx+31,top+87+bob);g.quadraticCurveTo(cx+18,top+84+bob,cx+10,top+81+bob);g.closePath();g.fill();
- // Без иллюминатора: на корпусе ракеты нет лица и круглых деталей.
- // Радужные полоски остаются на корпусе ракеты.
+ // Радужные полоски на корпусе.
  g.fillStyle='#38bdf8';g.fillRect(cx-13,top+59+bob,26,5);
  g.fillStyle='#fbbf24';g.fillRect(cx-12,top+67+bob,24,4);
+ // Три круглых голубых иллюминатора с металлическими ободками.
+ for(const wx of [-9,0,9]){
+  g.fillStyle='#64748b';g.beginPath();g.arc(cx+wx,top+43+bob,4.4,0,Math.PI*2);g.fill();
+  g.fillStyle='#12345f';g.beginPath();g.arc(cx+wx,top+43+bob,3.2,0,Math.PI*2);g.fill();
+  g.fillStyle='#7dd3fc';g.beginPath();g.arc(cx+wx-.6,top+42.2+bob,2.1,0,Math.PI*2);g.fill();
+  g.fillStyle='#ffffff';g.beginPath();g.arc(cx+wx-1.2,top+41.3+bob,.8,0,Math.PI*2);g.fill();
+ }
  g.restore();
 }
 function drawVehicleCostume(g,cx,top,scale,phase,kind){
