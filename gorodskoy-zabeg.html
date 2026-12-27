@@ -1302,6 +1302,30 @@ function draw(){
    }else{
     ctx.fillStyle='#e5e7eb55';for(let i=0;i<9;i++){const x=-19+(i*13)%38,y=-17+(i*19)%35;ctx.beginPath();ctx.arc(x,y,1+(i%2),0,Math.PI*2);ctx.fill();}
    }
+   // Дополнительные детали: блики, крепления и аккуратные контуры.
+   ctx.save();ctx.shadowBlur=0;ctx.lineWidth=1.5;
+   if(k===1){
+    ctx.strokeStyle='#ffd3a1';ctx.beginPath();ctx.moveTo(-7,-27);ctx.lineTo(-17,8);ctx.stroke();
+    ctx.fillStyle='#fff4dc';ctx.beginPath();ctx.ellipse(-8,-17,2.4,7,-.35,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#d9e0e5';for(const x of [-23,23]){ctx.beginPath();ctx.arc(x,20,1.8,0,Math.PI*2);ctx.fill();}
+   }else if(k===2){
+    ctx.fillStyle='#fff4c2';for(const x of [-20,0,20]){ctx.beginPath();ctx.roundRect(x-3,-17,6,8,2);ctx.fill();}
+    ctx.strokeStyle='#ffffffaa';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-24,-22);ctx.lineTo(24,-22);ctx.stroke();
+   }else if(k===3){
+    ctx.fillStyle='#d9e2e8';for(const x of [-22,22])for(const y of [-19,19]){ctx.fillRect(x-3,y-3,6,6);ctx.fillStyle='#687887';ctx.fillRect(x-1,y-1,2,2);ctx.fillStyle='#d9e2e8';}
+    ctx.strokeStyle='#f1d3a4';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-24,-20);ctx.lineTo(24,20);ctx.moveTo(24,-20);ctx.lineTo(-24,20);ctx.stroke();
+   }else if(k===4){
+    ctx.strokeStyle='#e5edf2';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(0,-24,17,3.5,0,0,Math.PI*2);ctx.stroke();
+    ctx.fillStyle='#dbe4eb';ctx.beginPath();ctx.arc(-18,0,1.5,0,Math.PI*2);ctx.arc(18,0,1.5,0,Math.PI*2);ctx.fill();
+   }else if(k===5){
+    ctx.strokeStyle='#8996a2';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(0,0,25,21,0,0,Math.PI*2);ctx.stroke();
+    ctx.strokeStyle='#dbe3e9';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(0,0,11,9,0,0,Math.PI*2);ctx.stroke();
+    ctx.fillStyle='#d5dde4';for(let a=0;a<5;a++){const t=a*Math.PI*2/5;ctx.beginPath();ctx.arc(Math.cos(t)*11,Math.sin(t)*9,1.8,0,Math.PI*2);ctx.fill();}
+   }else{
+    ctx.strokeStyle='#ffb2a8';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-17,-24);ctx.lineTo(17,-24);ctx.stroke();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-17,-17,1.4,0,Math.PI*2);ctx.arc(17,-17,1.4,0,Math.PI*2);ctx.fill();
+   }
+   ctx.restore();
    // Убрали смайлики с препятствий.
    ctx.restore();
   }
