@@ -1360,7 +1360,7 @@ function draw(){
   ctx.globalAlpha=1;
  }
  // Рисуем персонажа, затем замкнутую оболочку щита вокруг него.
- drawMotorcycle(ctx,px,py-5,0.98,skin,frame/5);
+ if(skin.id==='motorcycle')drawMotorcycle(ctx,px,py-5,0.98,skin,frame/5);else drawRobot(ctx,px,py-5,0.98,skin,frame/5,false);
  if(shieldCharges>0){
   const pulse=1+Math.sin(frame*.12)*.018;
   ctx.save();ctx.translate(px,py+18);ctx.scale(pulse,1);
