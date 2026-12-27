@@ -1357,20 +1357,20 @@ function draw(){
  // Рисуем персонажа, затем замкнутую оболочку щита вокруг него.
  drawRobot(ctx,px,py-5,0.98,skin,frame/5,false);
  if(shieldCharges>0){
-  const pulse=1+Math.sin(frame*.12)*.018;
-  ctx.save();ctx.translate(px,py+18);ctx.scale(pulse,1);
-  for(let layer=0;layer<shieldCharges;layer++){
-   const rx=45+layer*13,ry=70+layer*13;
-   ctx.globalAlpha=.035;ctx.fillStyle=layer===0?'#38d9ff':'#b56cff';ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);ctx.fill();
-   ctx.globalAlpha=1;ctx.shadowColor=layer===0?'#42eaff':'#c084fc';ctx.shadowBlur=layer===0?22:28;
-   ctx.strokeStyle=layer===0?'#8ff5ff':'#e0b5ff';ctx.lineWidth=4;
-   ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);ctx.stroke();
-   ctx.shadowBlur=0;ctx.globalAlpha=.9;ctx.strokeStyle='#fff';ctx.lineWidth=1.3;
-   ctx.beginPath();ctx.ellipse(0,0,rx-4,ry-5,0,-1.05,1.35);ctx.stroke();
+   const pulse=1+Math.sin(frame*.12)*.018;
+   ctx.save();ctx.translate(px,py+18);ctx.scale(pulse,1);
+   // Три уровня внешнего щита: только передняя дуга, без заливки и маленьких кружков.
+   for(let layer=0;layer<shieldCharges;layer++){
+    const rx=53+layer*12,ry=76+layer*12;
+    ctx.globalAlpha=1;ctx.shadowColor=layer===0?'#42eaff':'#c084fc';ctx.shadowBlur=layer===0?20:25;
+    ctx.strokeStyle=layer===0?'#8ff5ff':'#e0b5ff';ctx.lineWidth=3.5;
+    ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,-Math.PI*.82,Math.PI*.82);ctx.stroke();
+    ctx.shadowBlur=0;ctx.globalAlpha=.75;ctx.strokeStyle='#fff';ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.ellipse(0,0,rx-4,ry-5,0,-Math.PI*.68,Math.PI*.68);ctx.stroke();
+   }
+   ctx.restore();
   }
-  ctx.restore();
- }
- ctx.restore();ctx.globalAlpha=1;
+  ctx.restore();ctx.globalAlpha=1;
  if(cityBannerTimer>0){ctx.save();ctx.fillStyle='rgba(8,18,35,.82)';ctx.fillRect(105,82,390,82);ctx.textAlign='center';ctx.fillStyle='#ffffff';ctx.font='bold 22px system-ui';ctx.fillText('НОВЫЙ МИР!',300,112);ctx.font='bold 27px system-ui';ctx.fillStyle='#fde68a';ctx.fillText(cityBannerName,300,146);ctx.restore();}
 }
 function drawMotorcycle(ctx,cx,cy,scale,skin,t){
