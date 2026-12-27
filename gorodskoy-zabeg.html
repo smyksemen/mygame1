@@ -1147,6 +1147,16 @@ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI
   g.restore();
  }
  g.restore();
+
+ // Глаза рисуются последними внутри drawRobot — костюм их не перекрывает.
+ g.save();
+ for(const side of [-1,1]){
+  const ex=cx+side*7,ey=headY+14;
+  g.shadowColor='#19cfff';g.shadowBlur=24;
+  g.fillStyle='#32d5ff';g.beginPath();g.arc(ex,ey,5.8,0,Math.PI*2);g.fill();
+  g.shadowBlur=0;g.fillStyle='#baf4ff';g.beginPath();g.arc(ex-1.4,ey-1.6,1.5,0,Math.PI*2);g.fill();
+ }
+ g.restore();
 }
 function draw(){
  const jungle=currentWorld==='jungle',ocean=currentWorld==='ocean',paris=currentWorld==='paris',tokyo=currentWorld==='tokyo',newyork=currentWorld==='newyork',dubai=currentWorld==='dubai',rome=currentWorld==='rome',cityPortal=paris||tokyo||newyork||dubai||rome;const palette=jungle?{sky:'#b8e5a0',side:'#39734b',building:'#55945b',road:'#526b45',edge:'#d7f7a5',dash:'#d7f7a5'}:ocean?{sky:'#79d9ed',side:'#087eaa',building:'#1598bd',road:'#12658b',edge:'#b7f4ff',dash:'#b7f4ff'}:paris?{sky:'#b9d9f5',side:'#586b92',building:'#8ca4c8',road:'#424b68',edge:'#fce7a5',dash:'#fef3c7'}:tokyo?{sky:'#241c4b',side:'#30245d',building:'#5b347b',road:'#272d50',edge:'#fb72b5',dash:'#f0abfc'}:newyork?{sky:'#25364d',side:'#354b64',building:'#617b91',road:'#303c4c',edge:'#facc15',dash:'#fef08a'}:dubai?{sky:'#f6c98a',side:'#a96f45',building:'#d59a62',road:'#5a4a45',edge:'#ffe7a3',dash:'#fff0c2'}:rome?{sky:'#e7c7a0',side:'#96705a',building:'#c49a78',road:'#665247',edge:'#f7dfb5',dash:'#fce7c2'}:{sky:'#8fd3ff',side:'#69b96e',building:'#f0c27b',road:'#454b56',edge:'#ffffff',dash:'#ffe16b'};if(countryTourIndex>=0){const hue=(countryTourIndex*137.508)%360;palette.sky=`hsl(${hue} 68% 78%)`;palette.side=`hsl(${hue} 38% 38%)`;palette.building=`hsl(${(hue+42)%360} 55% 57%)`;palette.road=`hsl(${hue} 25% 27%)`;palette.edge=`hsl(${(hue+170)%360} 85% 82%)`;palette.dash=palette.edge;}ctx.clearRect(0,0,600,700);ctx.fillStyle=palette.sky;ctx.fillRect(0,0,600,700);
@@ -1386,16 +1396,6 @@ function draw(){
  }
  ctx.restore();ctx.globalAlpha=1;
  if(cityBannerTimer>0){ctx.save();ctx.fillStyle='rgba(8,18,35,.82)';ctx.fillRect(105,82,390,82);ctx.textAlign='center';ctx.fillStyle='#ffffff';ctx.font='bold 22px system-ui';ctx.fillText('НОВЫЙ МИР!',300,112);ctx.font='bold 27px system-ui';ctx.fillStyle='#fde68a';ctx.fillText(cityBannerName,300,146);ctx.restore();}
- // Финальный слой глаз: поверх любого надетого костюма и головного убора.
- g.save();
- for(const side of [-1,1]){
-  const ex=cx+side*7,ey=headY+14;
-  g.shadowColor='#19cfff';g.shadowBlur=24;
-  g.fillStyle='#32d5ff';g.beginPath();g.arc(ex,ey,5.8,0,Math.PI*2);g.fill();
-  g.shadowBlur=0;g.fillStyle='#baf4ff';g.beginPath();g.arc(ex-1.4,ey-1.6,1.5,0,Math.PI*2);g.fill();
- }
- g.restore();
-
 }
 function drawMotorcycle(ctx,cx,cy,scale,skin,t){
  ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);
