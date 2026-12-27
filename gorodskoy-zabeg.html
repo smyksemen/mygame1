@@ -1350,7 +1350,7 @@ function draw(){
   ctx.globalAlpha=1;
  }
  // Рисуем персонажа, затем замкнутую оболочку щита вокруг него.
- drawRobot(ctx,px,py-34,0.98,skin,frame/5,duck>0);
+ drawMotorcycle(ctx,px,py-5,0.98,skin,frame/5);
  if(shieldCharges>0){
   const pulse=1+Math.sin(frame*.12)*.018;
   ctx.save();ctx.translate(px,py+18);ctx.scale(pulse,1);
@@ -1369,6 +1369,22 @@ function draw(){
  }
  ctx.restore();ctx.globalAlpha=1;
  if(cityBannerTimer>0){ctx.save();ctx.fillStyle='rgba(8,18,35,.82)';ctx.fillRect(105,82,390,82);ctx.textAlign='center';ctx.fillStyle='#ffffff';ctx.font='bold 22px system-ui';ctx.fillText('НОВЫЙ МИР!',300,112);ctx.font='bold 27px system-ui';ctx.fillStyle='#fde68a';ctx.fillText(cityBannerName,300,146);ctx.restore();}
+}
+function drawMotorcycle(ctx,cx,cy,scale,skin,t){
+ ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);
+ const bob=Math.sin(t*.7)*2;
+ ctx.save();ctx.translate(0,28+bob);ctx.fillStyle='#111827';ctx.strokeStyle='#94a3b8';ctx.lineWidth=4;
+ ctx.beginPath();ctx.ellipse(0,0,22,29,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#64748b';ctx.beginPath();ctx.ellipse(0,0,8,17,0,0,Math.PI*2);ctx.fill();ctx.restore();
+ ctx.strokeStyle='#cbd5e1';ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-23,5);ctx.lineTo(-12,-39);ctx.moveTo(23,5);ctx.lineTo(12,-39);ctx.stroke();
+ ctx.strokeStyle='#1f2937';ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(-38,-39);ctx.lineTo(38,-39);ctx.stroke();
+ const paint=skin.id==='gold'?'#fbbf24':skin.id==='ice'?'#38bdf8':skin.id==='fire'?'#f97316':skin.id==='rainbow'?'#a78bfa':'#dc2626';
+ ctx.fillStyle=paint;ctx.strokeStyle='#f8fafc';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(0,-72);ctx.quadraticCurveTo(30,-58,25,-25);ctx.lineTo(15,5);ctx.quadraticCurveTo(0,15,-15,5);ctx.lineTo(-25,-25);ctx.quadraticCurveTo(-30,-58,0,-72);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#fef3c7';ctx.shadowColor='#fde68a';ctx.shadowBlur=13;ctx.beginPath();ctx.ellipse(0,-49,11,9,0,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+ ctx.fillStyle='#111827';ctx.beginPath();ctx.ellipse(0,-91,20,23,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#f8fafc';ctx.beginPath();ctx.ellipse(0,-94,13,10,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#334155';ctx.beginPath();ctx.moveTo(-26,-65);ctx.quadraticCurveTo(0,-83,26,-65);ctx.lineTo(19,-42);ctx.lineTo(-19,-42);ctx.closePath();ctx.fill();
+ ctx.restore();
 }
 function normalizeScore(){const value=Number(score);score=Number.isFinite(value)&&value>=0?value:0;const record=Number(best);best=Number.isFinite(record)&&record>=0?Math.floor(record):0;}
  function update(){normalizeScore();if(Math.floor(score)>best){best=Math.floor(score);try{localStorage.setItem('city-run-best',String(best));}catch(e){}} $('speedRange').value=autoSpeedMode?speedMultiplier:selectedSpeed;$('speedRange').disabled=autoSpeedMode;$('autoSpeedButton').textContent=autoSpeedMode?'АВТО: ВКЛ':'АВТО: ВЫКЛ';$('autoSpeedButton').style.background=autoSpeedMode?'#dc7c19':'#16a34a';$('speedHint').textContent=autoSpeedMode?'Авто: +0,5× каждые 15 секунд · столкновение −1×':'Ручной режим: выбери скорость от 1 до 5';$('speedValue').textContent=Number(speedMultiplier.toFixed(1))+'×';$('score').textContent=Math.floor(score);$('coins').textContent=coins;$('best').textContent=best;$('wallet').textContent=coins;$('boxCountTop').textContent='🛡️ '+shieldCharges;$('hearts').textContent='❤️'.repeat(hearts)+'🖤'.repeat(maxHearts-hearts);$('speedValue').textContent=Number(speedMultiplier.toFixed(1))+'×';$('useMagnet').textContent='🧲 Магнит ×'+magnetInventory;$('useShield').textContent='🛡️ Щит ×'+shieldInventory;$('useLightning').textContent='⚡ Запас ×'+lightningInventory;$('useExtraLane').textContent='🛣️ Дорожка ×'+extraLaneInventory+ (extraLaneTimer>0?' · '+Math.ceil(extraLaneTimer/60)+'с':'');$('useExtraLane').disabled=!running||paused||extraLaneInventory<1||extraLaneTimer>0;$('useMagnet').disabled=!running||paused||magnetInventory<1;$('useShield').disabled=!running||paused||shieldInventory<1;$('useLightning').disabled=!running||paused||lightningInventory<1;const element=$('throwElement'),elementKind=activeElementSet();element.style.display=elementKind?'block':'none';element.textContent=({fire:'🔥 КИНУТЬ ОГОНЬ',ice:'❄️ КИНУТЬ ЛЁД',sparkle:'✨ КИНУТЬ БЛЁСТКИ',water:'💧 КИНУТЬ ВОДУ',stone:'🪨 КИНУТЬ КАМНИ'})[elementKind];element.disabled=!running||paused||!elementKind||elementCooldown>0;element.textContent+=(elementCooldown>0?' · '+Math.ceil(elementCooldown/60)+'с':''); }
