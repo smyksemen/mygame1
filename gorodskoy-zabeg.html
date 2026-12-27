@@ -118,6 +118,9 @@ button:disabled{opacity:.48;filter:saturate(.55);transform:none;box-shadow:none}
 @media(max-width:390px){.top{align-items:flex-start}.top-right{gap:5px}.top-right #hearts{font-size:18px;padding:8px}.top-right #brightnessToggle{font-size:11px;padding:9px 6px}.top-right #sound{font-size:12px;padding:10px 7px}.stat{padding:10px 3px}.controls button{font-size:14px;padding:12px 4px}.power-actions button{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+/* Звук и яркость доступны только через окно настроек */
+#brightnessToggle,#sound{display:none!important}
+
 /* Cheerful kid-friendly theme */
 body{font-family:"Trebuchet MS",system-ui,sans-serif;color:#284064;background:radial-gradient(circle at 8% 8%,#fff9c9 0 7%,transparent 7.5%),radial-gradient(circle at 92% 18%,#ffd6ec 0 6%,transparent 6.5%),linear-gradient(160deg,#fff2b8 0%,#c9f3ff 48%,#ead7ff 100%)}
 .top{background:linear-gradient(120deg,#fff,#fff2fa);border:3px solid #ffb6d9;border-radius:22px;box-shadow:0 5px 0 #e99ac2}
