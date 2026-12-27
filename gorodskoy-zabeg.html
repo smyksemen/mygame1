@@ -1266,6 +1266,33 @@ function draw(){
     ctx.shadowBlur=0;ctx.strokeStyle='#e1e5e8';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-23,-12);ctx.lineTo(-9,-27);ctx.lineTo(7,-23);ctx.stroke();
     ctx.strokeStyle='#424c56';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-9,-3);ctx.lineTo(2,6);ctx.lineTo(-3,17);ctx.moveTo(10,-16);ctx.lineTo(17,-5);ctx.stroke();
    }
+   // Fine surface wear, dirt and contact details to break the clean cartoon look.
+   ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+   if(k===1){
+    ctx.strokeStyle='#7e2d18';ctx.lineWidth=1;
+    for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(-12+i*5,8);ctx.lineTo(-10+i*5,13);ctx.stroke();}
+    ctx.fillStyle='#ffffff55';ctx.fillRect(-25,17,50,1);
+    ctx.fillStyle='#171d24';ctx.beginPath();ctx.ellipse(0,20,29,3,0,0,Math.PI*2);ctx.fill();
+   }else if(k===2){
+    ctx.fillStyle='#ffffff88';ctx.fillRect(-25,-21,3,25);ctx.fillRect(22,-18,2,17);
+    ctx.fillStyle='#64707b';for(const x of [-25,25]){ctx.beginPath();ctx.arc(x,7,2,0,Math.PI*2);ctx.fill();}
+    ctx.strokeStyle='#ffffff66';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-27,-17);ctx.lineTo(27,-17);ctx.stroke();
+   }else if(k===3){
+    ctx.strokeStyle='#422a1b88';ctx.lineWidth=1;
+    for(let x=-14;x<=14;x+=7){ctx.beginPath();ctx.moveTo(x,-22);ctx.bezierCurveTo(x-3,-10,x+3,3,x,21);ctx.stroke();}
+    ctx.fillStyle='#3e2b1d';for(let i=0;i<7;i++){ctx.beginPath();ctx.arc(-17+i*5,Math.sin(i*2)*15,0.8,0,Math.PI*2);ctx.fill();}
+   }else if(k===4){
+    ctx.strokeStyle='#263442';ctx.lineWidth=1.3;
+    for(const y of [-19,19]){ctx.beginPath();ctx.ellipse(0,y,23,4,0,0,Math.PI*2);ctx.stroke();}
+    ctx.fillStyle='#dce4e8';ctx.beginPath();ctx.arc(-15,-22,1.4,0,Math.PI*2);ctx.arc(15,-22,1.4,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='#ffffff55';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-17,-16);ctx.lineTo(-16,5);ctx.stroke();
+   }else if(k===5){
+    ctx.strokeStyle='#7d8790';ctx.lineWidth=1;
+    for(let a=0;a<16;a++){const t=a*Math.PI/8;ctx.beginPath();ctx.moveTo(Math.cos(t)*17,Math.sin(t)*14);ctx.lineTo(Math.cos(t)*22,Math.sin(t)*19);ctx.stroke();}
+    ctx.fillStyle='#b8c2ca';for(let a=0;a<5;a++){const t=a*Math.PI*2/5;ctx.beginPath();ctx.arc(Math.cos(t)*10,Math.sin(t)*9,1.3,0,Math.PI*2);ctx.fill();}
+   }else{
+    ctx.fillStyle='#e5e7eb55';for(let i=0;i<9;i++){const x=-19+(i*13)%38,y=-17+(i*19)%35;ctx.beginPath();ctx.arc(x,y,1+(i%2),0,Math.PI*2);ctx.fill();}
+   }
    ctx.restore();
   }
  }
