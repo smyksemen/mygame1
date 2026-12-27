@@ -396,7 +396,7 @@ body.bright-mode .store-card,body.bright-mode .skin-card,body.bright-mode .item-
     <div class="shop-tabs"><button id="wardrobeTab" class="active">👕 ОДЕЖДА</button></div>
     <div id="wardrobeSection">
     <div class="wardrobe">
-      <div class="costume-assortment-title">🎭 ВЫБИРАЙ ПОЛНЫЙ КОСТЮМ</div>
+      <div class="costume-assortment-title">🎭 ВЫБИРАЙ ПОЛНЫЙ КОСТЮМ</div>\n      <div id="costumePriceNotice" style="display:grid;gap:6px;margin:10px 0;padding:13px;border:2px solid #f4c542;border-radius:14px;background:linear-gradient(135deg,#fff8d8,#ffedab);color:#493600;font-weight:800"><strong>🪙 НОВЫЕ ЦЕНЫ</strong><span>Ракета — 600 · Машина — 600 · Самолёт — 700 · Вертолёт — 700 · Мотоцикл — 500 · НЛО — 600 · Трактор — 400 · Поезд — 700 монет</span></div>
       <div class="costume-assortment" id="costumeAssortment"></div>
     </div>
     </div>
@@ -493,6 +493,8 @@ function animateWardrobePreview(){
 }
 function renderCostumeAssortment(){
  const host=$('costumeAssortment');
+ const priceNotice=document.getElementById('costumePriceNotice');
+ if(priceNotice)priceNotice.innerHTML='<strong>🪙 НОВЫЕ ЦЕНЫ</strong><span>Ракета — 600 · Машина — 600 · Самолёт — 700 · Вертолёт — 700 · Мотоцикл — 500 · НЛО — 600 · Трактор — 400 · Поезд — 700 монет</span>';
  host.innerHTML=skins.map(s=>{
   const owned=ownedSkins.includes(s.id),active=equippedSkin===s.id;
   const priceText=s.ads?(s.ads+' 📺 '+(s.tier||'')+' · демо-реклама'):(s.price===0?'Бесплатно':'🪙 '+s.price+' монет');
