@@ -811,16 +811,16 @@ function drawVehicleCostume(g,cx,top,scale,phase,kind){
    }
   }
   // Основной кузов с объёмными боковыми гранями.
-  path([[-17,8],[-11,3],[11,3],[17,8],[24,25],[29,48],[28,78],[21,101],[-21,101],[-28,78],[-29,48],[-24,25]],'#3c0714','#170710',3);
+  path([[-17,8],[-11,3],[11,3],[17,8],[24,25],[29,48],[28,78],[21,101],[-21,101],[-28,78],[-29,48],[-24,25]],'#062b24','#031711',3);
   path([[-15,8],[-9,5],[9,5],[15,8],[22,26],[26,49],[25,78],[19,97],[-19,97],[-25,78],[-26,49],[-22,26]],
-   grad(-26,7,25,100,[[0,'#ffe0d6'],[.09,'#ff8a76'],[.23,'#f43f48'],[.42,'#c91432'],[.68,'#8e102b'],[.88,'#4b1026'],[1,'#210b19']]),'#ffb3a8',1.4);
+   grad(-26,7,25,100,[[0,'#eaffcf'],[.09,'#b8ff72'],[.23,'#39d353'],[.42,'#168b48'],[.68,'#08633d'],[.88,'#06452f'],[1,'#03291f']]),'#b9ff91',1.4);
   // Блики по выпуклым крыльям.
-  g.strokeStyle='#ffd4c8';g.globalAlpha=.78;g.lineWidth=1.6;g.beginPath();g.moveTo(-20,20);g.quadraticCurveTo(-27,43,-22,76);g.moveTo(20,20);g.quadraticCurveTo(27,43,22,76);g.stroke();g.globalAlpha=1;
+  g.strokeStyle='#f0ffe1';g.globalAlpha=.78;g.lineWidth=1.6;g.beginPath();g.moveTo(-20,20);g.quadraticCurveTo(-27,43,-22,76);g.moveTo(20,20);g.quadraticCurveTo(27,43,22,76);g.stroke();g.globalAlpha=1;
   // Капот с центральным ребром и отражениями.
-  path([[-13,10],[-8,7],[8,7],[13,10],[18,28],[15,43],[-15,43],[-18,28]],grad(-15,8,16,44,[[0,'#ffb5a6'],[.25,'#ed3347'],[.58,'#b80e2c'],[1,'#6e1028']]),'#8d1730',1);
+  path([[-13,10],[-8,7],[8,7],[13,10],[18,28],[15,43],[-15,43],[-18,28]],grad(-15,8,16,44,[[0,'#d5ff9c'],[.25,'#52df55'],[.58,'#159447'],[1,'#075b37']]),'#0c713f',1);
   g.strokeStyle='#ffd0c6';g.lineWidth=1.3;g.beginPath();g.moveTo(0,10);g.lineTo(0,40);g.stroke();
   // Воздухозаборники.
-  for(const side of [-1,1]){g.fillStyle='#310d20';g.beginPath();g.roundRect(side*12-4,25,8,10,2);g.fill();g.fillStyle='#fca5a5';g.globalAlpha=.55;g.fillRect(side*12-2,27,4,1);g.globalAlpha=1;}
+  for(const side of [-1,1]){g.fillStyle='#05291e';g.beginPath();g.roundRect(side*12-4,25,8,10,2);g.fill();g.fillStyle='#b8ff89';g.globalAlpha=.55;g.fillRect(side*12-2,27,4,1);g.globalAlpha=1;}
   // Тёмная панорамная кабина с многослойным отражением.
   path([[-15,43],[-11,35],[-7,32],[7,32],[11,35],[15,43],[13,65],[9,72],[-9,72],[-13,65]],'#101c2e','#070d18',2);
   path([[-12,44],[-9,37],[-6,35],[6,35],[9,37],[12,44],[10,61],[7,67],[-7,67],[-10,61]],
@@ -832,12 +832,12 @@ function drawVehicleCostume(g,cx,top,scale,phase,kind){
   path([[-11,75],[11,75],[15,87],[10,93],[-10,93],[-15,87]],grad(-12,75,12,93,[[0,'#52657a'],[.5,'#172538'],[1,'#080f1d']]),'#0a1220',1.5);
   rr(-29,5,58,5,2,'#111827');rr(-24,1,48,3,1,'#475569');rr(-21,7,42,2,1,'#aab4c3');
   for(const side of [-1,1]){
-   g.shadowColor='#fff1b5';g.shadowBlur=9;g.fillStyle='#fff5cf';g.beginPath();g.roundRect(side*16-4,16,8,5,2);g.fill();g.shadowBlur=0;
-   g.fillStyle='#ff263f';g.beginPath();g.roundRect(side*17-5,91,10,4,2);g.fill();
+   g.shadowColor='#fff1b5';g.shadowBlur=9;g.fillStyle='#eaffc9';g.beginPath();g.roundRect(side*16-4,16,8,5,2);g.fill();g.shadowBlur=0;
+   g.fillStyle='#8dff3f';g.beginPath();g.roundRect(side*17-5,91,10,4,2);g.fill();
    g.fillStyle='#fff';g.globalAlpha=.65;g.fillRect(side*17-3,92,6,1);g.globalAlpha=1;
    rr(side*22-3,39,6,5,2,'#252f42');
   }
-  // Диффузор и спортивный номер.
+  // Контрастные гоночные полосы, эмблема и карбоновые детали.\n  g.save();g.globalAlpha=.96;g.fillStyle='#101820';g.beginPath();g.moveTo(-3,9);g.lineTo(-1,9);g.lineTo(-3,96);g.lineTo(-7,96);g.closePath();g.fill();g.beginPath();g.moveTo(3,9);g.lineTo(5,9);g.lineTo(8,96);g.lineTo(4,96);g.closePath();g.fill();g.restore();\n  // Диффузор и спортивный номер.
   rr(-17,96,34,4,2,'#171c2b');for(let x=-10;x<=10;x+=5)rr(x-1,97,2,3,1,'#64748b');
   g.fillStyle='#fff';g.font='bold 9px system-ui';g.textAlign='center';g.fillText('07',0,83);
   g.fillStyle='#ffe8a3';g.beginPath();g.arc(0,78,2,0,Math.PI*2);g.fill();
