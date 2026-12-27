@@ -1,0 +1,45 @@
+name: Build iOS simulator app
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'gorodskoy-zabeg.html'
+      - 'manifest.webmanifest'
+      - 'icon.svg'
+      - 'package.json'
+      - 'capacitor.config.ts'
+      - 'scripts/**'
+      - '.github/workflows/ios-build.yml'
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - name: Check out game
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Create iOS project
+        run: npx cap add ios
+      - name: Copy game into iOS project
+        run: npm run ios:sync
+      - name: Build unsigned simulator app
+        run: |
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO build
+      - name: Upload simulator app
+        uses: actions/upload-artifact@v4
+        with:
+          name: super-runner-ios-simulator
+          path: build/DerivedData/Build/Products/Debug-iphonesimulator/App.app
