@@ -1140,9 +1140,7 @@ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI
   for(let k=0;k<4;k++){const a=phase*.7+k*Math.PI/2, sx=Math.cos(a)*43, sy=Math.sin(a)*56;g.beginPath();g.arc(sx,sy,2.4,0,Math.PI*2);g.fill();}
   g.restore();
  }
- g.restore();
-
- // Глаза рисуются последними внутри drawRobot — костюм их не перекрывает.
+ // Единственная пара глаз рисуется в той же системе масштаба, что и голова.
  g.save();
  for(const side of [-1,1]){
   const ex=cx+side*7,ey=headY+14;
@@ -1150,6 +1148,7 @@ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(cx,top+114,29,6,0,0,Math.PI
   g.fillStyle='#32d5ff';g.beginPath();g.arc(ex,ey,5.8,0,Math.PI*2);g.fill();
   g.shadowBlur=0;g.fillStyle='#baf4ff';g.beginPath();g.arc(ex-1.4,ey-1.6,1.5,0,Math.PI*2);g.fill();
  }
+ g.restore();
  g.restore();
 }
 function draw(){
