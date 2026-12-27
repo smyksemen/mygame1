@@ -460,14 +460,14 @@ let ownedPets=[],equippedPet='',dragonCollectTimer=0,petShotCooldown=0,petProjec
 function activeElementSet(){const w=wardrobeEquipped;const sets=[['fire',1,1,1,1],['ice',4,2,2,2],['sparkle',5,6,6,6],['water',6,7,7,7],['stone',7,8,8,8]];const found=sets.find(s=>w.shoes===s[1]&&w.top===s[2]&&w.pants===s[3]&&w.hat===s[4]);return found?found[0]:null;}
 const skins=[
 {id:'default',name:'Классика',price:0,color:'#62d8e8',head:'#b6f0f4',icon:'🤖'},
-{id:'rocket',name:'Ракета',price:180,color:'#e2e8f0',head:'#f8fafc',icon:'🚀'},
-{id:'car',name:'Гоночная машина',price:220,color:'#ef4444',head:'#fecaca',icon:'🏎️'},
-{id:'plane',name:'Самолёт',price:240,color:'#93c5fd',head:'#dbeafe',icon:'✈️'},
-{id:'helicopter',name:'Вертолёт',price:260,color:'#22c55e',head:'#bbf7d0',icon:'🚁'},
-{id:'motorcycle',name:'Мотоцикл',price:220,color:'#f97316',head:'#fed7aa',icon:'🏍️'},
-{id:'ufo',name:'НЛО',price:280,color:'#a78bfa',head:'#ddd6fe',icon:'🛸'},
-{id:'tractor',name:'Трактор',price:200,color:'#eab308',head:'#fef08a',icon:'🚜'},
-{id:'train',name:'Поезд',price:300,color:'#38bdf8',head:'#bae6fd',icon:'🚂'}
+{id:'rocket',name:'Ракета',price:1000,color:'#e2e8f0',head:'#f8fafc',icon:'🚀'},
+{id:'car',name:'Гоночная машина',price:3000,color:'#ef4444',head:'#fecaca',icon:'🏎️'},
+{id:'plane',name:'Самолёт',price:5000,color:'#93c5fd',head:'#dbeafe',icon:'✈️'},
+{id:'helicopter',name:'Вертолёт',price:8000,color:'#22c55e',head:'#bbf7d0',icon:'🚁'},
+{id:'motorcycle',name:'Мотоцикл',price:12000,color:'#f97316',head:'#fed7aa',icon:'🏍️'},
+{id:'ufo',name:'НЛО',price:15000,color:'#a78bfa',head:'#ddd6fe',icon:'🛸'},
+{id:'tractor',name:'Трактор',price:18000,color:'#eab308',head:'#fef08a',icon:'🚜'},
+{id:'train',name:'Поезд',price:25000,color:'#38bdf8',head:'#bae6fd',icon:'🚂'}
 ];
 let ownedSkins=['default'],equippedSkin='default';
 const wardrobe={
@@ -568,8 +568,11 @@ function equipCostume(id){
 }
 function chooseCostume(id){
  const s=skins.find(x=>x.id===id);if(!s)return;
- if(!ownedSkins.includes(id))ownedSkins.push(id);
- equipCostume(id);
+ if(!ownedSkins.includes(id)){
+  if(coins<s.price){showShopNotice('🪙 Не хватает монет! Нужно '+s.price.toLocaleString('ru-RU')+' монет, у тебя '+coins.toLocaleString('ru-RU')+'.');return;}
+  coins-=s.price;ownedSkins.push(id);saveShop();update();
+ }
+ equipCostume(id);renderCostumeAssortment();$('wallet').textContent=coins;
 }
 function renderWardrobe(){
  $('wallet').textContent=coins;
