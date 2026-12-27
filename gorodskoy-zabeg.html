@@ -1386,6 +1386,16 @@ function draw(){
  }
  ctx.restore();ctx.globalAlpha=1;
  if(cityBannerTimer>0){ctx.save();ctx.fillStyle='rgba(8,18,35,.82)';ctx.fillRect(105,82,390,82);ctx.textAlign='center';ctx.fillStyle='#ffffff';ctx.font='bold 22px system-ui';ctx.fillText('НОВЫЙ МИР!',300,112);ctx.font='bold 27px system-ui';ctx.fillStyle='#fde68a';ctx.fillText(cityBannerName,300,146);ctx.restore();}
+ // Финальный слой глаз: поверх любого надетого костюма и головного убора.
+ g.save();
+ for(const side of [-1,1]){
+  const ex=cx+side*7,ey=headY+14;
+  g.shadowColor='#19cfff';g.shadowBlur=24;
+  g.fillStyle='#32d5ff';g.beginPath();g.arc(ex,ey,5.8,0,Math.PI*2);g.fill();
+  g.shadowBlur=0;g.fillStyle='#baf4ff';g.beginPath();g.arc(ex-1.4,ey-1.6,1.5,0,Math.PI*2);g.fill();
+ }
+ g.restore();
+
 }
 function drawMotorcycle(ctx,cx,cy,scale,skin,t){
  ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);
