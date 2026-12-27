@@ -1220,7 +1220,7 @@ function draw(){
   }else{
    // Разные объёмные препятствия — без эмодзи, которые на некоторых устройствах выглядят одинаковыми.
    const k=it.kind;
-   ctx.save();ctx.translate(px,py);ctx.lineJoin='round';ctx.lineCap='round';
+   ctx.save();ctx.translate(px,py);ctx.scale(.82,.82);ctx.lineJoin='round';ctx.lineCap='round';
    ctx.shadowColor='#07111f99';ctx.shadowBlur=13;ctx.shadowOffsetY=9;
    if(k===1){
     // Realistic orange traffic cone.
