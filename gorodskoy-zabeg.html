@@ -353,7 +353,7 @@ body.bright-mode .store-card,body.bright-mode .skin-card,body.bright-mode .item-
 </style></head>
 <body>
 <main class="game">
-  <div class="top"><div class="game-title">🚀 СУПЕРЗАБЕГ <span id="boxCountTop" class="cheat-counter">🌈 0</span></div><div class="top-right"><strong id="hearts">❤️❤️❤️</strong><button id="brightnessToggle" type="button" aria-pressed="false">🌤 НЕЯРКО</button><button id="shopToggle" class="shop-near-lives">🎭 КОСТЮМЫ</button><button id="sound" class="primary">🔊 Звук ВКЛ</button></div></div>
+  <div class="top"><div class="game-title">🚀 СУПЕРЗАБЕГ <span id="boxCountTop" class="cheat-counter">🌈 0</span></div><div class="top-right"><strong id="hearts">❤️❤️❤️</strong><button id="brightnessToggle" type="button" aria-pressed="false">🌤 НЕЯРКО</button><button id="settingsToggle" type="button" aria-haspopup="dialog">⚙️ НАСТРОЙКИ</button><button id="shopToggle" class="shop-near-lives">🎭 КОСТЮМЫ</button><button id="sound" class="primary">🔊 Звук ВКЛ</button></div></div>
   <div class="stats">
     <div class="stat">ОЧКИ<strong id="score">0</strong></div>
     <div class="stat">МОНЕТЫ<strong id="coins">0</strong></div>
@@ -427,7 +427,21 @@ body.bright-mode .store-card,body.bright-mode .skin-card,body.bright-mode .item-
     </div>
   </div>
   <div class="power-actions"><button id="useMagnet">🧲 Магнит ×0</button><button id="useShield">🛡️ Щит ×0</button><button id="useExtraLane">🛣️ Дорожка ×0</button><button id="useLightning">⚡ Запасной заряд ×0</button><button id="throwElement">🔥 КИНУТЬ ОГОНЬ</button></div>
-  <div class="hint">Влево/вправо — двигаться · вверх — прыгнуть · вниз — пригнуться.</div>
+  <div id="driveControls" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0">
+<button id="moveLeftBtn" type="button" style="min-height:58px;font-size:22px;background:#2563eb;color:white;border-radius:14px">⬅️</button>
+<button id="jumpBtn" type="button" style="min-height:58px;font-size:17px;background:#16a34a;color:white;border-radius:14px">⬆️ ПРЫЖОК</button>
+<button id="duckBtn" type="button" style="min-height:58px;font-size:17px;background:#d97706;color:white;border-radius:14px">⬇️ ПРИСЕСТЬ</button>
+<button id="moveRightBtn" type="button" style="min-height:58px;font-size:22px;background:#2563eb;color:white;border-radius:14px">➡️</button>
+</div>
+<div id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" style="display:none;position:fixed;inset:0;z-index:2147482500;background:#071225cc;backdrop-filter:blur(5px);place-items:center;padding:18px">
+ <div style="width:min(100%,360px);display:grid;gap:12px;padding:22px;background:linear-gradient(145deg,#172554,#312e81);color:white;border:3px solid #93c5fd;border-radius:22px;text-align:center;box-shadow:0 18px 55px #0009">
+  <strong id="settingsTitle" style="font-size:24px">⚙️ НАСТРОЙКИ</strong>
+  <button id="settingsSound" type="button" style="min-height:48px">🔊 ЗВУК</button>
+  <button id="settingsBrightness" type="button" style="min-height:48px">🌤 ЯРКОСТЬ</button>
+  <p style="margin:2px 0;font-size:14px">Скорость игры меняется ползунком под магазином.</p>
+  <button id="settingsClose" type="button" style="min-height:48px;background:#475569">ЗАКРЫТЬ</button>
+ </div>
+</div><div class="hint">Влево/вправо — двигаться · вверх — прыгнуть · вниз — пригнуться.</div>
 </main>
 <script>
 (()=>{ 
@@ -1599,6 +1613,15 @@ document.querySelectorAll('[data-coin-pack]').forEach(button=>button.addEventLis
  button.textContent='✓ НАЧИСЛЕНО';button.disabled=true;
  setTimeout(()=>{button.textContent='ПОЛУЧИТЬ В ДЕМО';button.disabled=false;},1800);
 }));
+$('settingsToggle').onclick=()=>{$('settingsModal').style.display='grid';};
+$('settingsClose').onclick=()=>{$('settingsModal').style.display='none';};
+$('settingsModal').addEventListener('click',e=>{if(e.target===$('settingsModal'))$('settingsModal').style.display='none';});
+$('settingsSound').onclick=()=>{$('sound').click();$('settingsSound').textContent=muted?'🔇 ЗВУК ВЫКЛ':'🔊 ЗВУК ВКЛ';};
+$('settingsBrightness').onclick=()=>{$('brightnessToggle').click();$('settingsBrightness').textContent=brightMode?'🌙 ТЁМНАЯ ТЕМА':'🌤 СВЕТЛАЯ ТЕМА';};
+$('moveLeftBtn').onclick=()=>move(-1);
+$('moveRightBtn').onclick=()=>move(1);
+$('jumpBtn').onclick=()=>jumpNow();
+$('duckBtn').onclick=()=>duckNow();
 $('shopToggle').onclick=()=>{$('shopPanel').classList.toggle('open');if($('shopPanel').classList.contains('open'))renderWardrobe();};
 $('shopClose').onclick=()=>$('shopPanel').classList.remove('open');
   // Обработчик выбора костюма назначается в renderCostumeAssortment().
