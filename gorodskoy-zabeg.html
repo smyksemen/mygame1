@@ -1617,10 +1617,7 @@ document.querySelectorAll('[data-coin-pack]').forEach(button=>button.addEventLis
 }));
 $('settingsToggle').onclick=()=>{$('settingsModal').style.display='grid';};
 $('settingsClose').onclick=()=>{$('settingsModal').style.display='none';};
-$('settingsModal').addEventListener('click',e=>{if(e.target===$('settingsModal'))$('settingsModal').style.display='none';});
-$('settingsSound').onclick=()=>{$('sound').click();$('settingsSound').textContent=muted?'🔇 ЗВУК ВЫКЛ':'🔊 ЗВУК ВКЛ';};
-$('settingsBrightness').onclick=()=>{$('brightnessToggle').click();$('settingsBrightness').textContent=brightMode?'🌙 ТЁМНАЯ ТЕМА':'🌤 СВЕТЛАЯ ТЕМА';};
-$('shopToggle').onclick=()=>{$('shopPanel').classList.toggle('open');if($('shopPanel').classList.contains('open'))renderWardrobe();};
+$('settingsModal').addEventListener('click',e=>{if(e.target===$('settingsModal'))$('settingsModal').style.display='none';});$('shopToggle').onclick=()=>{$('shopPanel').classList.toggle('open');if($('shopPanel').classList.contains('open'))renderWardrobe();};
 $('shopClose').onclick=()=>$('shopPanel').classList.remove('open');
   // Обработчик выбора костюма назначается в renderCostumeAssortment().
  $('costumeAdSkip').onclick=()=>{if(costumeAdTimer)clearInterval(costumeAdTimer);costumeAdTimer=null;costumeAdTarget='';costumeAdRemaining=0;$('costumeAdModal').style.display='none';$('costumeAdProgress').style.width='0%';};
