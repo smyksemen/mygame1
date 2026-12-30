@@ -396,7 +396,7 @@ body.bright-mode .store-card,body.bright-mode .skin-card,body.bright-mode .item-
     <div class="shop-tabs"><button id="wardrobeTab" class="active">👕 ОДЕЖДА</button></div>
     <div id="wardrobeSection">
     <div class="wardrobe">
-      <div class="costume-assortment-title">🎭 ВЫБИРАЙ ПОЛНЫЙ КОСТЮМ</div>\n      <div id="costumePriceNotice" style="display:grid;gap:6px;margin:10px 0;padding:13px;border:2px solid #f4c542;border-radius:14px;background:linear-gradient(135deg,#fff8d8,#ffedab);color:#493600;font-weight:800"><strong>🪙 НОВЫЕ ЦЕНЫ</strong><span>Ракета — 600 · Машина — 600 · Самолёт — 700 · Вертолёт — 700 · Мотоцикл — 500 · НЛО — 600 · Трактор — 400 · Поезд — 700 монет</span></div>
+      <div class="costume-assortment-title">🎭 ВЫБИРАЙ ПОЛНЫЙ КОСТЮМ</div>\n      <div id="costumePriceNotice" style="display:grid;gap:6px;margin:10px 0;padding:13px;border:2px solid #f4c542;border-radius:14px;background:linear-gradient(135deg,#fff8d8,#ffedab);color:#493600;font-weight:800"><strong>🪙 НОВЫЕ ЦЕНЫ</strong><span>Ракета — 600 · Машина — 600 · Самолёт — 700 · Вертолёт — 700 · Мотоцикл — 500 · НЛО — 600 · Трактор — 400 · Поезд — 700 · Пожарная машина — 650 · Полицейская машина — 650 · Танк — 750 · Автобус — 600 монет</span></div>
       <div class="costume-assortment" id="costumeAssortment"></div>
     </div>
     </div>
@@ -465,7 +465,11 @@ const skins=[
 {id:'motorcycle',name:'Мотоцикл',price:500,color:'#f97316',head:'#fed7aa',icon:'🏍️'},
 {id:'ufo',name:'НЛО',price:600,color:'#a78bfa',head:'#ddd6fe',icon:'🛸'},
 {id:'tractor',name:'Трактор',price:400,color:'#eab308',head:'#fef08a',icon:'🚜'},
-{id:'train',name:'Поезд',price:700,color:'#38bdf8',head:'#bae6fd',icon:'🚂'}
+{id:'train',name:'Поезд',price:700,color:'#38bdf8',head:'#bae6fd',icon:'🚂'},
+{id:'firetruck',name:'Пожарная машина',price:650,color:'#ef4444',head:'#fecaca',icon:'🚒'},
+{id:'policecar',name:'Полицейская машина',price:650,color:'#2563eb',head:'#bfdbfe',icon:'🚓'},
+{id:'tank',name:'Танк',price:750,color:'#647c3c',head:'#d9e6a8',icon:'🛞'},
+{id:'bus',name:'Автобус',price:600,color:'#facc15',head:'#fef08a',icon:'🚌'}
 ];
 let ownedSkins=['default'],equippedSkin='default';
 const wardrobe={
@@ -953,6 +957,35 @@ function drawRearRaceCar(g,cx,cy,scale,phase){
  for(const side of [-1,1]){g.fillStyle='#dbeafe';g.beginPath();g.ellipse(side*13,59,5,3,0,0,Math.PI*2);g.fill();g.fillStyle='#475569';g.beginPath();g.ellipse(side*13,59,2.5,1.8,0,0,Math.PI*2);g.fill();}
  g.fillStyle='#fff';g.beginPath();g.roundRect(-12,-20,24,17,4);g.fill();g.fillStyle='#b91c1c';g.font='900 12px system-ui';g.textAlign='center';g.fillText('01',0,-8);
  g.fillStyle='#ffe36a';g.beginPath();g.moveTo(-5,-51);g.lineTo(5,-51);g.lineTo(13,6);g.lineTo(7,49);g.lineTo(-7,49);g.lineTo(-13,6);g.closePath();g.fill();g.restore();
+
+ }else if(kind==='firetruck'||kind==='policecar'||kind==='bus'){
+  // Спецмашины и автобус: кузов, окна, колёса и характерные сигнальные детали.
+  const isFire=kind==='firetruck',isPolice=kind==='policecar',body=isFire?'#dc2626':isPolice?'#eaf3ff':'#facc15';
+  wheel(-23,83,12);wheel(23,83,12);
+  rr(-34,37,68,51,10,'#17243a');
+  rr(-31,34,62,49,9,grad(-30,34,30,84,[[0,'#ffffff'],[.18,body],[.58,isPolice?'#2563eb':body],[1,isFire?'#7f1d1d':isPolice?'#1e3a8a':'#ca8a04']]));
+  if(kind==='bus'){
+   glass(-25,42,50,20,5);rr(-28,66,56,5,2,'#334155');
+   for(let x=-19;x<=19;x+=13){rr(x-4,70,8,9,2,'#fff4c2');}
+   rr(-30,83,60,4,2,'#334155');
+  }else{
+   glass(-24,42,21,19,4);glass(3,42,21,19,4);
+   rr(-29,69,58,8,3,isFire?'#fbbf24':'#fff');
+   if(isFire){rr(-12,70,24,5,2,'#dc2626');rr(-4,8,8,29,3,'#cbd5e1');rr(-17,19,34,5,2,'#94a3b8');}
+   else{rr(-12,7,24,7,3,'#334155');rr(-10,8,8,5,2,'#ef4444');rr(2,8,8,5,2,'#3b82f6');}
+   rr(-28,88,56,4,2,'#334155');
+  }
+  for(const x of [-25,25]){g.fillStyle='#fff7c2';g.beginPath();g.roundRect(x-4,55,8,5,2);g.fill();}
+ }else if(kind==='tank'){
+  // Игровой танк с гусеницами и башней; без реалистичных боевых деталей.
+  rr(-38,67,76,25,10,'#172b20');rr(-34,71,68,17,7,'#596b37');
+  for(let x=-27;x<=27;x+=13){wheel(x,79,5);}
+  path([[-29,65],[-25,42],[-14,32],[14,32],[25,42],[29,65]],grad(-28,32,28,66,[[0,'#d9e6a8'],[.35,'#829b4b'],[1,'#3f5428']]),'#263b24',2);
+  g.fillStyle='#718b3e';g.beginPath();g.ellipse(0,43,18,14,0,0,Math.PI*2);g.fill();g.strokeStyle='#d9e6a8';g.lineWidth=2;g.stroke();
+  rr(-3,12,35,7,3,'#536b32');rr(18,13,13,5,2,'#394b27');
+  rr(-22,51,44,5,2,'#d5e6a0');rr(-5,48,10,3,1,'#eef6c9');
+  for(const x of [-13,13]){g.fillStyle='#dbeafe';g.beginPath();g.arc(x,57,2,0,Math.PI*2);g.fill();}
+
 }
 function drawKidDecor(g,cx,top,scale,phase){
  g.save();g.translate(cx,top);g.scale(scale,scale);
@@ -966,7 +999,7 @@ function drawRobot(g,cx,top,scale,skin,phase,ducked,outfitOverride){
  if((skin.look||skin.id)==='dinosaur'){drawDinosaur(g,cx,top,scale,phase,ducked);return;}
   if((skin.look||skin.id)==='rocket'){drawRocket(g,cx,top,scale,phase,ducked);return;}
  if(skin.id==='legendaryDragon'){drawDragon(g,cx,top,scale,phase,ducked);return;}
- if(['car','plane','helicopter','motorcycle','ufo','tractor','train'].includes(skin.id)){drawVehicleCostume(g,cx,top,scale,phase,skin.id);return;}
+ if(['car','plane','helicopter','motorcycle','ufo','tractor','train','firetruck','policecar','tank','bus'].includes(skin.id)){drawVehicleCostume(g,cx,top,scale,phase,skin.id);return;}
  const lookId=skin.look||skin.id;
  const line=(x1,y1,x2,y2,w,color)=>{g.strokeStyle=color;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();};
  const stride=Math.sin(phase),liftA=Math.max(0,Math.cos(phase))*6,liftB=Math.max(0,-Math.cos(phase))*6;
