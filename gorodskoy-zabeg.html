@@ -1450,7 +1450,7 @@ function draw(){
  const px=193+x*106,py=495-jump+fallY+(duck>0?22:0);
  ctx.globalAlpha=falling?Math.max(0,1-fallY/190):1;
  const skin=skins.find(s=>s.id===equippedSkin)||skins[0];
- ctx.save();ctx.shadowColor=skin.id==='ice'?'#4deaff':skin.id==='fire'||skin.id==='legendaryDragon'?'#ff642e':skin.id==='gold'?'#ffd84a':'#65eaff';ctx.shadowBlur=skin.id==='legendaryDragon'?34:24;
+ ctx.save();ctx.shadowColor=skin.id==='default'?'#65eaff':skin.id==='fire'||skin.id==='legendaryDragon'?'#ff642e':skin.id==='gold'?'#ffd84a':'transparent';ctx.shadowBlur=skin.id==='default'?24:skin.id==='legendaryDragon'?34:(skin.id==='fire'||skin.id==='gold'?24:0);
  if(skin.id==='legendaryDragon'){
   for(let k=0;k<5;k++){const fx=px-18-k*13+Math.sin(frame*.22+k)*5,fy=py+48+Math.cos(frame*.18+k)*7;ctx.globalAlpha=.35+.45*Math.abs(Math.sin(frame*.16+k));ctx.fillStyle=k%2?'#f97316':'#fde047';ctx.beginPath();ctx.ellipse(fx,fy,5+k*.45,10+k*.6,-.25,0,Math.PI*2);ctx.fill();}
   ctx.globalAlpha=1;
