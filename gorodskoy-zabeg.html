@@ -960,6 +960,16 @@ function drawVehicleCostume(g,cx,top,scale,phase,kind){
   rr(-25,39,50,30,9,grad(-24,38,24,68,[[0,'#d9e6a8'],[.4,'#829b51'],[1,'#40572e']]));
   rr(-15,27,30,18,8,'#647c3c');rr(-10,30,20,11,5,'#c1cf9b');rr(-5,22,10,6,2,'#e2e8c5');
   rr(-21,61,42,5,2,'#d9e6a8');
+  // Наружные части гусениц поверх корпуса, чтобы их было хорошо видно.
+  for(const side of [-1,1]){
+   const tx=side*26;
+   g.fillStyle='#17231b';g.beginPath();g.roundRect(tx-5,48,10,43,5);g.fill();
+   g.strokeStyle='#d4dfc2';g.lineWidth=2;g.beginPath();g.roundRect(tx-4,49,8,41,4);g.stroke();
+   for(let y=54;y<=85;y+=8){
+    g.fillStyle='#aab995';g.beginPath();g.arc(tx,y,2.8,0,Math.PI*2);g.fill();
+    g.strokeStyle='#263629';g.lineWidth=1;g.stroke();
+   }
+  }
   g.restore();
  }else if(kind==='bus'){
   g.save();wheel(-22,88,10);wheel(23,88,10);rr(-31,16,62,76,10,'#854d0e');
