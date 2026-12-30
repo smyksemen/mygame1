@@ -934,11 +934,13 @@ function drawVehicleCostume(g,cx,top,scale,phase,kind){
   rr(7,54,22,22,3,'#b91c1c');rr(10,58,16,13,2,'#fca5a5');rr(-30,66,60,5,2,'#f8fafc');rr(-28,74,56,4,2,'#fbbf24');
   /* Два маячка стоят прямо на крыше кабины: без серой лампы и без красной планки. */
   rr(-22,16,9,8,3,'#ef4444');rr(-11,16,9,8,3,'#3b82f6');
-  /* Лестница закреплена сверху на задней части пожарной машины. */
-  g.strokeStyle='#cbd5e1';g.lineWidth=2.4;g.lineCap='round';
-  g.beginPath();g.moveTo(5,43);g.lineTo(30,43);g.moveTo(5,48);g.lineTo(30,48);g.stroke();
-  g.lineWidth=1.8;
-  for(let lx=7;lx<=28;lx+=4){g.beginPath();g.moveTo(lx,43);g.lineTo(lx,48);g.stroke();}
+  /* Большая лестница закреплена сверху на задней части пожарной машины. */
+  g.strokeStyle='#94a3b8';g.lineWidth=3.2;g.lineCap='round';g.lineJoin='round';
+  g.beginPath();g.moveTo(4,34);g.lineTo(32,34);g.moveTo(4,52);g.lineTo(32,52);g.stroke();
+  g.strokeStyle='#e2e8f0';g.lineWidth=2.2;
+  for(let lx=6;lx<=30;lx+=4){g.beginPath();g.moveTo(lx,34);g.lineTo(lx,52);g.stroke();}
+  g.strokeStyle='#64748b';g.lineWidth=1;
+  g.beginPath();g.moveTo(4,34);g.lineTo(4,52);g.moveTo(32,34);g.lineTo(32,52);g.stroke();
   rr(-34,81,68,5,2,'#334155');g.restore();
  }else if(kind==='policecar'){
   g.save();wheel(-23,85,11);wheel(23,85,11);
