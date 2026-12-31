@@ -1020,6 +1020,9 @@ function drawVehicleCostume(g,cx,top,scale,phase,kind){
   g.restore();
  }else if(kind==='bus'){
   g.save();
+  // Немного длиннее и ниже, сохраняя прежний рисунок.
+  g.translate(0,5);
+  g.scale(1.12,.93);
   // Одноэтажный городской автобус: один ряд больших окон.
   wheel(-22,87,11);wheel(23,87,11);
   g.fillStyle='rgba(15,23,42,.22)';g.beginPath();g.ellipse(0,94,34,4,0,0,Math.PI*2);g.fill();
