@@ -957,14 +957,14 @@ function drawVehicleCostume(g,cx,top,scale,phase,kind){
   // Чёрные колёса с дисками.
   wheel(-25,84,12);wheel(25,84,12);
   // Основной бело-синий кузов.
-  path([[-31,57],[-27,38],[-16,26],[15,26],[27,39],[32,59],[29,82],[-29,82]],grad(-28,26,28,84,[[0,'#ffffff'],[.28,'#eaf4ff'],[.62,'#93c5fd'],[1,'#1d4ed8']]),'#172554',2);
+  path([[-31,57],[-27,38],[-16,26],[15,26],[27,39],[32,59],[29,82],[-29,82]],grad(-28,26,28,84,[[0,'#ffffff'],[.28,'#dbeafe'],[.62,'#005bff'],[1,'#082f9c']]),'#172554',2);
   // Стекло и разделение кабины.
   path([[-18,32],[-12,27],[12,27],[19,34],[22,51],[-22,51]],'#17324d','#0f172a',2);
   glass(-15,30,30,19,5);
   g.strokeStyle='#dbeafe';g.lineWidth=1.5;g.beginPath();g.moveTo(0,30);g.lineTo(0,50);g.stroke();
   // Капот и фирменная синяя полоса по бокам.
-  rr(-27,54,54,16,3,'#1746a2');rr(-25,57,50,3,1,'#f8fafc');
-  rr(-18,72,36,7,3,'#2563eb');
+  rr(-27,54,54,16,3,'#0037c7');rr(-25,57,50,3,1,'#f8fafc');
+  rr(-18,72,36,7,3,'#005bff');
   // Дверные ручки и эмблема.
   rr(-27,61,4,2,1,'#e2e8f0');rr(23,61,4,2,1,'#e2e8f0');
   g.fillStyle='#facc15';g.beginPath();g.arc(0,64,5,0,Math.PI*2);g.fill();
@@ -976,11 +976,11 @@ function drawVehicleCostume(g,cx,top,scale,phase,kind){
   rr(-27,43,6,8,2,'#fff7c2');rr(21,43,6,8,2,'#fff7c2');
   g.fillStyle='#ffffff';g.beginPath();g.arc(-24,46,1.5,0,Math.PI*2);g.arc(24,46,1.5,0,Math.PI*2);g.fill();
   // Маячок с красной и синей секциями, мигающими попеременно.
-  rr(-20,17,40,6,2,'#172033');rr(-17,12,15,7,2,'#2563eb');rr(2,12,15,7,2,'#ef4444');
+  rr(-20,17,40,6,2,'#172033');rr(-17,12,15,7,2,'#005bff');rr(2,12,15,7,2,'#ef4444');
   g.globalAlpha=.45+.55*Math.abs(Math.sin(phase*1.8));
-  g.fillStyle=Math.sin(phase*1.8)>=0?'#60a5fa':'#fca5a5';
+  g.fillStyle=Math.sin(phase*1.8)>=0?'#168bff':'#ff3045';
   g.beginPath();g.ellipse(-9.5,15.5,8,5,0,0,Math.PI*2);g.fill();
-  g.fillStyle=Math.sin(phase*1.8)<0?'#60a5fa':'#fca5a5';
+  g.fillStyle=Math.sin(phase*1.8)<0?'#168bff':'#ff3045';
   g.beginPath();g.ellipse(9.5,15.5,8,5,0,0,Math.PI*2);g.fill();g.globalAlpha=1;
   // Надпись на передней части и блики кузова.
   g.fillStyle='#ffffff';g.font='bold 6px system-ui';g.textAlign='center';g.fillText('POLICE',0,75);
