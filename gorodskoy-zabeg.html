@@ -953,11 +953,39 @@ function drawVehicleCostume(g,cx,top,scale,phase,kind){
   g.beginPath();g.moveTo(4,34);g.lineTo(4,52);g.moveTo(32,34);g.lineTo(32,52);g.stroke();
   rr(-34,81,68,5,2,'#334155');g.restore();
  }else if(kind==='policecar'){
-  g.save();wheel(-23,85,11);wheel(23,85,11);
-  path([[-30,57],[-26,38],[-15,27],[14,27],[26,40],[31,60],[29,82],[-29,82]],grad(-28,28,28,83,[[0,'#f8fafc'],[.35,'#dbeafe'],[.7,'#93c5fd'],[1,'#1d4ed8']]),'#172554',2);
-  path([[-18,31],[-12,25],[12,25],[18,32],[22,51],[-22,51]],'#172554','#0f172a',2);glass(-15,30,30,18,5);
-  rr(-28,54,56,12,3,'#1d4ed8');rr(-24,57,48,3,1,'#f8fafc');rr(-17,16,34,5,2,'#334155');rr(-13,10,11,6,2,'#2563eb');rr(2,10,11,6,2,'#ef4444');
-  rr(-24,78,48,5,2,'#172554');rr(-27,42,6,7,2,'#fef3c7');rr(21,42,6,7,2,'#fef3c7');g.fillStyle='#fbbf24';g.font='bold 7px system-ui';g.textAlign='center';g.fillText('POLICE',0,68);g.restore();
+  g.save();
+  // Чёрные колёса с дисками.
+  wheel(-25,84,12);wheel(25,84,12);
+  // Основной бело-синий кузов.
+  path([[-31,57],[-27,38],[-16,26],[15,26],[27,39],[32,59],[29,82],[-29,82]],grad(-28,26,28,84,[[0,'#ffffff'],[.28,'#eaf4ff'],[.62,'#93c5fd'],[1,'#1d4ed8']]),'#172554',2);
+  // Стекло и разделение кабины.
+  path([[-18,32],[-12,27],[12,27],[19,34],[22,51],[-22,51]],'#17324d','#0f172a',2);
+  glass(-15,30,30,19,5);
+  g.strokeStyle='#dbeafe';g.lineWidth=1.5;g.beginPath();g.moveTo(0,30);g.lineTo(0,50);g.stroke();
+  // Капот и фирменная синяя полоса по бокам.
+  rr(-27,54,54,16,3,'#1746a2');rr(-25,57,50,3,1,'#f8fafc');
+  rr(-18,72,36,7,3,'#2563eb');
+  // Дверные ручки и эмблема.
+  rr(-27,61,4,2,1,'#e2e8f0');rr(23,61,4,2,1,'#e2e8f0');
+  g.fillStyle='#facc15';g.beginPath();g.arc(0,64,5,0,Math.PI*2);g.fill();
+  g.fillStyle='#1e3a8a';g.font='bold 5px system-ui';g.textAlign='center';g.fillText('★',0,66);
+  // Решётка радиатора и бампер.
+  rr(-13,78,26,5,2,'#172033');g.fillStyle='#94a3b8';for(let x=-9;x<=9;x+=6)g.fillRect(x,79,2,3);
+  rr(-29,84,58,5,2,'#334155');rr(-23,85,8,2,1,'#cbd5e1');rr(15,85,8,2,1,'#cbd5e1');
+  // Фары.
+  rr(-27,43,6,8,2,'#fff7c2');rr(21,43,6,8,2,'#fff7c2');
+  g.fillStyle='#ffffff';g.beginPath();g.arc(-24,46,1.5,0,Math.PI*2);g.arc(24,46,1.5,0,Math.PI*2);g.fill();
+  // Маячок с красной и синей секциями, мигающими попеременно.
+  rr(-20,17,40,6,2,'#172033');rr(-17,12,15,7,2,'#2563eb');rr(2,12,15,7,2,'#ef4444');
+  g.globalAlpha=.45+.55*Math.abs(Math.sin(phase*1.8));
+  g.fillStyle=Math.sin(phase*1.8)>=0?'#60a5fa':'#fca5a5';
+  g.beginPath();g.ellipse(-9.5,15.5,8,5,0,0,Math.PI*2);g.fill();
+  g.fillStyle=Math.sin(phase*1.8)<0?'#60a5fa':'#fca5a5';
+  g.beginPath();g.ellipse(9.5,15.5,8,5,0,0,Math.PI*2);g.fill();g.globalAlpha=1;
+  // Надпись на передней части и блики кузова.
+  g.fillStyle='#ffffff';g.font='bold 6px system-ui';g.textAlign='center';g.fillText('POLICE',0,75);
+  g.strokeStyle='#ffffff';g.globalAlpha=.65;g.lineWidth=1.2;g.beginPath();g.moveTo(-14,53);g.lineTo(-9,53);g.moveTo(9,53);g.lineTo(14,53);g.stroke();g.globalAlpha=1;
+  g.restore();
  }else if(kind==='tank'){
   g.save();
   // Две широкие гусеницы по бокам корпуса.
