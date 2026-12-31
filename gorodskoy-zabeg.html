@@ -807,10 +807,10 @@ function drawVehicleCostume(g,cx,top,scale,phase,kind){
  const path=(pts,c,stroke='#17243a',lw=2)=>{g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)g.lineTo(pts[i][0],pts[i][1]);g.closePath();g.fillStyle=c;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke();}};
  const grad=(x1,y1,x2,y2,stops)=>{const q=g.createLinearGradient(x1,y1,x2,y2);stops.forEach(v=>q.addColorStop(v[0],v[1]));return q;};
  const glass=(x,y,w,h,r=5)=>{rr(x-2,y-2,w+4,h+4,r+2,'#14263b');rr(x,y,w,h,r,grad(x,y,x+w,y+h,[[0,'#efffff'],[.22,'#9cecff'],[.58,'#278bc4'],[1,'#12345f']]));g.save();g.beginPath();g.roundRect(x,y,w,h,r);g.clip();g.strokeStyle='#ffffffb8';g.lineWidth=2;g.beginPath();g.moveTo(x+3,y+h-3);g.lineTo(x+w*.48,y+2);g.stroke();g.restore();};
- const wheel=(x,y,r=9)=>{const spin=phase*0.10;g.fillStyle='#080e18';g.beginPath();g.arc(x,y,r+2,0,Math.PI*2);g.fill();g.fillStyle=grad(x-r,y-r,x+r,y+r,[[0,'#64748b'],[.35,'#202e42'],[.8,'#080d16'],[1,'#475569']]);g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();g.strokeStyle='#cbd5e1';g.lineWidth=1.5;g.stroke();g.save();g.translate(x,y);g.rotate(spin);g.strokeStyle='#dbeafe';g.lineWidth=1.5;for(let k=0;k<5;k++){g.rotate(Math.PI*2/5);g.beginPath();g.moveTo(0,0);g.lineTo(r*.7,0);g.stroke();}g.fillStyle='#cbd5e1';g.beginPath();g.arc(0,0,r*.43,0,Math.PI*2);g.fill();g.fillStyle='#64748b';g.beginPath();g.arc(0,0,r*.19,0,Math.PI*2);g.fill();g.restore();};
+ const wheel=(x,y,r=9)=>{const spin=phase*0.10;g.save();g.shadowColor='#020617';g.shadowBlur=4;g.fillStyle='#050914';g.beginPath();g.arc(x,y,r+2.5,0,Math.PI*2);g.fill();g.shadowBlur=0;g.fillStyle=grad(x-r,y-r,x+r,y+r,[[0,'#a8b4c4'],[.16,'#354357'],[.48,'#080d16'],[.76,'#263449'],[1,'#64748b']]);g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();g.strokeStyle='#dbeafe';g.lineWidth=1.6;g.stroke();g.fillStyle='#020617';g.beginPath();g.arc(x,y,r*.68,0,Math.PI*2);g.fill();g.fillStyle=grad(x-r*.5,y-r*.5,x+r*.5,y+r*.5,[[0,'#f8fafc'],[.28,'#94a3b8'],[.7,'#475569'],[1,'#cbd5e1']]);g.beginPath();g.arc(x,y,r*.48,0,Math.PI*2);g.fill();g.save();g.translate(x,y);g.rotate(spin);g.strokeStyle='#e2e8f0';g.lineWidth=Math.max(1,r*.12);for(let k=0;k<5;k++){g.rotate(Math.PI*2/5);g.beginPath();g.moveTo(0,0);g.lineTo(r*.39,0);g.stroke();}g.fillStyle='#f8fafc';g.beginPath();g.arc(0,0,r*.19,0,Math.PI*2);g.fill();g.fillStyle='#475569';g.beginPath();g.arc(0,0,r*.09,0,Math.PI*2);g.fill();g.restore();g.strokeStyle='#ffffff66';g.lineWidth=1;g.beginPath();g.arc(x-r*.12,y-r*.12,r*.72,Math.PI*1.05,Math.PI*1.7);g.stroke();g.restore();};
  const shine=(x,y,w)=>{g.strokeStyle='#ffffff80';g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+w*.4,y-5,x+w,y);g.stroke();};
  g.save();g.translate(cx,top+bob);g.scale(scale,scale);
- g.fillStyle='#07142644';g.beginPath();g.ellipse(0,106,43,7,0,0,Math.PI*2);g.fill();
+ g.save();g.globalAlpha=.22;g.fillStyle='#020617';g.beginPath();g.ellipse(0,107,48,9,0,0,Math.PI*2);g.fill();g.globalAlpha=.16;g.fillStyle='#94a3b8';g.beginPath();g.ellipse(-3,103,30,4,0,0,Math.PI*2);g.fill();g.restore();
  if(kind==='car'){
   // Объёмный спортивный автомобиль: металлический кузов, настоящие пропорции и детали.
   g.save();
@@ -1076,7 +1076,7 @@ function drawVehicleCostume(g,cx,top,scale,phase,kind){
   for(const p of [[-15,0,4],[14,-5,3],[0,-8,3]]){g.beginPath();g.arc(p[0],p[1],p[2],0,Math.PI*2);g.fill();}
   g.restore();
  }
- g.save();g.globalAlpha=.28;g.strokeStyle='#fff';g.lineWidth=1.2;g.beginPath();g.moveTo(-27,42);g.quadraticCurveTo(-12,27,0,29);g.stroke();g.restore();g.restore();
+ g.save();g.globalCompositeOperation='screen';g.globalAlpha=.16;const bodyGlow=g.createLinearGradient(-30,4,25,94);bodyGlow.addColorStop(0,'#ffffff');bodyGlow.addColorStop(.38,'#dbeafe');bodyGlow.addColorStop(1,'#ffffff00');g.fillStyle=bodyGlow;g.beginPath();g.ellipse(-10,49,17,43,-.12,0,Math.PI*2);g.fill();g.restore();g.save();g.globalAlpha=.42;g.strokeStyle='#ffffff';g.lineWidth=1.4;g.beginPath();g.moveTo(-27,42);g.quadraticCurveTo(-12,27,0,29);g.stroke();g.globalAlpha=.18;g.strokeStyle='#020617';g.lineWidth=2;g.beginPath();g.moveTo(27,31);g.quadraticCurveTo(34,65,22,91);g.stroke();g.restore();g.restore();
 }
 function drawRearRaceCar(g,cx,cy,scale,phase){
  // Кузов гоночной машины неподвижен: убраны вертикальная тряска и наклон.
