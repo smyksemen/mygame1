@@ -889,8 +889,11 @@ function drawVehicleCostume(g,cx,top,scale,phase,kind){
   g.fillStyle=grad(-30,39,30,86,[[0,'#dcfce7'],[.25,'#86efac'],[.65,'#22c55e'],[1,'#14532d']]);g.beginPath();g.ellipse(-1,60,30,22,0,0,Math.PI*2);g.fill();g.strokeStyle='#dcfce7';g.lineWidth=2;g.stroke();
   glass(-23,44,20,19,9);glass(-1,44,20,19,9);g.strokeStyle='#dcfce7';g.lineWidth=2;g.beginPath();g.moveTo(-1,43);g.lineTo(-1,68);g.stroke();
   rr(-23,82,6,13,2,'#334155');rr(16,82,6,13,2,'#334155');rr(-33,94,66,5,2,'#64748b');rr(-4,78,9,4,2,'#fef08a');shine(-18,39,33);
-  // Большой верхний винт.
-  g.save();g.translate(0,14);g.rotate(phase*0.38);rr(-51,-2.5,102,5,2,'#e2e8f0');rr(-48,-1,96,2,1,'#94a3b8');g.restore();
+  // Две отдельные лопасти главного ротора: вращаются в горизонтальной плоскости вокруг мачты.
+  g.save();g.translate(0,14);g.rotate(phase*0.62);
+  g.fillStyle='#e2e8f0';g.beginPath();g.moveTo(5,-2);g.lineTo(43,-3.5);g.lineTo(49,-1);g.lineTo(47,2);g.lineTo(6,2);g.closePath();g.fill();
+  g.fillStyle='#cbd5e1';g.beginPath();g.moveTo(-5,2);g.lineTo(-43,3.5);g.lineTo(-49,1);g.lineTo(-47,-2);g.lineTo(-6,-2);g.closePath();g.fill();
+  g.strokeStyle='#94a3b8';g.lineWidth=1;g.beginPath();g.moveTo(9,-.5);g.lineTo(45,-1);g.moveTo(-9,.5);g.lineTo(-45,1);g.stroke();g.restore();
   g.fillStyle='#64748b';g.beginPath();g.arc(0,14,4.5,0,Math.PI*2);g.fill();g.fillStyle='#e2e8f0';g.beginPath();g.arc(0,14,2,0,Math.PI*2);g.fill();
   // Маленький хвостовой винт вращается в вертикальной плоскости.
   g.save();g.translate(53,54);g.rotate(phase*0.9);rr(-2,-13,4,26,2,'#e2e8f0');rr(-13,-2,26,4,2,'#cbd5e1');g.restore();
