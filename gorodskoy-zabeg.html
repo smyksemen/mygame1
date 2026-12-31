@@ -377,6 +377,12 @@ body.bright-mode .store-card,body.bright-mode .skin-card,body.bright-mode .item-
     <div class="shop-head"><strong>🛍️ МАГАЗИН</strong><strong>🪙 <span id="wallet">0</span></strong></div>
     <section class="coin-store-panel" id="coinStorePanel" aria-label="Магазин монет">
   <div class="coin-store-head"><div><strong>🛒 МАГАЗИН МОНЕТ</strong><small>Выбери набор монет</small></div><strong>🪙 <span id="coinStoreWallet">0</span></strong></div>
+  <div id="dailyAdReward" style="display:grid;gap:8px;padding:13px;margin:4px 0 10px;border:2px solid #7dd3fc;border-radius:15px;background:linear-gradient(135deg,#172554,#1e3a8a);color:#fff;text-align:center">
+    <strong style="font-size:17px">💎 БОНУС ЗА РЕКЛАМУ</strong>
+    <div style="font-size:14px">За каждую рекламу — <b>100 монет</b>. Можно посмотреть 2 рекламы, затем перерыв 24 часа.</div>
+    <button id="dailyAdButton" type="button" style="background:linear-gradient(135deg,#22c55e,#0f9f68);color:white;font-weight:1000">📺 СМОТРЕТЬ РЕКЛАМУ · +100</button>
+    <small id="dailyAdStatus">Осталось реклам: 2 из 2</small>
+  </div>
   <div class="coin-packs">
     <article class="coin-pack">
       <div class="pack-art">🪙</div><strong>МАЛЕНЬКИЙ НАБОР</strong>
@@ -425,6 +431,14 @@ body.bright-mode .store-card,body.bright-mode .skin-card,body.bright-mode .item-
         <button id="costumeAdSkip" type="button" style="background:#64748b">ОТМЕНА</button>
       </div>
     </div>
+  <div id="dailyAdModal" role="dialog" aria-modal="true" style="display:none;position:fixed;inset:0;z-index:2147483100;place-items:center;padding:18px;background:#10152dcc">
+    <div style="width:min(100%,340px);display:grid;gap:14px;padding:22px;background:linear-gradient(145deg,#172554,#312e81);color:#fff;border:3px solid #7dd3fc;border-radius:22px;text-align:center">
+      <strong style="font-size:22px">📺 ДЕМО-РЕКЛАМА</strong>
+      <div id="dailyAdCountdown" style="font-size:52px;font-weight:1000">5</div>
+      <div style="font-size:13px">Это демонстрация, настоящая рекламная сеть не подключена.</div>
+      <button id="dailyAdCancel" type="button" style="background:#64748b">ОТМЕНА</button>
+    </div>
+  </div>
   <div class="speed-control" style="background:#202d48;padding:10px 14px;border-radius:12px;text-align:center;color:#fff;font-weight:900">⚡ СКОРОСТЬ: <strong id="speedValue">1×</strong><div style="display:flex;align-items:center;gap:10px;margin-top:8px"><span>1</span><input id="speedRange" type="range" min="1" max="5" step="0.5" value="1" aria-label="Скорость игры от 1 до 5" style="flex:1;accent-color:#ffd34d"><span>5</span></div><div class="auto-speed-row"><button id="pause" class="side-game-button pause-side" aria-label="Пауза">Ⅱ<span>ПАУЗА</span></button><button id="autoSpeedButton" type="button" aria-pressed="false" style="padding:10px 18px;min-height:42px;background:#16a34a;color:#fff;border-radius:9px;font-weight:900;touch-action:manipulation;position:relative;z-index:5">АВТО: ВЫКЛ</button><button id="reset" class="side-game-button reset-side" aria-label="Начать заново">↻<span>ЗАНОВО</span></button></div><div id="speedHint" style="font-size:12px;margin-top:4px">Выбери скорость вручную или включи авто</div></div>
   <div class="stage">
     <canvas id="game" width="600" height="700" aria-label="Игровое поле"></canvas>
@@ -619,6 +633,44 @@ function loseCoinOnHit(){coins=Math.max(0,coins-1);if(autoSpeedMode){autoSpeed=M
 function saveShop(){try{localStorage.setItem('city-run-world',currentWorld);localStorage.setItem('city-run-candy-unlocked',candyWorldUnlocked?'1':'0');localStorage.setItem('city-run-portals',JSON.stringify(ownedPortals));localStorage.setItem('city-run-coins',String(coins));localStorage.setItem('city-run-max-hearts','3');localStorage.setItem('city-run-bonus-heart',bonusHeart?'1':'0');localStorage.setItem('city-run-magnets',String(magnetInventory));localStorage.setItem('city-run-shields',String(shieldInventory));localStorage.setItem('city-run-lightnings',String(lightningInventory));localStorage.setItem('city-run-extra-lanes',String(extraLaneInventory));localStorage.setItem('city-run-rainbow-boxes',String(rainbowBoxCount));localStorage.setItem('city-run-owned-skins',JSON.stringify(ownedSkins));localStorage.setItem('city-run-equipped-skin',equippedSkin);localStorage.setItem('city-run-pets',JSON.stringify(ownedPets));localStorage.setItem('city-run-equipped-pet',equippedPet);}catch(e){}}
 
 function renderShop(){ $('wallet').textContent=coins; }
+
+// Две бонусные демо-рекламы за 24 часа: каждая начисляет 100 игровых монет.
+let dailyAdCount=0,dailyAdResetAt=0,dailyAdInterval=null,dailyAdSeconds=5;
+try{dailyAdCount=Math.max(0,Math.min(2,Number(localStorage.getItem('city-run-daily-ad-count')||0)));dailyAdResetAt=Math.max(0,Number(localStorage.getItem('city-run-daily-ad-reset')||0));}catch(e){}
+function saveDailyAdState(){try{localStorage.setItem('city-run-daily-ad-count',String(dailyAdCount));localStorage.setItem('city-run-daily-ad-reset',String(dailyAdResetAt));}catch(e){}}
+function refreshDailyAdUi(){
+ const now=Date.now();
+ if(dailyAdResetAt&&now>=dailyAdResetAt){dailyAdResetAt=0;dailyAdCount=0;saveDailyAdState();}
+ const button=$('dailyAdButton'),status=$('dailyAdStatus');if(!button||!status)return;
+ if(dailyAdResetAt>now){
+  const left=Math.ceil((dailyAdResetAt-now)/1000),h=Math.floor(left/3600),m=Math.floor((left%3600)/60),sec=left%60;
+  button.disabled=true;button.textContent='⏳ ПЕРЕРЫВ 24 ЧАСА';
+  status.textContent='Новые рекламы через '+h+' ч '+m+' мин '+sec+' сек';
+ }else{
+  const remaining=2-dailyAdCount;button.disabled=remaining<=0;
+  button.textContent=remaining>0?'📺 СМОТРЕТЬ РЕКЛАМУ · +100':'⏳ ЛИМИТ ИСЧЕРПАН';
+  status.textContent='Осталось реклам: '+remaining+' из 2';
+ }
+}
+function startDailyAd(){
+ refreshDailyAdUi();if(dailyAdResetAt>Date.now()||dailyAdCount>=2)return;
+ dailyAdSeconds=5;$('dailyAdCountdown').textContent='5';$('dailyAdModal').style.display='grid';
+ if(dailyAdInterval)clearInterval(dailyAdInterval);
+ dailyAdInterval=setInterval(()=>{
+  dailyAdSeconds--;$('dailyAdCountdown').textContent=String(Math.max(0,dailyAdSeconds));
+  if(dailyAdSeconds<=0){
+   clearInterval(dailyAdInterval);dailyAdInterval=null;$('dailyAdModal').style.display='none';
+   coins+=100;dailyAdCount++;
+   if(dailyAdCount>=2){dailyAdResetAt=Date.now()+24*60*60*1000;dailyAdCount=2;}
+   saveShop();saveDailyAdState();update();refreshDailyAdUi();
+   showShopNotice('🎉 +100 монет за рекламу!');
+  }
+ },1000);
+}
+$('dailyAdButton')?.addEventListener('click',startDailyAd);
+$('dailyAdCancel')?.addEventListener('click',()=>{if(dailyAdInterval){clearInterval(dailyAdInterval);dailyAdInterval=null;}$('dailyAdModal').style.display='none';});
+refreshDailyAdUi();
+setInterval(refreshDailyAdUi,1000);
 
 let rainbowBoxSpawnTick=0;
 let rightLanePhase='none',rightLaneTimer=0,closedLane=2,closedLane2=-1,lastClosedLane=-1,laneClosureCooldown=0,lastLaneSfxTime=0,nextMilestone=150,nextLaneClosure=100,falling=false,fallY=0,magnetTimer=0,shieldCharges=0,nextPowerupScore=120,nextHeartScore=300;
