@@ -802,7 +802,7 @@ function drawRocket(g,cx,top,scale,phase,ducked){
  g.restore();
 }
 function drawVehicleCostume(g,cx,top,scale,phase,kind){
- const bob=Math.sin(phase*2)*1.2;
+ const bob=0;
  const rr=(x,y,w,h,r,c)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill();};
  const path=(pts,c,stroke='#17243a',lw=2)=>{g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)g.lineTo(pts[i][0],pts[i][1]);g.closePath();g.fillStyle=c;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke();}};
  const grad=(x1,y1,x2,y2,stops)=>{const q=g.createLinearGradient(x1,y1,x2,y2);stops.forEach(v=>q.addColorStop(v[0],v[1]));return q;};
