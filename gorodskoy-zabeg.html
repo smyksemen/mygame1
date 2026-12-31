@@ -1014,8 +1014,9 @@ function drawVehicleCostume(g,cx,top,scale,phase,kind){
  g.save();g.globalAlpha=.28;g.strokeStyle='#fff';g.lineWidth=1.2;g.beginPath();g.moveTo(-27,42);g.quadraticCurveTo(-12,27,0,29);g.stroke();g.restore();g.restore();
 }
 function drawRearRaceCar(g,cx,cy,scale,phase){
- const bob=Math.sin(phase*1.7)*1.8,lean=-.045+Math.sin(phase*.65)*.018;
- g.save();g.translate(cx,cy+bob);g.rotate(lean);g.scale(scale,scale);
+ // Кузов гоночной машины неподвижен: убраны вертикальная тряска и наклон.
+ const bob=0,lean=0;
+ g.save();g.translate(cx,cy);g.scale(scale,scale);
  g.save();g.globalAlpha=.24;g.fillStyle='#071426';g.beginPath();g.ellipse(0,53,53,13,0,0,Math.PI*2);g.fill();g.restore();
  for(let i=0;i<3;i++){g.save();g.globalAlpha=.16-i*.035;g.fillStyle='#d9f7ff';g.beginPath();g.ellipse(Math.sin(phase*.8+i)*5,66+i*10,8+i*3,13+i*4,0,0,Math.PI*2);g.fill();g.restore();}
  for(const side of [-1,1]){g.save();g.translate(side*43,22);g.fillStyle='#080d18';g.beginPath();g.roundRect(-10,-29,21,68,7);g.fill();g.fillStyle='#38465a';g.fillRect(-6,-22,13,52);g.strokeStyle='#9aa9bc';g.lineWidth=2;for(let k=-1;k<=2;k++){g.beginPath();g.moveTo(-6,k*12);g.lineTo(6,k*12+5);g.stroke();}g.restore();}
