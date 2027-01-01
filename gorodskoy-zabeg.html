@@ -554,7 +554,7 @@ function renderCostumeAssortment(){
   const buttonText=active?'✓ НАДЕТО':owned?'НАДЕТЬ':s.ads?('📺 '+s.ads+' РЕКЛАМА'):('КУПИТЬ · '+s.price+' 🪙');
   return '<div class="costume-card"><canvas width="150" height="116" data-costume-preview="'+s.id+'"></canvas><strong>'+s.icon+' '+s.name+'</strong><small>'+priceText+'</small><button type="button" data-costume="'+s.id+'">'+buttonText+'</button></div>';
  }).join('');
- host.querySelectorAll('canvas[data-costume-preview]').forEach(cv=>{const s=skins.find(x=>x.id===cv.dataset.costumePreview),g=cv.getContext('2d');const bg=g.createLinearGradient(0,0,150,116);bg.addColorStop(0,'#0c192b');bg.addColorStop(1,'#1c3550');g.fillStyle=bg;g.fillRect(0,0,150,116);g.strokeStyle='#4c7898';g.lineWidth=1;g.strokeRect(5,5,140,106);const vehicleIds=['car','plane','helicopter','motorcycle','ufo','tractor','train','firetruck','policecar','tank','bus','ambulance','taxi','truck','bicycle'];if(vehicleIds.includes(s.id)){g.save();g.translate(75,58);g.transform(1,0,-0.24,-0.72,0,0);g.translate(-75,-58);drawRobot(g,75,s.id==='tank'?-2:8,s.id==='tank'?.82:.62,s,0,false);g.restore();}else{drawRobot(g,75,s.id==='tank'?-2:8,s.id==='tank'?.82:.62,s,0,false);}});
+ host.querySelectorAll('canvas[data-costume-preview]').forEach(cv=>{const s=skins.find(x=>x.id===cv.dataset.costumePreview),g=cv.getContext('2d');const bg=g.createLinearGradient(0,0,150,116);bg.addColorStop(0,'#0c192b');bg.addColorStop(1,'#1c3550');g.fillStyle=bg;g.fillRect(0,0,150,116);g.strokeStyle='#4c7898';g.lineWidth=1;g.strokeRect(5,5,140,106);drawRobot(g,75,s.id==='tank'?-2:8,s.id==='tank'?.82:.62,s,0,false);});
  // Один обработчик на весь список: работает и после перерисовки карточек.
  host.onclick=e=>{
   const button=e.target.closest('button[data-costume]');
