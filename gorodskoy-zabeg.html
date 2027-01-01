@@ -1227,7 +1227,7 @@ function drawVehicleCostume(g,cx,top,scale,phase,kind){
   rr(-29,81,58,5,2,'#475569');
   rr(-27,43,6,8,2,'#fff7c2');rr(21,43,6,8,2,'#fff7c2');
   // Шашечки такси и табличка на крыше.
-  rr(-12,16,24,8,2,'#172554');g.fillStyle='#ffffff';g.font='bold 5px system-ui';g.textAlign='center';g.fillText('TAXI',0,22);
+  rr(-20,10,40,14,3,'#172554');rr(-17,12,34,10,2,'#fef08a');g.fillStyle='#172554';g.font='900 8px Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('TAXI',0,17);g.textBaseline='alphabetic';
   for(let x=-25;x<=25;x+=10){g.fillStyle=(x/10)%2===0?'#172554':'#fef08a';g.fillRect(x,53,10,4);}
   g.restore();
  }else if(kind==='truck'){
