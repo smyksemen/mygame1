@@ -370,6 +370,12 @@ body.bright-mode .shop-panel{background:linear-gradient(145deg,#101a37,#1b1740)!
 body.bright-mode .store-card,body.bright-mode .skin-card,body.bright-mode .item-picker,body.bright-mode .wardrobe-preview{background:linear-gradient(145deg,#132b4c,#171a39)!important;border-color:#45cfff!important;color:#f3f7ff!important}
 @media(prefers-reduced-motion:reduce){button,.store-card,.skin-card,.costume-card{transition:none!important}}
 
+/* Separate daily quests button and collapsible panel */
+#dailyQuests{display:none!important}
+#dailyQuests.open{display:grid!important}
+#dailyQuestsToggle{width:100%;background:linear-gradient(135deg,#ff9ecb,#a77af2)!important;box-shadow:0 5px 0 #8660c5!important;color:#fff}
+#dailyQuests .daily-quests-head{display:flex;flex-wrap:wrap}
+#dailyQuestsClose{margin-left:auto;padding:5px 11px;font-size:13px;background:linear-gradient(135deg,#ff91bc,#e65d9c)!important;box-shadow:0 3px 0 #b9437c!important}
 </style></head>
 <body>
 <main class="game">
@@ -380,8 +386,9 @@ body.bright-mode .store-card,body.bright-mode .skin-card,body.bright-mode .item-
     <div class="stat">РЕКОРД<strong id="best">0</strong></div>
   </div>
 
+  <button id="dailyQuestsToggle" type="button" aria-expanded="false" aria-controls="dailyQuests">📅 ЗАДАНИЯ</button>
   <section id="dailyQuests" aria-label="Ежедневные задания">
-    <div class="daily-quests-head"><strong id="dailyQuestHeading">🌟 ЗАДАНИЯ НА СЕГОДНЯ</strong><small id="dailyQuestDate"></small></div>
+    <div class="daily-quests-head"><strong id="dailyQuestHeading">🌟 ЗАДАНИЯ НА СЕГОДНЯ</strong><button id="dailyQuestsClose" type="button" aria-label="Закрыть задания">✕</button><small id="dailyQuestDate"></small></div>
     <div class="daily-quest-row"><div><b id="dailyQuestCoinsTitle">🪙 Собери монеты за один забег</b><small id="dailyQuestCoinsText">0 / 40</small><div class="daily-quest-track"><i id="dailyQuestCoinsBar"></i></div></div><button type="button" data-quest-claim="coins" id="dailyQuestCoinsClaim">+50 🪙</button></div>
     <div class="daily-quest-row"><div><b id="dailyQuestScoreTitle">🏃 Набери очки за один забег</b><small id="dailyQuestScoreText">0 / 500</small><div class="daily-quest-track"><i id="dailyQuestScoreBar"></i></div></div><button type="button" data-quest-claim="score" id="dailyQuestScoreClaim">+50 🪙</button></div>
     <div class="daily-quest-row"><div><b id="dailyQuestTimeTitle">⏱️ Продержись нужное время за один забег</b><small id="dailyQuestTimeText">0:00 / 2:00</small><div class="daily-quest-track"><i id="dailyQuestTimeBar"></i></div></div><button type="button" data-quest-claim="time" id="dailyQuestTimeClaim">+50 🪙</button></div>
@@ -1871,6 +1878,8 @@ document.querySelectorAll('[data-coin-pack]').forEach(button=>button.addEventLis
  setTimeout(()=>{button.textContent='ПОЛУЧИТЬ В ДЕМО';button.disabled=false;},1800);
 }));
 $('settingsToggle').onclick=()=>{$('settingsModal').style.display='grid';};
+$('dailyQuestsToggle').onclick=()=>{const panel=$('dailyQuests'),open=!panel.classList.contains('open');panel.classList.toggle('open',open);$('dailyQuestsToggle').setAttribute('aria-expanded',String(open));if(open)refreshDailyQuests();};
+$('dailyQuestsClose').onclick=()=>{$('dailyQuests').classList.remove('open');$('dailyQuestsToggle').setAttribute('aria-expanded','false');};
 $('settingsClose').onclick=()=>{$('settingsModal').style.display='none';};
 $('settingsModal').addEventListener('click',e=>{if(e.target===$('settingsModal'))$('settingsModal').style.display='none';});$('shopToggle').onclick=()=>{$('shopPanel').classList.toggle('open');if($('shopPanel').classList.contains('open'))renderWardrobe();};
 $('shopClose').onclick=()=>$('shopPanel').classList.remove('open');
