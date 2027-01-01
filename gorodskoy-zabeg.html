@@ -381,11 +381,11 @@ body.bright-mode .store-card,body.bright-mode .skin-card,body.bright-mode .item-
   </div>
 
   <section id="dailyQuests" aria-label="Ежедневные задания">
-    <div class="daily-quests-head"><strong>🌟 ЕЖЕДНЕВНЫЕ ЗАДАНИЯ</strong><small id="dailyQuestDate"></small></div>
-    <div class="daily-quest-row"><div><b>🪙 Собери 30 монет за один забег</b><small id="dailyQuestCoinsText">0 / 30</small><div class="daily-quest-track"><i id="dailyQuestCoinsBar"></i></div></div><button type="button" data-quest-claim="coins" id="dailyQuestCoinsClaim">+50 🪙</button></div>
-    <div class="daily-quest-row"><div><b>🏃 Набери 400 очков за один забег</b><small id="dailyQuestScoreText">0 / 400</small><div class="daily-quest-track"><i id="dailyQuestScoreBar"></i></div></div><button type="button" data-quest-claim="score" id="dailyQuestScoreClaim">+50 🪙</button></div>
-    <div class="daily-quest-row"><div><b>⏱️ Продержись 3 минуты за один забег</b><small id="dailyQuestTimeText">0:00 / 3:00</small><div class="daily-quest-track"><i id="dailyQuestTimeBar"></i></div></div><button type="button" data-quest-claim="time" id="dailyQuestTimeClaim">+50 🪙</button></div>
-    <small class="daily-quest-footer">Выполняй задания каждый день и забирай награды!</small>
+    <div class="daily-quests-head"><strong id="dailyQuestHeading">🌟 ЗАДАНИЯ НА СЕГОДНЯ</strong><small id="dailyQuestDate"></small></div>
+    <div class="daily-quest-row"><div><b id="dailyQuestCoinsTitle">🪙 Собери монеты за один забег</b><small id="dailyQuestCoinsText">0 / 40</small><div class="daily-quest-track"><i id="dailyQuestCoinsBar"></i></div></div><button type="button" data-quest-claim="coins" id="dailyQuestCoinsClaim">+50 🪙</button></div>
+    <div class="daily-quest-row"><div><b id="dailyQuestScoreTitle">🏃 Набери очки за один забег</b><small id="dailyQuestScoreText">0 / 500</small><div class="daily-quest-track"><i id="dailyQuestScoreBar"></i></div></div><button type="button" data-quest-claim="score" id="dailyQuestScoreClaim">+50 🪙</button></div>
+    <div class="daily-quest-row"><div><b id="dailyQuestTimeTitle">⏱️ Продержись нужное время за один забег</b><small id="dailyQuestTimeText">0:00 / 2:00</small><div class="daily-quest-track"><i id="dailyQuestTimeBar"></i></div></div><button type="button" data-quest-claim="time" id="dailyQuestTimeClaim">+50 🪙</button></div>
+    <small class="daily-quest-footer">Каждый день новые задания! За каждое — 50 монет.</small>
   </section>
 
 <section class="shop-panel" id="shopPanel">
@@ -690,18 +690,32 @@ setInterval(refreshDailyAdUi,1000);
 // Ежедневные задания: сохраняется лучший результат одного забега за день.
 const DAILY_QUEST_KEY='city-run-daily-quests';
 const dailyQuestToday=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
+const WEEKLY_QUESTS=[
+ {day:'ВОСКРЕСЕНЬЕ',coins:50,score:600,seconds:210},
+ {day:'ПОНЕДЕЛЬНИК',coins:40,score:500,seconds:120},
+ {day:'ВТОРНИК',coins:35,score:450,seconds:150},
+ {day:'СРЕДА',coins:45,score:550,seconds:180},
+ {day:'ЧЕТВЕРГ',coins:50,score:600,seconds:210},
+ {day:'ПЯТНИЦА',coins:55,score:650,seconds:240},
+ {day:'СУББОТА',coins:60,score:700,seconds:240}
+];
+function getTodayQuestDefs(){return WEEKLY_QUESTS[new Date().getDay()];}
 let dailyQuestState={date:dailyQuestToday(),bestRunCoins:0,bestRun:0,bestRunSeconds:0,claimed:[]};
 let dailyRunCoins=0,dailyRunSeconds=0;
 try{const saved=JSON.parse(localStorage.getItem(DAILY_QUEST_KEY)||'null');if(saved&&saved.date===dailyQuestToday())dailyQuestState={...dailyQuestState,...saved};}catch(e){}
 function saveDailyQuests(){try{localStorage.setItem(DAILY_QUEST_KEY,JSON.stringify(dailyQuestState));}catch(e){}}
 function refreshDailyQuests(){
  if(dailyQuestState.date!==dailyQuestToday()){dailyQuestState={date:dailyQuestToday(),bestRunCoins:0,bestRun:0,bestRunSeconds:0,claimed:[]};dailyRunCoins=0;dailyRunSeconds=0;saveDailyQuests();}
- const defs=[['coins',Math.min(30,dailyQuestState.bestRunCoins),30],['score',Math.min(400,dailyQuestState.bestRun),400],['time',Math.min(180,Math.floor(dailyQuestState.bestRunSeconds)),180]];
+ const config=getTodayQuestDefs();
+ const defs=[['coins',Math.min(config.coins,dailyQuestState.bestRunCoins),config.coins],['score',Math.min(config.score,dailyQuestState.bestRun),config.score],['time',Math.min(config.seconds,Math.floor(dailyQuestState.bestRunSeconds)),config.seconds]];
  const suffix={coins:'Coins',score:'Score',time:'Time'};
- for(const [id,value,target] of defs){const name=suffix[id],text=$('dailyQuest'+name+'Text'),bar=$('dailyQuest'+name+'Bar'),button=$('dailyQuest'+name+'Claim');if(text)text.textContent=id==='time'?Math.floor(value/60)+':'+String(value%60).padStart(2,'0')+' / 3:00':value+' / '+target;if(bar)bar.style.width=(value/target*100)+'%';if(button){const done=value>=target,claimed=dailyQuestState.claimed.includes(id);button.disabled=!done||claimed;button.textContent=claimed?'✓ ЗАБРАНО':done?'ЗАБРАТЬ +50 🪙':'+50 🪙';}}
- const date=$('dailyQuestDate');if(date)date.textContent='Обновление каждый день';
+ const heading=$('dailyQuestHeading');if(heading)heading.textContent='🌟 ЗАДАНИЯ: '+config.day;
+ const titles={coins:'🪙 Собери '+config.coins+' монет за один забег',score:'🏃 Набери '+config.score+' очков за один забег',time:'⏱️ Продержись '+Math.floor(config.seconds/60)+' мин. '+(config.seconds%60?config.seconds%60+' сек.':'')+' за один забег'};
+ for(const id of Object.keys(titles)){const title=$('dailyQuest'+suffix[id]+'Title');if(title)title.textContent=titles[id];}
+ for(const [id,value,target] of defs){const name=suffix[id],text=$('dailyQuest'+name+'Text'),bar=$('dailyQuest'+name+'Bar'),button=$('dailyQuest'+name+'Claim');if(text)text.textContent=id==='time'?Math.floor(value/60)+':'+String(value%60).padStart(2,'0')+' / '+Math.floor(target/60)+':'+String(target%60).padStart(2,'0'):value+' / '+target;if(bar)bar.style.width=(value/target*100)+'%';if(button){const done=value>=target,claimed=dailyQuestState.claimed.includes(id);button.disabled=!done||claimed;button.textContent=claimed?'✓ ЗАБРАНО':done?'ЗАБРАТЬ +50 🪙':'+50 🪙';}}
+ const date=$('dailyQuestDate');if(date)date.textContent='Обновление в полночь';
 }
-document.querySelectorAll('[data-quest-claim]').forEach(button=>button.addEventListener('click',()=>{refreshDailyQuests();const id=button.dataset.questClaim;const targets={coins:dailyQuestState.bestRunCoins>=30,score:dailyQuestState.bestRun>=400,time:dailyQuestState.bestRunSeconds>=180};if(!targets[id]||dailyQuestState.claimed.includes(id))return;dailyQuestState.claimed.push(id);coins+=50;saveDailyQuests();saveShop();update();refreshDailyQuests();showShopNotice('🎉 +50 монет за ежедневное задание!');}));
+document.querySelectorAll('[data-quest-claim]').forEach(button=>button.addEventListener('click',()=>{refreshDailyQuests();const id=button.dataset.questClaim,config=getTodayQuestDefs();const targets={coins:dailyQuestState.bestRunCoins>=config.coins,score:dailyQuestState.bestRun>=config.score,time:dailyQuestState.bestRunSeconds>=config.seconds};if(!targets[id]||dailyQuestState.claimed.includes(id))return;dailyQuestState.claimed.push(id);coins+=50;saveDailyQuests();saveShop();update();refreshDailyQuests();showShopNotice('🎉 +50 монет за задание!');}));
 function trackDailyQuestScore(){const value=Math.floor(score);if(value>dailyQuestState.bestRun){dailyQuestState.bestRun=value;saveDailyQuests();refreshDailyQuests();}}
 function trackDailyQuestCoins(){if(dailyRunCoins>dailyQuestState.bestRunCoins){dailyQuestState.bestRunCoins=dailyRunCoins;saveDailyQuests();refreshDailyQuests();}}
 function trackDailyQuestTime(){if(dailyRunSeconds>dailyQuestState.bestRunSeconds){dailyQuestState.bestRunSeconds=dailyRunSeconds;saveDailyQuests();refreshDailyQuests();}}
