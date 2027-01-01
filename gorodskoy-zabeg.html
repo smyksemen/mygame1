@@ -1085,10 +1085,10 @@ function drawVehicleCostume(g,cx,top,scale,phase,kind){
   g.fillStyle='#ffffff';g.beginPath();g.arc(-24,46,1.5,0,Math.PI*2);g.arc(24,46,1.5,0,Math.PI*2);g.fill();
   // Маячок с красной и синей секциями, мигающими попеременно.
   rr(-20,17,40,6,2,'#172033');rr(-17,12,15,7,2,'#005bff');rr(2,12,15,7,2,'#ef4444');
-  g.globalAlpha=.45+.55*Math.abs(Math.sin(phase*1.8));
-  g.fillStyle=Math.sin(phase*1.8)>=0?'#168bff':'#ff3045';
+  g.globalAlpha=.45+.55*Math.abs(Math.sin(phase*0.65));
+  g.fillStyle=Math.sin(phase*0.65)>=0?'#168bff':'#ff3045';
   g.beginPath();g.ellipse(-9.5,15.5,8,5,0,0,Math.PI*2);g.fill();
-  g.fillStyle=Math.sin(phase*1.8)<0?'#168bff':'#ff3045';
+  g.fillStyle=Math.sin(phase*0.65)<0?'#168bff':'#ff3045';
   g.beginPath();g.ellipse(9.5,15.5,8,5,0,0,Math.PI*2);g.fill();g.globalAlpha=1;
   // Надпись на передней части и блики кузова.
   g.fillStyle='#ffffff';g.font='bold 6px system-ui';g.textAlign='center';g.fillText('POLICE',0,75);
