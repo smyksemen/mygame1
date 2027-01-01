@@ -492,7 +492,7 @@ body.bright-mode .store-card,body.bright-mode .skin-card,body.bright-mode .item-
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
 let brightMode=false;try{brightMode=localStorage.getItem('city-run-bright-mode')==='1'}catch(e){}document.body.classList.toggle('bright-mode',brightMode);const brightnessButton=$('brightnessToggle');if(brightnessButton){brightnessButton.setAttribute('aria-pressed',String(brightMode));brightnessButton.textContent=brightMode?'🌙 ЯРКО':'🌤 НЕЯРКО';}
  const originalFillText=ctx.fillText.bind(ctx),originalStrokeText=ctx.strokeText.bind(ctx);ctx.fillText=(value,...args)=>{if(String(value)==='undefined')return;return originalFillText(value,...args);};ctx.strokeText=(value,...args)=>{if(String(value)==='undefined')return;return originalStrokeText(value,...args);};
-let audioContext=null,muted=false,musicTimer=null;
+let audioContext=null,muted=false,musicTimer=null,musicQueue=[],lastMusicTrack=-1,currentMusicTrack=-1;
 let maxHearts=3,bonusHeart=false,magnetInventory=0,shieldInventory=0,lightningInventory=0,extraLaneInventory=0,extraLaneTimer=0;
 let rainbowBoxCount=0;
 let lastScoreTime=0;
@@ -771,8 +771,47 @@ function heartLostSfx(){
  if(audioContext.state==='suspended')audioContext.resume().then(play).catch(()=>{});
  else play();
 }
+const gameMusicTracks=[
+ {name:'City',wave:'triangle',bassWave:'sine',tempo:260,melody:[64,67,71,67,64,62,64,67,69,71,74,71,69,67,64,62],bass:[40,43,45,43]},
+ {name:'Neon',wave:'square',bassWave:'triangle',tempo:190,melody:[72,76,79,84,79,76,74,79,83,86,83,79,76,79,84,88],bass:[36,36,43,38]},
+ {name:'Space',wave:'sine',bassWave:'sine',tempo:340,melody:[60,67,72,79,76,72,67,64,60,64,67,72,74,72,67,64],bass:[36,43,40,43]},
+ {name:'Tropical',wave:'triangle',bassWave:'sine',tempo:280,melody:[67,72,74,76,74,72,67,64,69,72,76,79,76,72,69,67],bass:[43,43,48,45]},
+ {name:'Rock',wave:'sawtooth',bassWave:'triangle',tempo:220,melody:[64,64,67,69,71,69,67,64,62,62,66,69,74,71,69,66],bass:[40,40,43,45]},
+ {name:'Retro',wave:'square',bassWave:'square',tempo:210,melody:[72,72,79,76,72,79,84,79,74,74,81,78,74,81,86,81],bass:[36,43,38,45]},
+ {name:'Racing',wave:'sawtooth',bassWave:'sine',tempo:175,melody:[76,79,81,83,86,83,81,79,76,81,84,88,86,84,81,79],bass:[40,40,43,45]},
+ {name:'Calm',wave:'sine',bassWave:'sine',tempo:360,melody:[69,72,76,72,69,67,64,67,72,76,79,76,72,69,67,64],bass:[45,40,43,40]}
+];
+function nextMusicTrack(){
+ if(!musicQueue.length){
+  musicQueue=gameMusicTracks.map((_,index)=>index);
+  for(let i=musicQueue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[musicQueue[i],musicQueue[j]]=[musicQueue[j],musicQueue[i]];}
+  if(musicQueue.length>1&&musicQueue[0]===lastMusicTrack)[musicQueue[0],musicQueue[1]]=[musicQueue[1],musicQueue[0]];
+ }
+ const chosen=musicQueue.shift();
+ lastMusicTrack=chosen;currentMusicTrack=chosen;
+ return gameMusicTracks[chosen];
+}
 function stopMusic(){if(musicTimer)clearInterval(musicTimer);musicTimer=null}
-function music(){stopMusic();if(!audioContext||muted)return;const melody=[392,440,523,440,392,330,349,392,440,523,587,523,440,392,349,330],bass=[131,147,165,147];let i=0;musicTimer=setInterval(()=>{if(running&&!paused&&!muted){const step=i%16;beep(melody[step],.24,'triangle',.022);if(step%4===0){beep(bass[Math.floor(step/4)],.42,'sine',.026);beep(melody[step]*1.5,.18,'sine',.009);}if(step%2===0)beep(95,.07,'sine',.009);i++;}},300)}
+function music(newRound=false){
+ stopMusic();
+ if(newRound||currentMusicTrack<0)nextMusicTrack();
+ if(!audioContext||muted||currentMusicTrack<0)return;
+ const track=gameMusicTracks[currentMusicTrack],toHz=n=>440*Math.pow(2,(n-69)/12);
+ let i=0;
+ musicTimer=setInterval(()=>{
+  if(running&&!paused&&!muted){
+   const step=i%track.melody.length,note=track.melody[step];
+   if(note)beep(toHz(note),track.tempo/1000*.82,track.wave,.022);
+   if(step%4===0){
+    const bass=track.bass[Math.floor(step/4)%track.bass.length];
+    beep(toHz(bass),track.tempo/1000*1.55,track.bassWave,.025);
+    if(track.name==='Rock'||track.name==='Racing')beep(toHz(note+12),track.tempo/1000*.48,'triangle',.009);
+   }
+   if(step%2===0)beep(track.name==='Space'?110:track.name==='Calm'?82:95,.065,'sine',.008);
+   i++;
+  }
+ },track.tempo);
+}
 function drawDragon(g,cx,top,scale,phase,ducked){
  const bob=Math.sin(phase)*2, flap=Math.sin(phase*1.8)*.22;
  const dark='#3b160e',edge='#521b10',green='#b83d16',light='#f07824',belly='#e9a34b';
@@ -1812,7 +1851,7 @@ function start(){
  if(dailyQuestState.date!==dailyQuestToday())refreshDailyQuests();
  dailyRunCoins=0;dailyRunSeconds=0;
  cancelAnimationFrame(raf);lastScoreTime=0;if(autoSpeedMode){autoSpeed=2;autoSpeedTick=0;speedMultiplier=2;}else{speedMultiplier=selectedSpeed;}audio();hearts=maxHearts;x=1;target=1;playerLane=1;extraLaneTimer=0;jump=0;vy=0;jumpLandingProtection=0;duck=0;falling=false;fallY=0;magnetTimer=0;shieldCharges=equippedSkin==='rainbow'?1:0;elementCooldown=0;elementProjectile=null;bossShot=null;rainbowTimer=0;nextPowerupScore=Infinity;nextHeartScore=Infinity;items=[];snowball=null;nextSnowballScore=Infinity;score=0;if(savedRun){countryTourIndex=Math.max(-1,Math.min(countryTour.length-1,savedRun.countryTourIndex));currentWorld=savedRun.world||'city';nextMilestone=150;}else{countryTourIndex=-1;currentWorld='city';nextMilestone=150;}nextRoadDisappearScore=Infinity;roadGoneTimer=0;boss=null;nextBossScore=Infinity;bossMessageTimer=0;frame=0;tick=0;cityBannerTimer=0;cityBannerName='';nextSignScore=10;nextCoinBatchScore=50;coinSpawnQueue=0;coinSpawnTick=0;coinPatternIndex=0;obstacleSpawnTick=0;dragonCollectTimer=0;items=[];nextLaneClosure=Infinity;rightLanePhase='none';rightLaneTimer=0;closedLane=2;closedLane2=-1;lastClosedLane=-1;laneClosureCooldown=0;running=true;paused=false;held=0;
- $('overlay').style.display='none';$('reviveAd').style.setProperty('display','none','important');$('chooseCostume').style.display='';$('adStatus').style.display='none';$('start').style.display='block';$('pause').textContent='Ⅱ ПАУЗА';startSfx();music();draw();update();loop();
+ $('overlay').style.display='none';$('reviveAd').style.setProperty('display','none','important');$('chooseCostume').style.display='';$('adStatus').style.display='none';$('start').style.display='block';$('pause').textContent='Ⅱ ПАУЗА';startSfx();music(true);draw();update();loop();
 }
 function move(d){
  if(!running||paused||falling)return;
