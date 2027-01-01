@@ -772,14 +772,14 @@ function heartLostSfx(){
  else play();
 }
 const gameMusicTracks=[
- {name:'City',wave:'triangle',bassWave:'sine',tempo:260,melody:[64,67,71,67,64,62,64,67,69,71,74,71,69,67,64,62],bass:[40,43,45,43]},
- {name:'Neon',wave:'square',bassWave:'triangle',tempo:190,melody:[72,76,79,84,79,76,74,79,83,86,83,79,76,79,84,88],bass:[36,36,43,38]},
- {name:'Space',wave:'sine',bassWave:'sine',tempo:340,melody:[60,67,72,79,76,72,67,64,60,64,67,72,74,72,67,64],bass:[36,43,40,43]},
- {name:'Tropical',wave:'triangle',bassWave:'sine',tempo:280,melody:[67,72,74,76,74,72,67,64,69,72,76,79,76,72,69,67],bass:[43,43,48,45]},
- {name:'Rock',wave:'sawtooth',bassWave:'triangle',tempo:220,melody:[64,64,67,69,71,69,67,64,62,62,66,69,74,71,69,66],bass:[40,40,43,45]},
- {name:'Retro',wave:'square',bassWave:'square',tempo:210,melody:[72,72,79,76,72,79,84,79,74,74,81,78,74,81,86,81],bass:[36,43,38,45]},
- {name:'Racing',wave:'sawtooth',bassWave:'sine',tempo:175,melody:[76,79,81,83,86,83,81,79,76,81,84,88,86,84,81,79],bass:[40,40,43,45]},
- {name:'Calm',wave:'sine',bassWave:'sine',tempo:360,melody:[69,72,76,72,69,67,64,67,72,76,79,76,72,69,67,64],bass:[45,40,43,40]}
+ {name:'City',wave:'triangle',bassWave:'sine',tempo:240,melody:[64,null,64,null,67,null,64,null,69,null,67,null,64,null,62,null],bass:[40,null,null,null,43,null,null,null,45,null,null,null,43,null,null,null],drums:['K','','h','','S','','h','K','K','','h','','S','','h','']},
+ {name:'Neon',wave:'square',bassWave:'sawtooth',tempo:125,melody:[72,null,79,84,null,79,76,null,83,null,86,83,null,79,88,null],bass:[36,null,36,null,43,null,36,null,38,null,38,null,45,null,38,null],drums:['K','h','h','K','S','h','K','h','K','h','h','K','S','h','K','h']},
+ {name:'Space',wave:'sine',bassWave:'sine',tempo:390,melody:[60,null,null,67,null,null,72,null,null,79,null,null,76,null,null,null],bass:[36,null,null,null,null,null,43,null,null,null,null,null,40,null,null,null],drums:['','','','','h','','','','','','','h','','','','']},
+ {name:'Tropical',wave:'triangle',bassWave:'sine',tempo:205,melody:[67,null,72,74,null,72,76,null,74,null,72,67,null,69,72,null],bass:[43,null,null,43,null,null,48,null,45,null,null,45,null,null,48,null],drums:['K','','h','K','','h','S','','K','','h','K','','h','S','']},
+ {name:'Rock',wave:'sawtooth',bassWave:'triangle',tempo:185,melody:[64,64,null,64,67,null,69,67,71,71,null,71,69,null,67,64],bass:[40,40,null,40,43,43,null,43,45,45,null,45,43,43,null,43],drums:['K','','S','K','K','','S','','K','','S','K','K','','S','']},
+ {name:'Retro',wave:'square',bassWave:'square',tempo:145,melody:[72,72,null,79,76,null,72,84,null,79,79,null,74,74,null,86],bass:[36,null,36,null,43,null,43,null,38,null,38,null,45,null,45,null],drums:['K','h','','h','S','h','','h','K','h','','h','S','h','','h']},
+ {name:'Racing',wave:'sawtooth',bassWave:'sawtooth',tempo:105,melody:[76,79,81,83,86,83,81,79,76,81,84,88,86,84,81,79],bass:[40,null,40,null,43,null,43,null,45,null,45,null,43,null,43,null],drums:['K','K','h','K','S','K','h','K','K','K','h','K','S','K','h','K']},
+ {name:'Calm',wave:'sine',bassWave:'sine',tempo:430,melody:[69,null,null,null,72,null,null,null,76,null,null,null,72,null,null,null],bass:[45,null,null,null,null,null,null,null,40,null,null,null,null,null,null,null],drums:['','','','','','','h','','','','','','','','h','']}
 ];
 function nextMusicTrack(){
  if(!musicQueue.length){
@@ -800,14 +800,12 @@ function music(newRound=false){
  let i=0;
  musicTimer=setInterval(()=>{
   if(running&&!paused&&!muted){
-   const step=i%track.melody.length,note=track.melody[step];
-   if(note)beep(toHz(note),track.tempo/1000*.82,track.wave,.022);
-   if(step%4===0){
-    const bass=track.bass[Math.floor(step/4)%track.bass.length];
-    beep(toHz(bass),track.tempo/1000*1.55,track.bassWave,.025);
-    if(track.name==='Rock'||track.name==='Racing')beep(toHz(note+12),track.tempo/1000*.48,'triangle',.009);
-   }
-   if(step%2===0)beep(track.name==='Space'?110:track.name==='Calm'?82:95,.065,'sine',.008);
+   const step=i%16,note=track.melody[step],bass=track.bass[step],drum=track.drums[step];
+   if(note!==null)beep(toHz(note),track.tempo/1000*.88,track.wave,.026);
+   if(bass!==null)beep(toHz(bass),track.tempo/1000*1.65,track.bassWave,.032);
+   if(drum.includes('K'))beep(65,.12,'sine',.075);
+   if(drum.includes('S')){beep(185,.075,'square',.035);beep(920,.035,'triangle',.012);}
+   if(drum.includes('h'))beep(1250,.035,'square',.009);
    i++;
   }
  },track.tempo);
