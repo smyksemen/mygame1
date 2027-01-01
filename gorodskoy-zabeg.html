@@ -1167,13 +1167,13 @@ function drawVehicleCostume(g,cx,top,scale,phase,kind){
   rr(-29,23,35,34,6,'#94a3b8');rr(-27,25,31,30,4,'#f8fafc');glass(-23,29,23,17,3);
   rr(8,53,19,22,3,'#e2e8f0');rr(11,57,13,14,2,'#f8fafc');
   rr(-5,58,10,22,2,'#ef4444');rr(-11,64,22,10,2,'#ef4444');
-  // Мигалки расположены по центру крыши кабины и медленно мигают попеременно.
-  rr(-24,15,25,6,2,'#334155');
-  const ambulanceFlash=Math.sin(phase*0.32);
-  g.save();g.globalAlpha=.45+.55*Math.abs(ambulanceFlash);g.shadowBlur=8;
-  g.shadowColor=ambulanceFlash>=0?'#ef4444':'#3b82f6';
-  rr(-20,10,10,7,2,ambulanceFlash>=0?'#ff3030':'#ef4444');
-  rr(-9,10,10,7,2,ambulanceFlash<0?'#168bff':'#3b82f6');
+  // Яркие красно-синие мигалки, мигают немного быстрее.
+  rr(-24,15,25,6,2,'#1e293b');
+  const ambulanceFlash=Math.sin(phase*0.48);
+  g.save();g.globalAlpha=.72+.28*Math.abs(ambulanceFlash);g.shadowBlur=14;
+  g.shadowColor=ambulanceFlash>=0?'#ff001e':'#006bff';
+  rr(-20,10,10,7,2,ambulanceFlash>=0?'#ff1028':'#ff1744');
+  rr(-9,10,10,7,2,ambulanceFlash<0?'#006bff':'#168bff');
   g.restore();
   rr(-30,82,60,5,2,'#475569');rr(-27,46,5,7,2,'#fff7c2');rr(22,46,5,7,2,'#fff7c2');
   g.restore();
