@@ -519,7 +519,7 @@ const skins=[
 {id:'bus',name:'Автобус',price:600,color:'#facc15',head:'#fef08a',icon:'🚌'},
 {id:'ambulance',name:'Скорая помощь',price:650,color:'#f8fafc',head:'#dbeafe',icon:'🚑'},
 {id:'taxi',name:'Такси',price:550,color:'#facc15',head:'#fef08a',icon:'🚕'},
-{id:'truck',name:'Грузовик',price:700,color:'#f97316',head:'#fed7aa',icon:'🚚'},
+{id:'truck',name:'Фура',price:700,color:'#f97316',head:'#fed7aa',icon:'🚛'},
 {id:'bicycle',name:'Велосипед',price:450,color:'#22c55e',head:'#bbf7d0',icon:'🚲'}
 ];
 let ownedSkins=['default'],equippedSkin='default';
@@ -1228,32 +1228,38 @@ function drawVehicleCostume(g,cx,top,scale,phase,kind){
   g.restore();
  }else if(kind==='truck'){
   g.save();
-  // Фура: высокий полуприцеп с массивными задними дверями.
-  rr(-40,13,80,73,7,'#7c2d12');
-  rr(-37,15,74,68,5,grad(-37,15,37,83,[[0,'#f8fafc'],[.22,'#e2e8f0'],[.7,'#cbd5e1'],[1,'#64748b']]));
-  // Верхняя кромка и боковые защитные стойки полуприцепа.
-  rr(-38,15,76,5,2,'#475569');rr(-39,19,4,59,2,'#94a3b8');rr(35,19,4,59,2,'#94a3b8');
-  // Две большие створки задних дверей.
-  rr(-31,23,62,52,3,'#475569');
-  rr(-29,25,28,48,2,grad(-29,25,-1,73,[[0,'#ffffff'],[.45,'#e2e8f0'],[1,'#94a3b8']]));
-  rr(1,25,28,48,2,grad(1,25,29,73,[[0,'#ffffff'],[.45,'#e2e8f0'],[1,'#94a3b8']]));
-  // Вертикальные рёбра и запоры дверей.
+  // Полуприцеп виден позади кабины; фура обращена передом к игроку.
+  rr(-30,3,60,58,7,'#64748b');
+  rr(-27,5,54,54,5,grad(-27,5,27,59,[[0,'#ffffff'],[.25,'#e2e8f0'],[.72,'#cbd5e1'],[1,'#94a3b8']]));
+  rr(-25,9,50,3,1,'#f8fafc');rr(-25,52,50,4,1,'#475569');
+  // Боковые рёбра длинного прицепа.
   g.strokeStyle='#94a3b8';g.lineWidth=1.5;
-  for(let xx=-24;xx<=24;xx+=6){g.beginPath();g.moveTo(xx,28);g.lineTo(xx,70);g.stroke();}
-  rr(-3,34,6,31,2,'#475569');rr(-1,37,2,25,1,'#e2e8f0');
-  for(const yy of [34,62]){rr(-5,yy,10,3,1,'#334155');}
-  // Задние фонари, светоотражающая полоса и надпись.
-  rr(-38,65,6,14,2,'#7f1d1d');rr(32,65,6,14,2,'#7f1d1d');
-  rr(-37,66,4,6,1,'#ff3030');rr(33,66,4,6,1,'#ff3030');
-  rr(-37,73,4,5,1,'#fbbf24');rr(33,73,4,5,1,'#fbbf24');
-  rr(-29,76,58,3,1,'#facc15');
-  // Широкий бампер и номерная табличка.
-  rr(-40,81,80,7,2,'#334155');rr(-34,82,68,3,1,'#64748b');
-  rr(-12,81,24,6,1,'#f8fafc');g.fillStyle='#172554';g.font='bold 4px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('07-NT-24',0,84);g.textBaseline='alphabetic';
-  // Несколько пар больших колёс под полуприцепом.
-  for(const yy of [88,96]){wheel(-27,yy,9);wheel(27,yy,9);}
-  // Нижняя часть тягача, видимая под прицепом.
-  rr(-17,88,34,9,3,'#dc2626');rr(-13,89,26,5,2,'#991b1b');
+  for(let xx=-21;xx<=21;xx+=7){g.beginPath();g.moveTo(xx,13);g.lineTo(xx,48);g.stroke();}
+  // Контур и колёса полуприцепа.
+  rr(-34,42,7,23,3,'#334155');rr(27,42,7,23,3,'#334155');
+  wheel(-29,66,8);wheel(29,66,8);
+  // Шасси и сцепка.
+  rr(-20,59,40,9,3,'#334155');rr(-7,62,14,8,2,'#64748b');
+  // Передняя кабина тягача, крупная и хорошо различимая.
+  wheel(-25,88,11);wheel(25,88,11);
+  rr(-29,54,58,39,8,'#9a3412');
+  rr(-27,52,54,39,7,grad(-27,52,27,91,[[0,'#fdba74'],[.24,'#f97316'],[.7,'#ea580c'],[1,'#9a3412']]));
+  // Большое лобовое стекло и стойки кабины.
+  rr(-23,55,46,20,5,'#7c2d12');
+  glass(-20,57,40,16,4);
+  g.strokeStyle='#fed7aa';g.lineWidth=1.5;g.beginPath();g.moveTo(0,57);g.lineTo(0,73);g.stroke();
+  // Капот, решётка радиатора и фары спереди.
+  rr(-22,76,44,8,3,'#c2410c');
+  rr(-13,78,26,10,3,'#334155');
+  g.strokeStyle='#94a3b8';g.lineWidth=1;
+  for(let yy=80;yy<=85;yy+=2){g.beginPath();g.moveTo(-10,yy);g.lineTo(10,yy);g.stroke();}
+  rr(-26,77,7,8,2,'#fff7c2');rr(19,77,7,8,2,'#fff7c2');
+  rr(-29,87,58,6,2,'#334155');rr(-22,88,9,2,1,'#cbd5e1');rr(13,88,9,2,1,'#cbd5e1');
+  // Зеркала и верхние габаритные огни.
+  rr(-34,60,7,4,2,'#475569');rr(27,60,7,4,2,'#475569');
+  rr(-18,49,7,4,2,'#fef08a');rr(11,49,7,4,2,'#fef08a');
+  // Надпись на передней решётке.
+  g.fillStyle='#f8fafc';g.font='bold 5px Arial';g.textAlign='center';g.fillText('FURA',0,94);
   g.restore(); }else if(kind==='bicycle'){
   g.save();
   for(const x of [-25,25]){g.strokeStyle='#26384f';g.lineWidth=4;g.beginPath();g.arc(x,82,17,0,Math.PI*2);g.stroke();g.strokeStyle='#94a3b8';g.lineWidth=1.5;for(let k=0;k<8;k++){const a=k*Math.PI/4;g.beginPath();g.moveTo(x,82);g.lineTo(x+Math.cos(a)*16,82+Math.sin(a)*16);g.stroke();}}
