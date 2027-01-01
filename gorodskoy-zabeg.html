@@ -1227,12 +1227,44 @@ function drawVehicleCostume(g,cx,top,scale,phase,kind){
   g.fillStyle='#172554';g.font='900 10px Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('07-NT-24',0,72.5,54);g.textBaseline='alphabetic';
   g.restore();
  }else if(kind==='truck'){
-  g.save();wheel(-22,88,12);wheel(24,88,12);
-  rr(-34,48,68,37,5,'#9a3412');rr(-32,45,64,37,4,grad(-31,45,31,82,[[0,'#fdba74'],[.35,'#f97316'],[1,'#9a3412']]));
-  rr(-29,23,34,38,6,'#9a3412');rr(-27,25,30,34,4,grad(-26,25,2,59,[[0,'#fed7aa'],[.45,'#fb923c'],[1,'#c2410c']]));
-  glass(-22,29,21,18,3);rr(-30,64,60,5,2,'#fff7ed');rr(-30,73,60,4,2,'#fbbf24');
-  rr(12,57,17,17,3,'#c2410c');rr(15,60,11,11,2,'#fdba74');
-  rr(-28,82,57,5,2,'#334155');g.restore();
+  // Маленький самосвал: кабина впереди, кузов с песком и подвижным задним бортом.
+  g.save();
+  wheel(-22,88,12);wheel(24,88,12);
+  // Кабина остаётся впереди кузова.
+  rr(-29,22,58,40,7,'#9a3412');
+  rr(-27,24,54,36,5,grad(-27,24,27,60,[[0,'#fed7aa'],[.45,'#fb923c'],[1,'#c2410c']]));
+  glass(-21,28,42,20,4);
+  rr(-29,52,8,8,2,'#fff7ed');rr(21,52,8,8,2,'#fff7ed');
+  // Цикл подъёма кузова и открытия заднего борта.
+  const lift=(Math.sin(phase*.035-1)+1)/2;
+  const raised=lift>.68;
+  g.save();
+  g.translate(0,78);
+  g.translate(0,-lift*13);
+  // Основание и борта кузова.
+  path([[-34,-31],[-29,-49],[29,-49],[34,-31],[31,0],[-31,0]],'#9a3412','#71300f',2);
+  path([[-29,-32],[-25,-46],[25,-46],[29,-32],[27,-3],[-27,-3]],grad(-28,-46,28,-3,[[0,'#fdba74'],[.45,'#f97316'],[1,'#c2410c']]),'#7c2d12',1.5);
+  // Песок и камешки внутри кузова.
+  g.fillStyle='#e7bd72';g.beginPath();g.ellipse(0,-28,22,11,0,0,Math.PI*2);g.fill();
+  for(const stone of [[-14,-31,4],[ -5,-36,5],[7,-29,4],[15,-34,3],[1,-24,3],[-18,-25,2.5]]){
+   g.fillStyle=['#a8a29e','#78716c','#d6b77b'][Math.abs(Math.round(stone[0]+stone[1]))%3];
+   g.beginPath();g.arc(stone[0],stone[1],stone[2],0,Math.PI*2);g.fill();
+  }
+  // Задний борт приподнимается и опускается вместе с кузовом.
+  g.save();
+  g.translate(0,0);
+  g.translate(0,raised?8:0);
+  rr(-31,-5,62,7,2,'#7c2d12');
+  rr(-27,-4,54,3,1,'#fdba74');
+  g.restore();
+  // Гидравлический шток.
+  g.strokeStyle='#64748b';g.lineWidth=4;g.beginPath();g.moveTo(0,-5);g.lineTo(0,-22-lift*9);g.stroke();
+  g.strokeStyle='#e2e8f0';g.lineWidth=1.5;g.beginPath();g.moveTo(0,-7);g.lineTo(0,-22-lift*9);g.stroke();
+  g.restore();
+  // Задние фонари и номер.
+  rr(-30,79,8,9,2,'#ef4444');rr(22,79,8,9,2,'#ef4444');
+  rr(-16,81,32,7,2,'#fff7ed');g.fillStyle='#7c2d12';g.font='bold 5px Arial';g.textAlign='center';g.fillText('DUMP',0,86);
+  g.restore();
  }else if(kind==='bicycle'){
   g.save();
   for(const x of [-25,25]){g.strokeStyle='#26384f';g.lineWidth=4;g.beginPath();g.arc(x,82,17,0,Math.PI*2);g.stroke();g.strokeStyle='#94a3b8';g.lineWidth=1.5;for(let k=0;k<8;k++){const a=k*Math.PI/4;g.beginPath();g.moveTo(x,82);g.lineTo(x+Math.cos(a)*16,82+Math.sin(a)*16);g.stroke();}}
