@@ -1309,7 +1309,7 @@ function drawVehicleCostume(g,cx,top,scale,phase,kind){
   for(const p of [[-15,0,4],[14,-5,3],[0,-8,3]]){g.beginPath();g.arc(p[0],p[1],p[2],0,Math.PI*2);g.fill();}
   g.restore();
  }
- g.save();g.globalAlpha=.28;g.strokeStyle='#fff';g.lineWidth=1.2;g.beginPath();g.moveTo(-27,42);g.quadraticCurveTo(-12,27,0,29);g.stroke();g.restore();g.restore();
+ if(!['plane','helicopter','motorcycle','ufo','tractor','tank','bicycle'].includes(kind)){g.save();g.globalAlpha=.28;g.strokeStyle='#fff';g.lineWidth=1.2;g.beginPath();g.moveTo(-27,42);g.quadraticCurveTo(-12,27,0,29);g.stroke();g.restore();}g.restore();
 }
 function drawRearRaceCar(g,cx,cy,scale,phase){
  // Кузов гоночной машины неподвижен: убраны вертикальная тряска и наклон.
