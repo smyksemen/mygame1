@@ -1259,10 +1259,32 @@ function drawVehicleCostume(g,cx,top,scale,phase,kind){
   g.restore();
  }else if(kind==='bicycle'){
   g.save();
-  for(const x of [-25,25]){g.strokeStyle='#26384f';g.lineWidth=4;g.beginPath();g.arc(x,82,17,0,Math.PI*2);g.stroke();g.strokeStyle='#94a3b8';g.lineWidth=1.5;for(let k=0;k<8;k++){const a=k*Math.PI/4;g.beginPath();g.moveTo(x,82);g.lineTo(x+Math.cos(a)*16,82+Math.sin(a)*16);g.stroke();}}
-  g.strokeStyle='#16a34a';g.lineWidth=5;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(-25,82);g.lineTo(-8,82);g.lineTo(4,55);g.lineTo(25,82);g.lineTo(-25,82);g.moveTo(-8,82);g.lineTo(4,55);g.lineTo(25,82);g.stroke();
-  g.strokeStyle='#334155';g.lineWidth=4;g.beginPath();g.moveTo(4,55);g.lineTo(0,48);g.moveTo(-4,48);g.lineTo(5,48);g.moveTo(4,55);g.lineTo(13,48);g.moveTo(10,47);g.lineTo(18,47);g.stroke();
-  rr(-15,60,12,4,2,'#334155');g.restore();
+  const spin=phase*.22;
+  // Тонкие блестящие шины и вращающиеся спицы.
+  for(const x of [-25,25]){
+   g.strokeStyle='#172033';g.lineWidth=5;g.beginPath();g.arc(x,82,18,0,Math.PI*2);g.stroke();
+   g.strokeStyle='#64748b';g.lineWidth=1.5;g.beginPath();g.arc(x,82,15.5,0,Math.PI*2);g.stroke();
+   g.save();g.translate(x,82);g.rotate(spin);
+   for(let k=0;k<12;k++){const a=k*Math.PI/6;g.strokeStyle=k%3===0?'#e2e8f0':'#94a3b8';g.lineWidth=k%3===0?1.5:1;g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a)*15,Math.sin(a)*15);g.stroke();}
+   g.restore();
+   g.fillStyle='#f8fafc';g.beginPath();g.arc(x,82,3.2,0,Math.PI*2);g.fill();g.fillStyle='#0f172a';g.beginPath();g.arc(x,82,1.5,0,Math.PI*2);g.fill();
+  }
+  // Рама с яркой бирюзовой окраской и светлыми гранями.
+  g.lineCap='round';g.lineJoin='round';g.strokeStyle='#064e3b';g.lineWidth=7;g.beginPath();g.moveTo(-25,82);g.lineTo(-7,82);g.lineTo(4,55);g.lineTo(25,82);g.lineTo(-25,82);g.moveTo(-7,82);g.lineTo(4,55);g.lineTo(25,82);g.stroke();
+  g.strokeStyle='#34d399';g.lineWidth=4;g.beginPath();g.moveTo(-25,82);g.lineTo(-7,82);g.lineTo(4,55);g.lineTo(25,82);g.lineTo(-25,82);g.moveTo(-7,82);g.lineTo(4,55);g.lineTo(25,82);g.stroke();
+  // Вилка, руль и удобное сиденье.
+  g.strokeStyle='#334155';g.lineWidth=4;g.beginPath();g.moveTo(25,82);g.lineTo(19,53);g.lineTo(16,43);g.moveTo(11,43);g.lineTo(24,43);g.moveTo(4,55);g.lineTo(0,47);g.stroke();
+  rr(-7,44,18,5,2,'#0f172a');rr(-5,44,12,2,1,'#fb7185');
+  g.strokeStyle='#0f172a';g.lineWidth=3;g.beginPath();g.moveTo(16,43);g.lineTo(12,39);g.moveTo(20,43);g.lineTo(24,39);g.stroke();
+  // Вращающиеся педали и цепная звёздочка.
+  const crank=spin*1.7,px=-7+Math.cos(crank)*7,py=82+Math.sin(crank)*7;
+  g.strokeStyle='#fbbf24';g.lineWidth=2.5;g.beginPath();g.arc(-7,82,6,0,Math.PI*2);g.stroke();
+  g.strokeStyle='#475569';g.lineWidth=2;g.beginPath();g.moveTo(-7,82);g.lineTo(px,py);g.stroke();
+  rr(px-4,py-1,8,3,1,'#fbbf24');
+  // Передний фонарь и маленький звонок.
+  g.fillStyle='#fde68a';g.shadowColor='#facc15';g.shadowBlur=8;g.beginPath();g.arc(20,49,3,0,Math.PI*2);g.fill();g.shadowBlur=0;
+  g.fillStyle='#f8fafc';g.beginPath();g.arc(13,41,2,0,Math.PI*2);g.fill();
+  g.restore();
  }
  // Дополнительные декоративные детали для транспорта.
  if(kind==='car'){
