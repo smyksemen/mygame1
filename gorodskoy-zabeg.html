@@ -1246,15 +1246,27 @@ function drawVehicleCostume(g,cx,top,scale,phase,kind){
   wheel(-24,53,9);wheel(24,53,9);
   rr(-9,52,18,7,2,'#334155');
   g.fillStyle='#f8fafc';g.font='bold 5px Arial';g.textAlign='center';g.fillText('FURA',0,57);
-  // Отдельный, более короткий и узкий грузовой кузов; свободное пространство между частями видно.
-  rr(-21,69,42,25,5,'#64748b');
-  rr(-18,71,36,20,3,grad(-18,71,18,91,[[0,'#ffffff'],[.28,'#e2e8f0'],[.75,'#cbd5e1'],[1,'#94a3b8']]));
-  rr(-17,73,34,2,1,'#f8fafc');rr(-17,87,34,2,1,'#475569');
+  // Две металлические цепи соединяют кабину с грузовым кузовом.
+  g.save();g.lineCap='round';
+  for(const side of [-1,1]){
+   const sx=side*17, ex=side*17;
+   g.strokeStyle='#263548';g.lineWidth=4;g.beginPath();g.moveTo(sx,59);g.lineTo(ex,69);g.stroke();
+   g.strokeStyle='#cbd5e1';g.lineWidth=2;g.beginPath();g.moveTo(sx,59);g.lineTo(ex,69);g.stroke();
+   for(let k=0;k<4;k++){const yy=60+k*2.5;g.beginPath();g.ellipse(side*17,yy,2.2,1.25,0,0,Math.PI*2);g.stroke();}
+  }
+  g.restore();
+  // Уменьшенный грузовой кузов объёмный: видны верхняя и боковая грани.
+  g.fillStyle='#64748b';g.beginPath();g.moveTo(-21,70);g.lineTo(-14,65);g.lineTo(25,65);g.lineTo(21,70);g.closePath();g.fill();
+  g.fillStyle='#94a3b8';g.beginPath();g.moveTo(21,70);g.lineTo(25,65);g.lineTo(25,87);g.lineTo(21,93);g.closePath();g.fill();
+  g.fillStyle=grad(-18,69,18,93,[[0,'#ffffff'],[.28,'#e2e8f0'],[.75,'#cbd5e1'],[1,'#94a3b8']]);
+  g.beginPath();g.moveTo(-21,70);g.lineTo(21,70);g.lineTo(21,93);g.lineTo(-21,93);g.closePath();g.fill();
+  g.strokeStyle='#64748b';g.lineWidth=1.5;g.stroke();
+  rr(-18,72,36,2,1,'#f8fafc');rr(-18,88,36,2,1,'#475569');
   g.strokeStyle='#94a3b8';g.lineWidth=1;
-  for(let xx=-14;xx<=14;xx+=7){g.beginPath();g.moveTo(xx,75);g.lineTo(xx,85);g.stroke();}
-  rr(-24,83,5,10,2,'#334155');rr(19,83,5,10,2,'#334155');
-  rr(-18,91,36,4,2,'#334155');
-  wheel(-17,94,6);wheel(17,94,6);
+  for(let xx=-14;xx<=14;xx+=7){g.beginPath();g.moveTo(xx,74);g.lineTo(xx,86);g.stroke();}
+  rr(-24,84,5,10,2,'#334155');rr(21,84,5,10,2,'#334155');
+  rr(-18,92,36,4,2,'#334155');
+  wheel(-17,95,6);wheel(17,95,6);
   g.restore(); }else if(kind==='bicycle'){
   g.save();
   for(const x of [-25,25]){g.strokeStyle='#26384f';g.lineWidth=4;g.beginPath();g.arc(x,82,17,0,Math.PI*2);g.stroke();g.strokeStyle='#94a3b8';g.lineWidth=1.5;for(let k=0;k<8;k++){const a=k*Math.PI/4;g.beginPath();g.moveTo(x,82);g.lineTo(x+Math.cos(a)*16,82+Math.sin(a)*16);g.stroke();}}
