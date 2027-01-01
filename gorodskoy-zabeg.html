@@ -698,7 +698,7 @@ $('dailyAdCancel')?.addEventListener('click',()=>{if(dailyAdInterval){clearInter
 refreshDailyAdUi();
 setInterval(refreshDailyAdUi,1000);
 
-// Ежедневные задания: сохраняется лучший результат одного забега за день.
+// Ежедневные задания: общий прогресс накапливается между всеми забегами за день.
 const DAILY_QUEST_KEY='city-run-daily-quests';
 const dailyQuestToday=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
 const WEEKLY_QUESTS=[
@@ -711,27 +711,37 @@ const WEEKLY_QUESTS=[
  {day:'СУББОТА',coins:60,score:700,seconds:240}
 ];
 function getTodayQuestDefs(){return WEEKLY_QUESTS[new Date().getDay()];}
-let dailyQuestState={date:dailyQuestToday(),bestRunCoins:0,bestRun:0,bestRunSeconds:0,claimed:[]};
-let dailyRunCoins=0,dailyRunSeconds=0;
-try{const saved=JSON.parse(localStorage.getItem(DAILY_QUEST_KEY)||'null');if(saved&&saved.date===dailyQuestToday())dailyQuestState={...dailyQuestState,...saved};}catch(e){}
+let dailyQuestState={date:dailyQuestToday(),totalCoins:0,totalScore:0,totalSeconds:0,claimed:[]};
+let dailyRunCoins=0,dailyRunSeconds=0,dailyRunScoreTracked=0,dailyRunSecondsTracked=0;
+try{
+ const saved=JSON.parse(localStorage.getItem(DAILY_QUEST_KEY)||'null');
+ if(saved&&saved.date===dailyQuestToday()){
+  dailyQuestState={...dailyQuestState,...saved,
+   totalCoins:Math.max(Number(saved.totalCoins)||0,Number(saved.bestRunCoins)||0),
+   totalScore:Math.max(Number(saved.totalScore)||0,Number(saved.bestRun)||0),
+   totalSeconds:Math.max(Number(saved.totalSeconds)||0,Number(saved.bestRunSeconds)||0)};
+ }
+}catch(e){}
 function saveDailyQuests(){try{localStorage.setItem(DAILY_QUEST_KEY,JSON.stringify(dailyQuestState));}catch(e){}}
 function refreshDailyQuests(){
- if(dailyQuestState.date!==dailyQuestToday()){dailyQuestState={date:dailyQuestToday(),bestRunCoins:0,bestRun:0,bestRunSeconds:0,claimed:[]};dailyRunCoins=0;dailyRunSeconds=0;saveDailyQuests();}
+ if(dailyQuestState.date!==dailyQuestToday()){
+  dailyQuestState={date:dailyQuestToday(),totalCoins:0,totalScore:0,totalSeconds:0,claimed:[]};
+  dailyRunCoins=0;dailyRunSeconds=0;dailyRunScoreTracked=0;dailyRunSecondsTracked=0;saveDailyQuests();
+ }
  const config=getTodayQuestDefs();
- const defs=[['coins',Math.min(config.coins,dailyQuestState.bestRunCoins),config.coins],['score',Math.min(config.score,dailyQuestState.bestRun),config.score],['time',Math.min(config.seconds,Math.floor(dailyQuestState.bestRunSeconds)),config.seconds]];
+ const defs=[['coins',Math.min(config.coins,dailyQuestState.totalCoins),config.coins],['score',Math.min(config.score,dailyQuestState.totalScore),config.score],['time',Math.min(config.seconds,Math.floor(dailyQuestState.totalSeconds)),config.seconds]];
  const suffix={coins:'Coins',score:'Score',time:'Time'};
  const heading=$('dailyQuestHeading');if(heading)heading.textContent='🌟 ЗАДАНИЯ: '+config.day;
- const titles={coins:'🪙 Собери '+config.coins+' монет за один забег',score:'🏃 Набери '+config.score+' очков за один забег',time:'⏱️ Продержись '+Math.floor(config.seconds/60)+' мин. '+(config.seconds%60?config.seconds%60+' сек.':'')+' за один забег'};
+ const titles={coins:'🪙 Собери '+config.coins+' монет',score:'🏃 Набери '+config.score+' очков',time:'⏱️ Продержись '+Math.floor(config.seconds/60)+' мин. '+(config.seconds%60?config.seconds%60+' сек.':'')};
  for(const id of Object.keys(titles)){const title=$('dailyQuest'+suffix[id]+'Title');if(title)title.textContent=titles[id];}
  for(const [id,value,target] of defs){const name=suffix[id],text=$('dailyQuest'+name+'Text'),bar=$('dailyQuest'+name+'Bar'),button=$('dailyQuest'+name+'Claim');if(text)text.textContent=id==='time'?Math.floor(value/60)+':'+String(value%60).padStart(2,'0')+' / '+Math.floor(target/60)+':'+String(target%60).padStart(2,'0'):value+' / '+target;if(bar)bar.style.width=(value/target*100)+'%';if(button){const done=value>=target,claimed=dailyQuestState.claimed.includes(id);button.disabled=!done||claimed;button.textContent=claimed?'✓ ЗАБРАНО':done?'ЗАБРАТЬ +25 🪙':'+25 🪙';}}
  const date=$('dailyQuestDate');if(date)date.textContent='Обновление в полночь';
 }
-document.querySelectorAll('[data-quest-claim]').forEach(button=>button.addEventListener('click',()=>{refreshDailyQuests();const id=button.dataset.questClaim,config=getTodayQuestDefs();const targets={coins:dailyQuestState.bestRunCoins>=config.coins,score:dailyQuestState.bestRun>=config.score,time:dailyQuestState.bestRunSeconds>=config.seconds};if(!targets[id]||dailyQuestState.claimed.includes(id))return;dailyQuestState.claimed.push(id);coins+=25;saveDailyQuests();saveShop();update();refreshDailyQuests();showShopNotice('🎉 +25 монет за задание!');}));
-function trackDailyQuestScore(){const value=Math.floor(score);if(value>dailyQuestState.bestRun){dailyQuestState.bestRun=value;saveDailyQuests();refreshDailyQuests();}}
-function trackDailyQuestCoins(){if(dailyRunCoins>dailyQuestState.bestRunCoins){dailyQuestState.bestRunCoins=dailyRunCoins;saveDailyQuests();refreshDailyQuests();}}
-function trackDailyQuestTime(){if(dailyRunSeconds>dailyQuestState.bestRunSeconds){dailyQuestState.bestRunSeconds=dailyRunSeconds;saveDailyQuests();refreshDailyQuests();}}
+document.querySelectorAll('[data-quest-claim]').forEach(button=>button.addEventListener('click',()=>{refreshDailyQuests();const id=button.dataset.questClaim,config=getTodayQuestDefs();const targets={coins:dailyQuestState.totalCoins>=config.coins,score:dailyQuestState.totalScore>=config.score,time:dailyQuestState.totalSeconds>=config.seconds};if(!targets[id]||dailyQuestState.claimed.includes(id))return;dailyQuestState.claimed.push(id);coins+=25;saveDailyQuests();saveShop();update();refreshDailyQuests();showShopNotice('🎉 +25 монет за задание!');}));
+function trackDailyQuestScore(){const value=Math.floor(score),delta=Math.max(0,value-dailyRunScoreTracked);dailyRunScoreTracked=value;if(delta){dailyQuestState.totalScore+=delta;saveDailyQuests();refreshDailyQuests();}}
+function trackDailyQuestCoins(){dailyQuestState.totalCoins++;saveDailyQuests();refreshDailyQuests();}
+function trackDailyQuestTime(){const value=dailyRunSeconds,delta=Math.max(0,value-dailyRunSecondsTracked);dailyRunSecondsTracked=value;if(delta){dailyQuestState.totalSeconds+=delta;saveDailyQuests();refreshDailyQuests();}}
 refreshDailyQuests();
-
 let rainbowBoxSpawnTick=0;
 let rightLanePhase='none',rightLaneTimer=0,closedLane=2,closedLane2=-1,lastClosedLane=-1,laneClosureCooldown=0,lastLaneSfxTime=0,nextMilestone=150,nextLaneClosure=100,falling=false,fallY=0,magnetTimer=0,shieldCharges=0,nextPowerupScore=120,nextHeartScore=300;
 function saveProgress(){try{savedRun={countryTourIndex,world:currentWorld};localStorage.setItem('city-run-progress-v1',JSON.stringify(savedRun));}catch(e){}}
@@ -1892,7 +1902,7 @@ function loop(timestamp){
 }
 function start(){
  if(dailyQuestState.date!==dailyQuestToday())refreshDailyQuests();
- dailyRunCoins=0;dailyRunSeconds=0;
+ dailyRunCoins=0;dailyRunSeconds=0;dailyRunScoreTracked=0;dailyRunSecondsTracked=0;
  cancelAnimationFrame(raf);lastScoreTime=0;if(autoSpeedMode){autoSpeed=2;autoSpeedTick=0;speedMultiplier=2;}else{speedMultiplier=selectedSpeed;}audio();hearts=maxHearts;x=1;target=1;playerLane=1;extraLaneTimer=0;jump=0;vy=0;jumpLandingProtection=0;duck=0;falling=false;fallY=0;magnetTimer=0;shieldCharges=equippedSkin==='rainbow'?1:0;elementCooldown=0;elementProjectile=null;bossShot=null;rainbowTimer=0;nextPowerupScore=Infinity;nextHeartScore=Infinity;items=[];snowball=null;nextSnowballScore=Infinity;score=0;if(savedRun){countryTourIndex=Math.max(-1,Math.min(countryTour.length-1,savedRun.countryTourIndex));currentWorld=savedRun.world||'city';nextMilestone=150;}else{countryTourIndex=-1;currentWorld='city';nextMilestone=150;}nextRoadDisappearScore=Infinity;roadGoneTimer=0;boss=null;nextBossScore=Infinity;bossMessageTimer=0;frame=0;tick=0;cityBannerTimer=0;cityBannerName='';nextSignScore=10;nextCoinBatchScore=50;coinSpawnQueue=0;coinSpawnTick=0;coinPatternIndex=0;obstacleSpawnTick=0;dragonCollectTimer=0;items=[];nextLaneClosure=Infinity;rightLanePhase='none';rightLaneTimer=0;closedLane=2;closedLane2=-1;lastClosedLane=-1;laneClosureCooldown=0;running=true;paused=false;held=0;
  $('overlay').style.display='none';$('reviveAd').style.setProperty('display','none','important');$('chooseCostume').style.display='';$('adStatus').style.display='none';$('start').style.display='block';$('pause').textContent='Ⅱ ПАУЗА';startSfx();music(true);draw();update();loop();
 }
