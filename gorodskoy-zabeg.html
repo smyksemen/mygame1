@@ -1169,7 +1169,7 @@ function drawVehicleCostume(g,cx,top,scale,phase,kind){
   rr(-5,58,10,22,2,'#ef4444');rr(-11,64,22,10,2,'#ef4444');
   // Мигалки расположены по центру крыши кабины и медленно мигают попеременно.
   rr(-24,15,25,6,2,'#334155');
-  const ambulanceFlash=Math.sin(phase*0.24);
+  const ambulanceFlash=Math.sin(phase*0.32);
   g.save();g.globalAlpha=.45+.55*Math.abs(ambulanceFlash);g.shadowBlur=8;
   g.shadowColor=ambulanceFlash>=0?'#ef4444':'#3b82f6';
   rr(-20,10,10,7,2,ambulanceFlash>=0?'#ff3030':'#ef4444');
