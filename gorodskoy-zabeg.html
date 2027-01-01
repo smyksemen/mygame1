@@ -1227,31 +1227,34 @@ function drawVehicleCostume(g,cx,top,scale,phase,kind){
   g.fillStyle='#172554';g.font='900 10px Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('07-NT-24',0,72.5,54);g.textBaseline='alphabetic';
   g.restore();
  }else if(kind==='truck'){
-  g.save();wheel(-25,88,12);wheel(25,88,12);
-  // Большой закрытый грузовой кузов с задними дверями.
-  rr(-37,25,74,62,7,'#9a3412');
-  rr(-34,27,68,56,5,grad(-34,27,34,83,[[0,'#fed7aa'],[.25,'#fb923c'],[.72,'#ea580c'],[1,'#9a3412']]));
-  // Рамка и две створки задней двери.
-  rr(-29,32,58,45,3,'#7c2d12');
-  rr(-27,34,26,41,2,grad(-27,34,-1,75,[[0,'#ffedd5'],[.45,'#fdba74'],[1,'#c2410c']]));
-  rr(1,34,26,41,2,grad(1,34,27,75,[[0,'#ffedd5'],[.45,'#fdba74'],[1,'#c2410c']]));
-  // Рёбра на дверях, петли и центральный замок.
-  g.strokeStyle='#9a3412';g.lineWidth=1.5;
-  for(let yy=40;yy<=68;yy+=7){g.beginPath();g.moveTo(-24,yy);g.lineTo(-3,yy);g.moveTo(3,yy);g.lineTo(24,yy);g.stroke();}
-  rr(-30,39,3,9,1,'#64748b');rr(27,39,3,9,1,'#64748b');
-  rr(-2,43,4,22,1,'#475569');rr(-1,47,2,12,1,'#e2e8f0');
-  // Нижний бампер, номер и задние фонари.
-  rr(-35,77,70,8,2,'#334155');rr(-29,79,58,4,1,'#64748b');
-  rr(-35,66,6,12,2,'#7f1d1d');rr(29,66,6,12,2,'#7f1d1d');
-  rr(-34,67,4,5,1,'#ff5252');rr(30,67,4,5,1,'#ff5252');
-  rr(-34,73,4,4,1,'#fbbf24');rr(30,73,4,4,1,'#fbbf24');
-  rr(-12,79,24,6,1,'#f8fafc');g.fillStyle='#172554';g.font='bold 4px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('TRUCK',0,82);g.textBaseline='alphabetic';
-  // Кабина немного видна над кузовом.
-  rr(-19,9,38,20,5,'#9a3412');rr(-17,11,34,16,4,grad(-17,11,17,27,[[0,'#fed7aa'],[1,'#c2410c']]));
-  glass(-13,13,26,11,3);
-  rr(-8,4,16,5,2,'#334155');
-  g.restore();
- }else if(kind==='bicycle'){
+  g.save();
+  // Фура: высокий полуприцеп с массивными задними дверями.
+  rr(-40,13,80,73,7,'#7c2d12');
+  rr(-37,15,74,68,5,grad(-37,15,37,83,[[0,'#f8fafc'],[.22,'#e2e8f0'],[.7,'#cbd5e1'],[1,'#64748b']]));
+  // Верхняя кромка и боковые защитные стойки полуприцепа.
+  rr(-38,15,76,5,2,'#475569');rr(-39,19,4,59,2,'#94a3b8');rr(35,19,4,59,2,'#94a3b8');
+  // Две большие створки задних дверей.
+  rr(-31,23,62,52,3,'#475569');
+  rr(-29,25,28,48,2,grad(-29,25,-1,73,[[0,'#ffffff'],[.45,'#e2e8f0'],[1,'#94a3b8']]));
+  rr(1,25,28,48,2,grad(1,25,29,73,[[0,'#ffffff'],[.45,'#e2e8f0'],[1,'#94a3b8']]));
+  // Вертикальные рёбра и запоры дверей.
+  g.strokeStyle='#94a3b8';g.lineWidth=1.5;
+  for(let xx=-24;xx<=24;xx+=6){g.beginPath();g.moveTo(xx,28);g.lineTo(xx,70);g.stroke();}
+  rr(-3,34,6,31,2,'#475569');rr(-1,37,2,25,1,'#e2e8f0');
+  for(const yy of [34,62]){rr(-5,yy,10,3,1,'#334155');}
+  // Задние фонари, светоотражающая полоса и надпись.
+  rr(-38,65,6,14,2,'#7f1d1d');rr(32,65,6,14,2,'#7f1d1d');
+  rr(-37,66,4,6,1,'#ff3030');rr(33,66,4,6,1,'#ff3030');
+  rr(-37,73,4,5,1,'#fbbf24');rr(33,73,4,5,1,'#fbbf24');
+  rr(-29,76,58,3,1,'#facc15');
+  // Широкий бампер и номерная табличка.
+  rr(-40,81,80,7,2,'#334155');rr(-34,82,68,3,1,'#64748b');
+  rr(-12,81,24,6,1,'#f8fafc');g.fillStyle='#172554';g.font='bold 4px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('07-NT-24',0,84);g.textBaseline='alphabetic';
+  // Несколько пар больших колёс под полуприцепом.
+  for(const yy of [88,96]){wheel(-27,yy,9);wheel(27,yy,9);}
+  // Нижняя часть тягача, видимая под прицепом.
+  rr(-17,88,34,9,3,'#dc2626');rr(-13,89,26,5,2,'#991b1b');
+  g.restore(); }else if(kind==='bicycle'){
   g.save();
   for(const x of [-25,25]){g.strokeStyle='#26384f';g.lineWidth=4;g.beginPath();g.arc(x,82,17,0,Math.PI*2);g.stroke();g.strokeStyle='#94a3b8';g.lineWidth=1.5;for(let k=0;k<8;k++){const a=k*Math.PI/4;g.beginPath();g.moveTo(x,82);g.lineTo(x+Math.cos(a)*16,82+Math.sin(a)*16);g.stroke();}}
   g.strokeStyle='#16a34a';g.lineWidth=5;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(-25,82);g.lineTo(-8,82);g.lineTo(4,55);g.lineTo(25,82);g.lineTo(-25,82);g.moveTo(-8,82);g.lineTo(4,55);g.lineTo(25,82);g.stroke();
